@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Olimlar Atlas</title>
+<meta name="claude:search" content="A searchable directory of academics from Uzbekistan working at universities, starting with faculty in the United States. Visitors search by name, field or institution, filter by rank, discipline and state, open a record to see its sources, and read summary statistics and the inclusion criteria. A clean reference site in warm paper, ink and pomegranate red with a suzani rosette logo, with a scholar list, bar charts and a criteria section;">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
+<style>
+/* Layout: one centered column (max 1040px); header, directory list, statistics, criteria. Warm paper neutrals, ink text, one pomegranate accent. */
+:root{--bg:#fbf9f7;--surface:#fff;--ink:#1c1b1a;--muted:#6a605c;--line:#e5dbd6;--accent:#9b2335;--accent-soft:#f4e8e4;--warn-bg:#fff4d6;--warn-ink:#5c4300;
+--display:"Source Serif 4",Georgia,serif;--body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#171413;--surface:#211c1b;--ink:#efe8e4;--muted:#a99e99;--line:#3a3130;--accent:#e58492;--accent-soft:#3a2226;--warn-bg:#3a2f10;--warn-ink:#f3dc9a}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#171413;--surface:#211c1b;--ink:#efe8e4;--muted:#a99e99;--line:#3a3130;--accent:#e58492;--accent-soft:#3a2226;--warn-bg:#3a2f10;--warn-ink:#f3dc9a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--body)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+a{color:var(--accent)}
+h1,h2,h3{font-family:var(--display);font-weight:600;text-wrap:balance;margin:0}
+h2{font-size:1.6rem;margin-bottom:6px}
+section{padding:44px 0;border-top:1px solid var(--line)}
+.lede{color:var(--muted);max-width:65ch;margin:0 0 22px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header .bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;padding:18px 0}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:600;font-size:1.1rem;color:var(--ink);text-decoration:none}
+.brand svg{width:36px;height:36px;flex:none}
+nav{display:flex;flex-wrap:wrap;gap:4px 20px}
+nav a{color:var(--muted);text-decoration:none;font-size:.95rem;font-weight:500}
+nav a:hover{color:var(--accent)}
+.intro{padding:28px 0 36px;display:flex;align-items:center;justify-content:space-between;gap:40px}
+.intro .art{flex:none;width:180px;height:180px}
+@media (max-width:720px){.intro .art{display:none}}
+.intro h1{font-size:clamp(1.9rem,4.5vw,2.7rem);line-height:1.15;max-width:22ch}
+.intro p{color:var(--muted);max-width:62ch;margin:14px 0 0;font-size:1.05rem}
+.notice{background:var(--warn-bg);color:var(--warn-ink);border-radius:6px;padding:10px 14px;font-size:.92rem;margin-top:20px;max-width:70ch}
+</style>
+<header class="wrap">
+  <div class="bar">
+    <a class="brand" href="#top" id="top">
+      <svg viewBox="-112 -112 224 224" aria-hidden="true"><g transform="rotate(0)"><circle cy="-78" r="20" fill="var(--accent)"/></g><g transform="rotate(30)"><circle cy="-78" r="20" fill="var(--accent)"/></g><g transform="rotate(60)"><circle cy="-78" r="20" fill="var(--accent)"/></g><g transform="rotate(90)"><circle cy="-78" r="20" fill="var(--accent)"/></g><g transform="rotate(120)"><circle cy="-78" r="20" fill="var(--accent)"/></g><g transform="rotate(150)"><circle cy="-78" r="20" fill="var(--accent)"/></g><g transform="rotate(180)"><circle cy="-78" r="20" fill="var(--accent)"/></g><g transform="rotate(210)"><circle cy="-78" r="20" fill="var(--accent)"/></g><g transform="rotate(240)"><circle cy="-78" r="20" fill="var(--accent)"/></g><g transform="rotate(270)"><circle cy="-78" r="20" fill="var(--accent)"/></g><g transform="rotate(300)"><circle cy="-78" r="20" fill="var(--accent)"/></g><g transform="rotate(330)"><circle cy="-78" r="20" fill="var(--accent)"/></g><g transform="scale(1.12)"><circle r="68" fill="var(--ink)"/><circle r="61" fill="var(--bg)"/><g transform="rotate(0)"><path d="M0 -56C13 -46 13 -28 0 -17C-13 -28 -13 -46 0 -56Z" fill="var(--accent)"/></g><g transform="rotate(45)"><path d="M0 -56C13 -46 13 -28 0 -17C-13 -28 -13 -46 0 -56Z" fill="var(--accent)"/></g><g transform="rotate(90)"><path d="M0 -56C13 -46 13 -28 0 -17C-13 -28 -13 -46 0 -56Z" fill="var(--accent)"/></g><g transform="rotate(135)"><path d="M0 -56C13 -46 13 -28 0 -17C-13 -28 -13 -46 0 -56Z" fill="var(--accent)"/></g><g transform="rotate(180)"><path d="M0 -56C13 -46 13 -28 0 -17C-13 -28 -13 -46 0 -56Z" fill="var(--accent)"/></g><g transform="rotate(225)"><path d="M0 -56C13 -46 13 -28 0 -17C-13 -28 -13 -46 0 -56Z" fill="var(--accent)"/></g><g transform="rotate(270)"><path d="M0 -56C13 -46 13 -28 0 -17C-13 -28 -13 -46 0 -56Z" fill="var(--accent)"/></g><g transform="rotate(315)"><path d="M0 -56C13 -46 13 -28 0 -17C-13 -28 -13 -46 0 -56Z" fill="var(--accent)"/></g><g transform="rotate(22.5)"><circle cy="-48" r="4.5" fill="var(--ink)"/></g><g transform="rotate(67.5)"><circle cy="-48" r="4.5" fill="var(--ink)"/></g><g transform="rotate(112.5)"><circle cy="-48" r="4.5" fill="var(--ink)"/></g><g transform="rotate(157.5)"><circle cy="-48" r="4.5" fill="var(--ink)"/></g><g transform="rotate(202.5)"><circle cy="-48" r="4.5" fill="var(--ink)"/></g><g transform="rotate(247.5)"><circle cy="-48" r="4.5" fill="var(--ink)"/></g><g transform="rotate(292.5)"><circle cy="-48" r="4.5" fill="var(--ink)"/></g><g transform="rotate(337.5)"><circle cy="-48" r="4.5" fill="var(--ink)"/></g><circle r="15" fill="var(--ink)"/><circle r="9" fill="var(--bg)"/><circle r="4.5" fill="var(--accent)"/></g></svg>
+      Olimlar Atlas
+    </a>
+    <nav aria-label="Sections"><a href="#directory">Directory</a><a href="#statistics">Statistics</a><a href="#criteria">Criteria</a><a href="#contribute">Contribute</a></nav>
+  </div>
+  <div class="intro"><div>
+    <h1>Scholars from Uzbekistan at universities worldwide</h1>
+    <p>An open, source-backed directory of scholars with a documented connection to Uzbekistan. The first edition covers faculty at accredited universities in the United States.</p>
+    <div class="notice" id="sampleNotice" hidden><strong>Sample data.</strong> Every record below is fictional and stands in for real entries until the first verified batch is published. "Namuna" is Uzbek for "sample".</div>
+  </div><svg viewBox="-112 -112 224 224" class="art" aria-hidden="true"><circle r="98" fill="none" stroke="var(--ink)" stroke-width="2.5"/><g transform="rotate(0)"><path d="M0 -98C8 -112 22 -112 30 -102C20 -94 8 -92 0 -98Z" fill="var(--ink)"/></g><g transform="rotate(30)"><path d="M0 -98C8 -112 22 -112 30 -102C20 -94 8 -92 0 -98Z" fill="var(--ink)"/></g><g transform="rotate(60)"><path d="M0 -98C8 -112 22 -112 30 -102C20 -94 8 -92 0 -98Z" fill="var(--ink)"/></g><g transform="rotate(90)"><path d="M0 -98C8 -112 22 -112 30 -102C20 -94 8 -92 0 -98Z" fill="var(--ink)"/></g><g transform="rotate(120)"><path d="M0 -98C8 -112 22 -112 30 -102C20 -94 8 -92 0 -98Z" fill="var(--ink)"/></g><g transform="rotate(150)"><path d="M0 -98C8 -112 22 -112 30 -102C20 -94 8 -92 0 -98Z" fill="var(--ink)"/></g><g transform="rotate(180)"><path d="M0 -98C8 -112 22 -112 30 -102C20 -94 8 -92 0 -98Z" fill="var(--ink)"/></g><g transform="rotate(210)"><path d="M0 -98C8 -112 22 -112 30 -102C20 -94 8 -92 0 -98Z" fill="var(--ink)"/></g><g transform="rotate(240)"><path d="M0 -98C8 -112 22 -112 30 -102C20 -94 8 -92 0 -98Z" fill="var(--ink)"/></g><g transform="rotate(270)"><path d="M0 -98C8 -112 22 -112 30 -102C20 -94 8 -92 0 -98Z" fill="var(--ink)"/></g><g transform="rotate(300)"><path d="M0 -98C8 -112 22 -112 30 -102C20 -94 8 -92 0 -98Z" fill="var(--ink)"/></g><g transform="rotate(330)"><path d="M0 -98C8 -112 22 -112 30 -102C20 -94 8 -92 0 -98Z" fill="var(--ink)"/></g><g transform="rotate(0)"><circle cy="-72" r="15" fill="var(--accent)"/></g><g transform="rotate(22.5)"><circle cy="-72" r="15" fill="var(--accent)"/></g><g transform="rotate(45)"><circle cy="-72" r="15" fill="var(--accent)"/></g><g transform="rotate(67.5)"><circle cy="-72" r="15" fill="var(--accent)"/></g><g transform="rotate(90)"><circle cy="-72" r="15" fill="var(--accent)"/></g><g transform="rotate(112.5)"><circle cy="-72" r="15" fill="var(--accent)"/></g><g transform="rotate(135)"><circle cy="-72" r="15" fill="var(--accent)"/></g><g transform="rotate(157.5)"><circle cy="-72" r="15" fill="var(--accent)"/></g><g transform="rotate(180)"><circle cy="-72" r="15" fill="var(--accent)"/></g><g transform="rotate(202.5)"><circle cy="-72" r="15" fill="var(--accent)"/></g><g transform="rotate(225)"><circle cy="-72" r="15" fill="var(--accent)"/></g><g transform="rotate(247.5)"><circle cy="-72" r="15" fill="var(--accent)"/></g><g transform="rotate(270)"><circle cy="-72" r="15" fill="var(--accent)"/></g><g transform="rotate(292.5)"><circle cy="-72" r="15" fill="var(--accent)"/></g><g transform="rotate(315)"><circle cy="-72" r="15" fill="var(--accent)"/></g><g transform="rotate(337.5)"><circle cy="-72" r="15" fill="var(--accent)"/></g><g><circle r="68" fill="var(--ink)"/><circle r="61" fill="var(--bg)"/><g transform="rotate(0)"><path d="M0 -56C13 -46 13 -28 0 -17C-13 -28 -13 -46 0 -56Z" fill="var(--accent)"/></g><g transform="rotate(45)"><path d="M0 -56C13 -46 13 -28 0 -17C-13 -28 -13 -46 0 -56Z" fill="var(--accent)"/></g><g transform="rotate(90)"><path d="M0 -56C13 -46 13 -28 0 -17C-13 -28 -13 -46 0 -56Z" fill="var(--accent)"/></g><g transform="rotate(135)"><path d="M0 -56C13 -46 13 -28 0 -17C-13 -28 -13 -46 0 -56Z" fill="var(--accent)"/></g><g transform="rotate(180)"><path d="M0 -56C13 -46 13 -28 0 -17C-13 -28 -13 -46 0 -56Z" fill="var(--accent)"/></g><g transform="rotate(225)"><path d="M0 -56C13 -46 13 -28 0 -17C-13 -28 -13 -46 0 -56Z" fill="var(--accent)"/></g><g transform="rotate(270)"><path d="M0 -56C13 -46 13 -28 0 -17C-13 -28 -13 -46 0 -56Z" fill="var(--accent)"/></g><g transform="rotate(315)"><path d="M0 -56C13 -46 13 -28 0 -17C-13 -28 -13 -46 0 -56Z" fill="var(--accent)"/></g><g transform="rotate(22.5)"><circle cy="-48" r="4.5" fill="var(--ink)"/></g><g transform="rotate(67.5)"><circle cy="-48" r="4.5" fill="var(--ink)"/></g><g transform="rotate(112.5)"><circle cy="-48" r="4.5" fill="var(--ink)"/></g><g transform="rotate(157.5)"><circle cy="-48" r="4.5" fill="var(--ink)"/></g><g transform="rotate(202.5)"><circle cy="-48" r="4.5" fill="var(--ink)"/></g><g transform="rotate(247.5)"><circle cy="-48" r="4.5" fill="var(--ink)"/></g><g transform="rotate(292.5)"><circle cy="-48" r="4.5" fill="var(--ink)"/></g><g transform="rotate(337.5)"><circle cy="-48" r="4.5" fill="var(--ink)"/></g><circle r="15" fill="var(--ink)"/><circle r="9" fill="var(--bg)"/><circle r="4.5" fill="var(--accent)"/></g></svg></div>
+</header>
+
+<style>
+.tools{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:10px;margin-bottom:14px}
+.tools label{display:flex;flex-direction:column;gap:4px;font-size:.8rem;font-weight:500;color:var(--muted)}
+.tools input,.tools select{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:9px 10px;width:100%;min-width:0}
+.count{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;font-size:.9rem;color:var(--muted);margin-bottom:8px}
+.count button{font:inherit;color:var(--accent);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}
+.list{background:var(--surface);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.list details+details{border-top:1px solid var(--line)}
+.list summary{display:grid;grid-template-columns:1.2fr 1.3fr auto;gap:6px 20px;align-items:baseline;padding:14px 18px;cursor:pointer;list-style:none}
+.list summary::-webkit-details-marker{display:none}
+.list summary:hover{background:var(--accent-soft)}
+.name{font-family:var(--display);font-weight:600;font-size:1.12rem}
+.sub{color:var(--muted);font-size:.9rem}
+.pill{font-size:.78rem;font-weight:500;padding:2px 9px;border-radius:99px;background:var(--accent-soft);color:var(--accent);white-space:nowrap}
+.detail{padding:4px 18px 18px;display:grid;grid-template-columns:1fr 1fr;gap:14px 28px;font-size:.92rem}
+.detail h3{font:600 .75rem var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.detail ul{margin:0;padding-left:18px}
+.empty{padding:28px 18px;color:var(--muted)}
+@media (max-width:720px){.tools{grid-template-columns:1fr 1fr}.tools label:first-child{grid-column:1/-1}.list summary{grid-template-columns:1fr}.detail{grid-template-columns:1fr}}
+</style>
+<main class="wrap">
+<section id="directory">
+  <h2>Directory</h2>
+  <p class="lede">Search by name, field, department or institution. Open a record to see research fields and the public sources for the position.</p>
+  <div class="tools">
+    <label for="q">Search<input id="q" type="search" placeholder="Name, field, institution" autocomplete="off"></label>
+    <label for="fTrack">Rank category<select id="fTrack"><option value="">All categories</option></select></label>
+    <label for="fArea">Discipline<select id="fArea"><option value="">All disciplines</option></select></label>
+    <label for="fState">State<select id="fState"><option value="">All states</option></select></label>
+  </div>
+  <div class="count"><span id="count" aria-live="polite">Loading records</span><button type="button" id="reset" hidden>Clear filters</button></div>
+  <div class="list" id="list"></div>
+</section>
+
+<style>
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.stats h3{font-size:1.05rem;margin-bottom:10px}
+.bar-row{display:grid;grid-template-columns:1fr auto;gap:2px 10px;font-size:.88rem;margin-bottom:9px}
+.bar-row b{font-weight:500;font-variant-numeric:tabular-nums}
+.track{grid-column:1/-1;height:6px;border-radius:3px;background:var(--line)}
+.track i{display:block;height:100%;border-radius:3px;background:var(--accent)}
+@media (max-width:720px){.stats{grid-template-columns:1fr}}
+</style>
+<section id="statistics">
+  <h2>Statistics</h2>
+  <p class="lede">Computed from the published records, so every figure can be reproduced from the open data file.</p>
+  <p class="lede" id="statsNote" hidden>Statistics will appear once the directory holds at least 10 records.</p>
+  <div class="stats" id="statsGrid">
+    <div><h3>By rank category</h3><div id="stTrack"></div></div>
+    <div><h3>By discipline</h3><div id="stArea"></div></div>
+    <div><h3>By state</h3><div id="stState"></div></div>
+  </div>
+</section>
+
+<style>
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.cols h3{font-size:1.05rem;margin-bottom:6px}
+.cols p,.cols li{font-size:.94rem;color:var(--muted)}
+.cols p{margin:0}.cols ul{margin:0;padding-left:18px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.btn{display:inline-block;padding:10px 16px;border-radius:6px;font-weight:500;text-decoration:none;background:var(--accent);color:var(--bg);border:1px solid var(--accent)}
+.btn.alt{background:transparent;color:var(--accent)}
+.btn[aria-disabled="true"]{opacity:.55;cursor:not-allowed}
+footer{padding:28px 0 48px;border-top:1px solid var(--line);color:var(--muted);font-size:.88rem}
+@media (max-width:720px){.cols{grid-template-columns:1fr}}
+</style>
+<section id="criteria">
+  <h2>Inclusion criteria</h2>
+  <p class="lede">Eligibility rests on a documented connection to Uzbekistan. Ethnicity is not a criterion and is not recorded.</p>
+  <div class="cols">
+    <div><h3>Who is listed</h3><ul><li>Born in Uzbekistan, a current or former citizen, or completed schooling or a degree there.</li><li>Holds a faculty appointment at an accredited US university: tenured, tenure-track, teaching, clinical, research or emeritus.</li></ul></div>
+    <div><h3>How records are verified</h3><ul><li>At least one public source for the current position, linked on the record.</li><li>The connection to Uzbekistan is documented privately during review. It is not shown on the site; a listing means the criteria were met.</li><li>Every record is reviewed by an administrator before it is published.</li></ul></div>
+    <div><h3>Notification and removal</h3><ul><li>Scholars added from public sources or by another person are notified.</li><li>Any listed scholar can ask for a correction or removal. No reason is needed.</li></ul></div>
+  </div>
+</section>
+
+<section id="contribute">
+  <h2>Contribute</h2>
+  <p class="lede">Suggest a scholar, submit your own record, or ask for a correction or removal. Submissions are reviewed privately; only approved, public information reaches this site.</p>
+  <div class="actions">
+    <a class="btn" id="submitLink" href="#contribute" aria-disabled="true">Submission form opens at launch</a>
+    <a class="btn alt" href="scholars.json">Open the data file (JSON)</a>
+  </div>
+</section>
+</main>
+<footer class="wrap">Olimlar Atlas. "Olimlar" is Uzbek for "scholars". An independent project. Records and code are published openly on GitHub.</footer>
+
+<script>
+// Set FORM_URL to the Google Form address when it exists.
+const FORM_URL = "";
+const TRACKS = {"tenured":"Tenured","tenure-track":"Tenure-track","teaching-clinical":"Teaching and clinical","research":"Research","emeritus":"Emeritus"};
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let DATA = [];
+
+if (FORM_URL) { const a = $("submitLink"); a.href = FORM_URL; a.textContent = "Submit or correct a record"; a.removeAttribute("aria-disabled"); }
+
+function tally(rows, key, labels) {
+  const m = new Map();
+  rows.filter(r => r[key]).forEach(r => m.set(r[key], (m.get(r[key]) || 0) + 1));
+  return [...m].map(([k, n]) => ({label: labels ? (labels[k] || k) : k, n})).sort((a, b) => b.n - a.n || a.label.localeCompare(b.label));
+}
+function bars(id, items) {
+  const max = Math.max(1, ...items.map(i => i.n));
+  $(id).innerHTML = items.map(i => `<div class="bar-row"><span>${esc(i.label)}</span><b>${i.n}</b><div class="track"><i style="width:${(i.n / max * 100).toFixed(1)}%"></i></div></div>`).join("");
+}
+function fill(id, values, labels) {
+  $(id).insertAdjacentHTML("beforeend", values.map(v => `<option value="${esc(v)}">${esc(labels ? labels[v] || v : v)}</option>`).join(""));
+}
+function record(r) {
+  const safe = u => /^https?:\/\//i.test(u) ? u : "#";
+  return `<details><summary>
+    <span><span class="name">${esc(r.name)}</span><br><span class="sub">${esc(r.rank)}</span></span>
+    <span class="sub">${esc(r.department)}<br>${esc(r.institution)}, ${esc(r.state)}</span>
+    <span class="pill">${esc(r.area)}</span></summary>
+    <div class="detail">
+      <div><h3>Research fields</h3>${esc((r.fields || []).join(", "))}</div>
+      ${r.track ? `<div><h3>Rank category</h3>${esc(TRACKS[r.track] || r.track)}</div>` : ""}
+      <div><h3>Position sources</h3><ul>${(r.sources || []).map(s => `<li><a href="${esc(safe(s.url))}" rel="noopener">${esc(s.label)}</a></li>`).join("")}</ul><span class="sub">Verified ${esc(r.verified)}${r.sample ? " · sample record" : ""}</span></div>
+    </div></details>`;
+}
+function render() {
+  const q = $("q").value.trim().toLowerCase(), t = $("fTrack").value, a = $("fArea").value, s = $("fState").value;
+  const rows = DATA.filter(r => (!t || r.track === t) && (!a || r.area === a) && (!s || r.state === s) &&
+    (!q || [r.name, r.rank, r.department, r.institution, r.area, ...(r.fields || [])].join(" ").toLowerCase().includes(q)));
+  $("count").textContent = rows.length === DATA.length ? `${DATA.length} ${DATA.length === 1 ? "scholar" : "scholars"}` : `${rows.length} of ${DATA.length} scholars`;
+  $("reset").hidden = !(q || t || a || s);
+  $("list").innerHTML = rows.length ? rows.map(record).join("") : `<div class="empty">No scholars match these filters. Clear a filter or try a shorter search.</div>`;
+}
+fetch("scholars.json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => {
+  DATA = d.slice().sort((x, y) => x.name.localeCompare(y.name));
+  $("sampleNotice").hidden = !DATA.some(r => r.sample);
+  const uniq = k => [...new Set(DATA.map(r => r[k]))].sort();
+  fill("fTrack", Object.keys(TRACKS).filter(k => DATA.some(r => r.track === k)), TRACKS);
+  fill("fArea", uniq("area")); fill("fState", uniq("state"));
+  const few = DATA.length < 10; $("statsNote").hidden = !few; $("statsGrid").hidden = few;
+  bars("stTrack", tally(DATA, "track", TRACKS)); bars("stArea", tally(DATA, "area")); bars("stState", tally(DATA, "state"));
+  render();
+}).catch(() => {
+  $("count").textContent = "";
+  $("list").innerHTML = `<div class="empty">The scholar records could not be loaded. Check that scholars.json sits next to this page, then reload.</div>`;
+});
+["q", "fTrack", "fArea", "fState"].forEach(id => $(id).addEventListener("input", render));
+$("reset").addEventListener("click", () => { ["q", "fTrack", "fArea", "fState"].forEach(id => $(id).value = ""); render(); });
+</script>
+</body>
+</html>
