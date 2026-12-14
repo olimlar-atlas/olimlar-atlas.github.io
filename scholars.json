@@ -163,5 +163,31 @@
       }
     ],
     "verified": "2026-12"
+  },
+  {
+    "id": "alimjon-eshmatov",
+    "name": "Alimjon Eshmatov",
+    "rank": "Associate Professor",
+    "department": "Department of Mathematics and Statistics",
+    "institution": "University of Toledo",
+    "city": "Toledo",
+    "region": "OH",
+    "country": "United States",
+    "phd_institution": "Cornell University",
+    "phd_country": "United States",
+    "phd_year": 2009,
+    "area": "Mathematics and computing",
+    "fields": [
+      "Symplectic geometry",
+      "Differential operators",
+      "Noncommutative algebraic geometry"
+    ],
+    "sources": [
+      {
+        "label": "University of Toledo faculty profile",
+        "url": "https://www.utoledo.edu/nsm/mathstats/faculty-staff/alimjon-eshmatov/"
+      }
+    ],
+    "verified": "2026-12"
   }
 ]
