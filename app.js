@@ -1,6 +1,7 @@
-// Olimlar Atlas page script, loaded by index.html.
+// Olimlar Atlas page script, loaded by index.html, uz/index.html and ru/index.html.
 // Reads scholars.json, fills the directory, filters and statistics, and wires up
-// the Contribute button.
+// the Contribute button. The page's language comes from the lang attribute of
+// its <html> element.
 
 // ---------------------------------------------------------------------------
 // Settings: the values you are most likely to change
@@ -13,6 +14,90 @@ const FORM_URL = "https://forms.gle/3HMA14cDnvfyL2P4A";
 // The statistics bars stay hidden until the directory holds at least this many
 // records. The note shown in their place uses this number automatically.
 const STATS_MIN_RECORDS = 10;
+
+// ---------------------------------------------------------------------------
+// Languages: text this script writes, in English, Uzbek and Russian
+// ---------------------------------------------------------------------------
+
+// The translations come from olimlar-atlas-translations.md (the reference) and
+// only from the maintainer; keys match that file. Change all three languages
+// together. Scholar records themselves stay in English.
+// count_all holds one form per plural category (Intl.PluralRules): Uzbek uses one
+// form for every number; Russian uses one, few and many.
+const TEXT = {
+  en: {
+    count_all: {one: "{n} scholar", other: "{n} scholars"},
+    no_matches: "No scholars match these filters. Clear a filter or try a shorter search.",
+    load_error: "The scholar records could not be loaded. Check that scholars.json sits next to this page, then reload.",
+    also: "Also:",
+    research_fields: "Research fields",
+    education: "Education",
+    phd: "PhD:",
+    links: "Links",
+    website: "Website",
+    position_sources: "Position sources",
+    verified: "Verified {date}",
+    statistics_note: "Statistics will appear once the directory holds at least {n} records.",
+    form_button: "Submit or correct a record",
+    count_filtered: "{m} of {n} scholars",
+  },
+  uz: {
+    count_all: {other: "{n} nafar olim"},
+    no_matches: "Tanlangan filtrlarga mos olim topilmadi. Filtrlardan birini bekor qiling yoki qisqaroq so‘rov kiriting.",
+    load_error: "Olimlar haqidagi ma’lumotlarni yuklab bo‘lmadi. Sahifani qayta yuklang.",
+    also: "Shuningdek:",
+    research_fields: "Tadqiqot yo‘nalishlari",
+    education: "Ta’lim",
+    phd: "PhD:",
+    links: "Havolalar",
+    website: "Veb-sayt",
+    position_sources: "Lavozimni tasdiqlovchi manbalar",
+    verified: "Tekshirilgan: {date}",
+    statistics_note: "Katalogda kamida {n} nafar olimning profili bo‘lganda statistika e’lon qilinadi.",
+    form_button: "Profil qo‘shish yoki yangilash",
+    count_filtered: "{n} nafar olimdan {m} nafari",
+  },
+  ru: {
+    count_all: {one: "{n} учёный", few: "{n} учёных", many: "{n} учёных"},
+    no_matches: "По выбранным фильтрам ничего не найдено. Снимите один из фильтров или сократите поисковый запрос.",
+    load_error: "Не удалось загрузить профили учёных. Обновите страницу.",
+    also: "Также:",
+    research_fields: "Направления исследований",
+    education: "Образование",
+    phd: "PhD:",
+    links: "Ссылки",
+    website: "Сайт",
+    position_sources: "Источники, подтверждающие должность",
+    verified: "Проверено: {date}",
+    statistics_note: "Статистика появится, когда в каталоге будет не менее {n} профилей.",
+    form_button: "Добавить или обновить профиль",
+    count_filtered: "{m} из {n} учёных",
+  },
+};
+
+// Discipline names: scholars.json and the filters keep the English value; the
+// page shows the name in its own language. Search matches all three.
+const AREAS = {
+  "Engineering": {uz: "Muhandislik fanlari", ru: "Инженерные науки"},
+  "Mathematics and computing": {uz: "Matematika va informatika", ru: "Математика и информатика"},
+  "Physical sciences": {uz: "Fizika va kimyo fanlari", ru: "Физические науки"},
+  "Life sciences": {uz: "Hayot haqidagi fanlar", ru: "Науки о жизни"},
+  "Medicine and health": {uz: "Tibbiyot va sog‘liqni saqlash", ru: "Медицина и здравоохранение"},
+  "Social sciences": {uz: "Ijtimoiy fanlar", ru: "Социальные науки"},
+  "Business and economics": {uz: "Biznes va iqtisodiyot", ru: "Бизнес и экономика"},
+  "Humanities": {uz: "Gumanitar fanlar", ru: "Гуманитарные науки"},
+  "Arts and design": {uz: "San’at va dizayn", ru: "Искусство и дизайн"},
+  "Law and policy": {uz: "Huquq va siyosat", ru: "Право и политика"},
+  "Education": {uz: "Ta’lim", ru: "Образование"},
+};
+
+// This page's language: "en", "uz" or "ru".
+const LANG = TEXT[document.documentElement.lang] ? document.documentElement.lang : "en";
+const T = TEXT[LANG];
+
+// Address of scholars.json: next to this script, so the pages in uz/ and ru/
+// load the same file.
+const DATA_URL = new URL("scholars.json", document.currentScript.src).href;
 
 // ---------------------------------------------------------------------------
 // Helpers
@@ -30,6 +115,23 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({
   "'": "&#39;",
 }[c]));
 
+// Fills {name} placeholders in a text from the tables above.
+const fmt = (text, values) => text.replace(/\{(\w+)\}/g, (m, k) => values[k]);
+
+// "{n} scholars" in this page's language, with the plural form the number needs.
+const plural = new Intl.PluralRules(LANG);
+const scholars = n => {
+  const forms = T.count_all;
+  return fmt(forms[plural.select(n)] || forms.other || forms.many, {n});
+};
+
+// A discipline's name in this page's language.
+const areaName = a => LANG === "en" ? a : (AREAS[a] || {})[LANG] || a;
+
+// Lowercases text and treats the apostrophe variants ' ’ ‘ ` ʻ ʼ as one
+// character, so "o'zbek" matches "o‘zbek".
+const norm = s => String(s ?? "").toLowerCase().replace(/['’‘`ʻʼ]/g, "'");
+
 // All scholar records, sorted by surname once scholars.json has loaded.
 let DATA = [];
 
@@ -39,7 +141,7 @@ if (FORM_URL) {
   a.href = FORM_URL;
   a.target = "_blank";
   a.rel = "noopener";
-  a.textContent = "Submit or correct a record";
+  a.textContent = T.form_button;
   a.removeAttribute("aria-disabled");
 }
 
@@ -47,13 +149,14 @@ if (FORM_URL) {
 // Functions
 // ---------------------------------------------------------------------------
 
-// Counts records by the value of one field, largest count first, then alphabetically.
-function tally(rows, key) {
+// Counts records by the value of one field, largest count first, then
+// alphabetically by the label shown (name gives the label for a value).
+function tally(rows, key, name = v => v) {
   const m = new Map();
   rows.filter(r => r[key]).forEach(r => m.set(r[key], (m.get(r[key]) || 0) + 1));
   return [...m]
-    .map(([label, n]) => ({label, n}))
-    .sort((a, b) => b.n - a.n || a.label.localeCompare(b.label));
+    .map(([value, n]) => ({label: name(value), n}))
+    .sort((a, b) => b.n - a.n || a.label.localeCompare(b.label, LANG));
 }
 
 // Draws one statistics bar chart into the element with the given id.
@@ -64,9 +167,11 @@ function bars(id, items, total) {
   $(id).innerHTML = items.map(i => `<div class="bar-row"><span>${esc(i.label)}</span><b>${i.n}<span class="pct"> · ${Math.round(share(i.n))}%</span></b><div class="track"><i style="width:${share(i.n).toFixed(1)}%"></i></div></div>`).join("");
 }
 
-// Adds options to a filter drop-down.
-function fill(id, values) {
-  $(id).insertAdjacentHTML("beforeend", values.map(v => `<option value="${esc(v)}">${esc(v)}</option>`).join(""));
+// Adds options to a filter drop-down, sorted by the label shown. The value stays
+// the English one from scholars.json; name gives the label for a value.
+function fill(id, values, name = v => v) {
+  const sorted = values.slice().sort((x, y) => name(x).localeCompare(name(y), LANG));
+  $(id).insertAdjacentHTML("beforeend", sorted.map(v => `<option value="${esc(v)}">${esc(name(v))}</option>`).join(""));
 }
 
 // Builds the HTML for one scholar's row and its expandable details.
@@ -90,37 +195,38 @@ function record(r) {
   const city = cityWord && !cityWord.test(r.institution || "") ? r.city : "";
   const links = [
     orcid ? `<li>ORCID <a href="https://orcid.org/${esc(orcid)}" rel="noopener">${esc(orcid)}</a></li>` : "",
-    website ? `<li>Website <a href="${esc(website)}" rel="noopener">${esc(website.replace(/^https?:\/\//i, "").replace(/\/$/, ""))}</a></li>` : "",
+    website ? `<li>${esc(T.website)} <a href="${esc(website)}" rel="noopener">${esc(website.replace(/^https?:\/\//i, "").replace(/\/$/, ""))}</a></li>` : "",
   ].join("");
   return `<details><summary>
     <span><span class="name">${esc(r.name)}</span><br><span class="sub">${esc(r.rank)}</span></span>
     <span class="sub">${esc(r.department)}<br>${esc([r.institution, city, r.region, r.country].filter(Boolean).join(", "))}</span>
-    <span class="pill">${esc(r.area)}</span></summary>
+    <span class="pill">${esc(areaName(r.area))}</span></summary>
     <div class="detail">
-      ${others ? `<div class="sub also">Also: ${esc(others)}</div>` : ""}
-      <div><h3>Research fields</h3>${fields}</div>
-      ${phd ? `<div><h3>Education</h3>PhD: ${esc(phd)}</div>` : ""}
-      ${links ? `<div><h3>Links</h3><ul>${links}</ul></div>` : ""}
-      <div><h3>Position sources</h3><ul>${(r.sources || []).map(s => `<li><a href="${esc(safe(s.url))}" rel="noopener">${esc(s.label)}</a></li>`).join("")}</ul><span class="sub">Verified ${esc(r.verified)}</span></div>
+      ${others ? `<div class="sub also">${esc(T.also)} ${esc(others)}</div>` : ""}
+      <div><h3>${esc(T.research_fields)}</h3>${fields}</div>
+      ${phd ? `<div><h3>${esc(T.education)}</h3>${esc(T.phd)} ${esc(phd)}</div>` : ""}
+      ${links ? `<div><h3>${esc(T.links)}</h3><ul>${links}</ul></div>` : ""}
+      <div><h3>${esc(T.position_sources)}</h3><ul>${(r.sources || []).map(s => `<li><a href="${esc(safe(s.url))}" rel="noopener">${esc(s.label)}</a></li>`).join("")}</ul><span class="sub">${esc(fmt(T.verified, {date: r.verified}))}</span></div>
     </div></details>`;
 }
 
 // Applies the search box and filters, then redraws the count and the scholar list.
+// Search covers the English record text and the discipline name in all three languages.
 function render() {
-  const q = $("q").value.trim().toLowerCase();
+  const q = norm($("q").value.trim());
   const a = $("fArea").value;
   const c = $("fCountry").value;
   const rows = DATA.filter(r =>
     (!a || r.area === a) &&
     (!c || r.country === c) &&
-    (!q || [r.name, ...(r.other_names || []), r.rank, r.department, r.institution, r.area, ...(r.fields || [])].join(" ").toLowerCase().includes(q)));
+    (!q || norm([r.name, ...(r.other_names || []), r.rank, r.department, r.institution, r.area, ...Object.values(AREAS[r.area] || {}), ...(r.fields || [])].join(" ")).includes(q)));
   $("count").textContent = rows.length === DATA.length
-    ? `${DATA.length} ${DATA.length === 1 ? "scholar" : "scholars"}`
-    : `${rows.length} of ${DATA.length} scholars`;
+    ? scholars(DATA.length)
+    : fmt(T.count_filtered, {m: rows.length, n: DATA.length});
   $("reset").hidden = !(q || a || c);
   $("list").innerHTML = rows.length
     ? rows.map(record).join("")
-    : `<div class="empty">No scholars match these filters. Clear a filter or try a shorter search.</div>`;
+    : `<div class="empty">${esc(T.no_matches)}</div>`;
 }
 
 // ---------------------------------------------------------------------------
@@ -129,7 +235,7 @@ function render() {
 
 // Loads scholars.json, then fills the filters and statistics and draws the list.
 // If the file cannot be loaded, shows an explanation in place of the list.
-fetch("scholars.json")
+fetch(DATA_URL)
   .then(r => {
     if (!r.ok) throw new Error(r.status);
     return r.json();
@@ -141,19 +247,19 @@ fetch("scholars.json")
     DATA = d.slice().sort((x, y) => sortKey(x).localeCompare(sortKey(y)) || x.name.localeCompare(y.name));
     // Lists the distinct values of one field, sorted.
     const uniq = k => [...new Set(DATA.map(r => r[k]))].sort();
-    fill("fArea", uniq("area"));
+    fill("fArea", uniq("area"), areaName);
     fill("fCountry", uniq("country"));
     const few = DATA.length < STATS_MIN_RECORDS;
-    $("statsNote").textContent = `Statistics will appear once the directory holds at least ${STATS_MIN_RECORDS} records.`;
+    $("statsNote").textContent = fmt(T.statistics_note, {n: STATS_MIN_RECORDS});
     $("statsNote").hidden = !few;
     $("statsGrid").hidden = few;
-    bars("stArea", tally(DATA, "area"), DATA.length);
+    bars("stArea", tally(DATA, "area", areaName), DATA.length);
     bars("stCountry", tally(DATA, "country"), DATA.length);
     render();
   })
   .catch(() => {
     $("count").textContent = "";
-    $("list").innerHTML = `<div class="empty">The scholar records could not be loaded. Check that scholars.json sits next to this page, then reload.</div>`;
+    $("list").innerHTML = `<div class="empty">${esc(T.load_error)}</div>`;
   });
 
 // Redraws the list whenever the search box or a filter changes.

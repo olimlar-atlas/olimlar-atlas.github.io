@@ -4,13 +4,21 @@ Olimlar Atlas is a public directory of scholars from Uzbekistan at universities
 worldwide, served by GitHub Pages at https://olimlar-atlas.github.io/ from the
 root of the `main` branch.
 
-The site is three source files plus the data:
+The site is three source files, two language pages and the data:
 
-- `index.html`: the page's content and structure.
-- `styles.css`: all styling, loaded by `index.html`.
-- `app.js`: all behavior, loaded by `index.html`. Its settings (`FORM_URL`,
-  `STATS_MIN_RECORDS`) are at the top.
-- `scholars.json`: the data the page reads.
+- `index.html`: the English page's content and structure, at `/`.
+- `uz/index.html` and `ru/index.html`: the Uzbek and Russian pages, at `/uz/`
+  and `/ru/`. Same structure as `index.html`, with the text translated; they
+  load the shared files from the folder above (`../styles.css`, `../app.js`,
+  the icons). See "Languages" below.
+- `styles.css`: all styling, loaded by all three pages.
+- `app.js`: all behavior, loaded by all three pages. Its settings (`FORM_URL`,
+  `STATS_MIN_RECORDS`) are at the top, followed by the text it writes in each
+  language (`TEXT`) and the discipline names (`AREAS`).
+- `scholars.json`: the data all three pages read. There is one copy.
+- `olimlar-atlas-translations.md`: the approved translations of every piece of
+  interface text, the reference for the language pages and for `TEXT` and
+  `AREAS` in `app.js`.
 - Icons, all in fixed colors (#9b2335 petals, #1c1b1a ring and dots, #fbf9f7
   light areas), because CSS variables don't work in standalone files:
   - `favicon.svg`: the tab icon, a simplified rosette (thicker ring, broader
@@ -20,15 +28,38 @@ The site is three source files plus the data:
     `favicon.svg`. Regenerate them whenever it changes; don't edit by hand.
   - `apple-touch-icon.png`: 180x180, the full header rosette on the light
     background. Regenerate it if the logo changes.
-- `robots.txt` (allows all crawlers) and `sitemap.xml` (lists the home page):
-  for search engines.
+- `robots.txt` (allows all crawlers) and `sitemap.xml` (lists the three
+  language pages): for search engines.
 
-Keep this structure: no CSS or JavaScript inside `index.html`, and no other
-source files. Do not redesign or restructure the site. Keep all three files
-formatted with 2-space indentation, one CSS declaration per line and one HTML
-element per line where practical, and keep the section comments in place. The
-two rosette drawings in `index.html` are generated artwork: do not edit them by
-hand.
+Keep this structure: no CSS or JavaScript inside the three pages, and no other
+source files. Do not copy `styles.css`, `app.js`, `scholars.json` or the icons
+into `uz/` or `ru/`. Do not redesign or restructure the site. Keep the source
+files formatted with 2-space indentation, one CSS declaration per line and one
+HTML element per line where practical, and keep the section comments in place.
+The two rosette drawings in the pages are generated artwork, identical in all
+three pages: do not edit them by hand.
+
+## Languages
+
+- The site is in English (`/`), Uzbek (`/uz/`) and Russian (`/ru/`). Every
+  change to visible text must be made in all three languages at once: in the
+  three pages, and in `TEXT` and `AREAS` in `app.js` for text the script writes.
+- Translations come only from the maintainer. Never write, change or improve
+  an Uzbek or Russian text yourself, even a small one. If a change needs text
+  that has no approved translation, stop and ask the maintainer for it.
+- `olimlar-atlas-translations.md` is the reference. The pages and the tables in
+  `app.js` must match it exactly; when the maintainer approves new or changed
+  text, update the file too.
+- Uzbek uses the left single quotation mark (‘, as in o‘ and g‘) and the right
+  single quotation mark (’) for the tutuq belgisi, never a plain apostrophe.
+- Scholar records are not translated: names, titles, departments,
+  institutions, research fields and country names stay in English on every
+  page. Only discipline names are translated, for display; the value in
+  `scholars.json` and the filter values stay in English.
+- Each address always shows its own language: no remembering the visitor's
+  choice, no redirects and no browser-language detection.
+- Every page lists all three in its hreflang links, and `sitemap.xml` lists all
+  three pages.
 
 ## Data rules
 
@@ -95,11 +126,13 @@ hand.
   - Education
 - The list is fixed. Never add, rename or remove a discipline without the
   maintainer's approval.
+- A new discipline also needs the maintainer's Uzbek and Russian names for it.
 - When a discipline is added, check that its label still fits the directory's
-  label column at desktop widths: the minimum width on `.list summary` in
-  `styles.css` (currently 12rem, wide enough for "Mathematics and computing").
-  If it doesn't fit, the columns stop lining up; raising that width needs the
-  maintainer's approval too.
+  label column at desktop widths, in all three languages: the minimum width on
+  `.list summary` in `styles.css` is 12rem for English and Uzbek (wide enough
+  for "Tibbiyot va sog‘liqni saqlash") and 13rem on the Russian page (wide
+  enough for "Медицина и здравоохранение"). If a label doesn't fit, the columns
+  stop lining up; raising a width needs the maintainer's approval too.
 
 ## File format
 
@@ -117,7 +150,7 @@ hand.
   step unless the maintainer agrees to one.
 - Ask the maintainer before making design changes or adding dependencies.
 - The page loads two outside resources: Google Fonts (the two typefaces) and
-  GoatCounter (visitor counting, the script at the end of `index.html`). Do not
+  GoatCounter (visitor counting, the script at the end of each page). Do not
   add any other tracking or analytics without the maintainer's approval.
 
 ## Copyright

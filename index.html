@@ -11,14 +11,18 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <meta name="claude:search" content="A searchable directory of academics from Uzbekistan working at universities and research institutions worldwide. Visitors search by name, field or institution, filter by discipline and country, open a record to see its sources, and read summary statistics and the inclusion criteria. A clean reference site in warm paper, ink and pomegranate red with a suzani rosette logo, with a scholar list, bar charts and a criteria section;">
+  <!-- The same page in each language, for search engines. Keep identical in all three pages. -->
+  <link rel="alternate" hreflang="en" href="https://olimlar-atlas.github.io/">
+  <link rel="alternate" hreflang="uz" href="https://olimlar-atlas.github.io/uz/">
+  <link rel="alternate" hreflang="ru" href="https://olimlar-atlas.github.io/ru/">
+  <link rel="alternate" hreflang="x-default" href="https://olimlar-atlas.github.io/">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-  <!-- Header: logo, navigation, title and introduction -->
+  <!-- Header: logo, navigation, language menu, title and introduction -->
   <header class="wrap">
     <div class="bar">
       <a class="brand" href="#top" id="top">
@@ -32,6 +36,12 @@
         <a href="#criteria">Criteria</a>
         <a href="#about">About</a>
         <a href="#contribute">Contribute</a>
+      </nav>
+      <!-- Language menu: each link opens the top of the page in that language. -->
+      <nav class="langs" aria-label="Language">
+        <a href="./" hreflang="en" lang="en" aria-current="page">English</a>
+        <a href="uz/" hreflang="uz" lang="uz">O‘zbekcha</a>
+        <a href="ru/" hreflang="ru" lang="ru">Русский</a>
       </nav>
     </div>
     <div class="intro">

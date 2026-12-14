@@ -122,7 +122,7 @@ section {
 }
 
 /* ==========================================================================
-   Header: logo, navigation and intro
+   Header: logo, section and language menus, and intro
    ========================================================================== */
 
 header .bar {
@@ -134,7 +134,9 @@ header .bar {
   padding: 18px 0;
 }
 
+/* The logo keeps the left; the section menu and language menu sit on the right. */
 .brand {
+  margin-right: auto;
   display: flex;
   align-items: center;
   gap: 10px;
@@ -166,6 +168,36 @@ nav a {
 
 nav a:hover {
   color: var(--accent);
+}
+
+/* Language menu: set off from the section menu by a rule; the current
+   language is in ink rather than the muted link color. */
+.langs {
+  gap: 4px 14px;
+  padding-left: 20px;
+  border-left: 1px solid var(--line);
+}
+
+.langs a[aria-current="page"] {
+  color: var(--ink);
+}
+
+/* Below 960px the header no longer fits on one line in every language (Uzbek
+   needs the most room), so the language menu takes its own line, without the
+   rule: under the section menu on the right, and on phones at the left. */
+@media (max-width: 959px) {
+  .langs {
+    flex-basis: 100%;
+    justify-content: flex-end;
+    padding-left: 0;
+    border-left: 0;
+  }
+}
+
+@media (max-width: 720px) {
+  .langs {
+    justify-content: flex-start;
+  }
 }
 
 .intro {
@@ -204,6 +236,13 @@ nav a:hover {
 /* ==========================================================================
    Directory: search and filters, result count, scholar list and records
    ========================================================================== */
+
+/* Uzbek and Russian pages only: "Records are shown in English", set close
+   under the directory intro. */
+.records-note {
+  margin-top: -14px;
+  font-size: .9rem;
+}
 
 .tools {
   display: grid;
@@ -276,6 +315,14 @@ nav a:hover {
   padding: 14px 18px;
   cursor: pointer;
   list-style: none;
+}
+
+/* The Russian page's longest discipline, "Медицина и здравоохранение", needs a
+   wider label column. Desktop only: phones keep the single column below. */
+@media (min-width: 721px) {
+  html[lang="ru"] .list summary {
+    grid-template-columns: 1.2fr 1.3fr minmax(13rem, auto);
+  }
 }
 
 .list summary::-webkit-details-marker {

@@ -3,7 +3,9 @@
 A public, source-backed directory of scholars from Uzbekistan at universities
 worldwide. "Olimlar" is Uzbek for "scholars".
 
-Site: https://olimlar-atlas.github.io/
+Site: https://olimlar-atlas.github.io/ (English),
+https://olimlar-atlas.github.io/uz/ (Uzbek) and
+https://olimlar-atlas.github.io/ru/ (Russian).
 
 It lists scholars who hold an academic position at a recognized university or
 research institution anywhere in the world and who were born, raised or
@@ -12,12 +14,14 @@ interview, personal website or public post.
 
 ## How it works
 
-The site is a static page with no build step:
+The site is three static pages, one per language, with no build step:
 
-- `index.html`, `styles.css` and `app.js` are the page.
+- `index.html` (English), `uz/index.html` (Uzbek) and `ru/index.html`
+  (Russian) are the pages. All three share `styles.css` and `app.js`.
 - `favicon.svg`, `favicon-32.png`, `favicon.ico` and `apple-touch-icon.png` are
-  its icons.
-- `scholars.json` is the data. The page loads it, and anyone can download it.
+  their icons.
+- `scholars.json` is the data. All three pages load it, and anyone can
+  download it.
 
 Each record lists a scholar's current position, with the rank title exactly
 as their university states it, the institution's country and, where useful, a
@@ -37,12 +41,14 @@ affiliated with or funded by any university, government, or other organization.
 
 | File | What it holds | Edit it to change |
 | --- | --- | --- |
-| `index.html` | The page's text and structure, one commented block per section: header, directory, statistics, criteria, about, contribute, footer | Any wording on the page |
+| `index.html` | The English page's text and structure, one commented block per section: header, directory, statistics, criteria, about, contribute, footer | Any wording on the page, together with the two other languages |
+| `uz/index.html`, `ru/index.html` | The Uzbek and Russian pages: the same structure as `index.html`, with the approved translations | The same wording, in that language |
+| `olimlar-atlas-translations.md` | Every approved translation of the interface text, in English, Uzbek and Russian | The reference for all three languages (see "Languages") |
 | `styles.css` | All styling, under the same section headings, with the color variables at the top | Colors, fonts, spacing and layout |
-| `app.js` | All behavior: loading the data, search and filters, the records, the statistics and the Contribute button | How the page works |
+| `app.js` | All behavior: loading the data, search and filters, the records, the statistics, the Contribute button and the language menu, plus the text it writes in each language | How the page works |
 | `scholars.json` | The scholar records | Who is listed (see below) |
 | `favicon.svg`, `favicon-32.png`, `favicon.ico` | The browser tab icon: a simplified rosette that stays legible at 16 pixels. The PNG and ICO are rendered from the SVG | `favicon.svg`, then regenerate the other two |
-| `robots.txt`, `sitemap.xml` | Instructions for search engines: all crawlers are allowed, and the sitemap lists the home page | Only if pages are added |
+| `robots.txt`, `sitemap.xml` | Instructions for search engines: all crawlers are allowed, and the sitemap lists the three language pages | Only if pages are added |
 | `apple-touch-icon.png` | The phone home-screen icon: the full header rosette on the light background | Nothing by hand: regenerate it if the logo changes |
 
 The settings you are most likely to change are at the top of `app.js`:
@@ -51,8 +57,8 @@ The settings you are most likely to change are at the top of `app.js`:
 - `STATS_MIN_RECORDS`: how many records the directory needs before the
   statistics appear (currently 10).
 
-The two rosette drawings in `index.html` are generated artwork. Do not edit
-them by hand.
+The two rosette drawings in the pages are generated artwork, identical in all
+three. Do not edit them by hand.
 
 The page loads two outside resources: Google Fonts, for its two typefaces, and
 GoatCounter, which counts visits without cookies and without identifying
@@ -60,8 +66,35 @@ visitors. Counts are at https://olimlar-atlas.goatcounter.com/ (login required).
 analytics may be added without the maintainer's approval.
 
 To preview changes, run `python3 -m http.server` in this folder and open
-http://localhost:8000/. Opening `index.html` directly from disk usually won't
-load the records, because most browsers block that.
+http://localhost:8000/ (and /uz/ and /ru/). Opening `index.html` directly from
+disk usually won't load the records, because most browsers block that.
+
+## Languages
+
+The site is in English, Uzbek and Russian. Each page has a language menu in its
+header that opens the top of the page in another language. Each
+address always shows its own language: the site does not remember the
+visitor's choice, redirect, or follow the browser's language.
+
+- **Every change to visible text is made in all three languages**: in the three
+  pages, and, for text the script writes (counts, messages, record labels, the
+  statistics note), in the `TEXT` table at the top of `app.js`.
+- **Translations come only from the maintainer.** `olimlar-atlas-translations.md`
+  is the reference: the pages and `app.js` match it exactly, and it is updated
+  whenever approved text changes.
+- Uzbek is written in Latin script with the left single quotation mark (‘, as
+  in o‘ and g‘) and the right single quotation mark (’) for the tutuq belgisi,
+  not a plain apostrophe.
+- Scholar records are not translated: names, titles, departments,
+  institutions, research fields and country names stay in English. A note on
+  the Uzbek and Russian pages says so.
+- Discipline names are translated for display (labels, the filter, the
+  statistics) through the `AREAS` table in `app.js`; the value in
+  `scholars.json` stays in English.
+- Search, on every page, also matches discipline names in all three languages,
+  and treats the apostrophe variants ' ’ ‘ ` ʻ ʼ as the same character.
+- Counts use the plural rules of each language: "1 учёный", "2 учёных",
+  "21 учёный" in Russian; one form, "nafar olim", for every number in Uzbek.
 
 ## Adding a scholar
 
@@ -177,12 +210,16 @@ The `area` field takes exactly one of these values, written as shown:
 - Law and policy
 - Education
 
-The list is fixed. Adding a discipline needs the maintainer's approval and a
-check that its label still fits the directory's label column at desktop
-widths. That column's minimum width is set on `.list summary` in `styles.css`
-(currently 12rem, wide enough for "Mathematics and computing", the longest
-value). If a new label is wider, raise that width so the columns stay lined
-up from row to row.
+The page shows each discipline's approved Uzbek and Russian name on those
+pages (see "Languages").
+
+The list is fixed. Adding a discipline needs the maintainer's approval, its
+Uzbek and Russian names, and a check that its label still fits the directory's
+label column at desktop widths in all three languages. That column's minimum
+width is set on `.list summary` in `styles.css`: 12rem for English and Uzbek
+(wide enough for "Tibbiyot va sog‘liqni saqlash") and 13rem on the Russian
+page (wide enough for "Медицина и здравоохранение"). If a new label is wider,
+raise that width so the columns stay lined up from row to row.
 
 ## Corrections and removal
 

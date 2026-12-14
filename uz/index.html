@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="uz">
+<!-- Uzbek version of index.html. Keep its structure identical to index.html; its text comes from olimlar-atlas-translations.md. -->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Olimlar Atlas</title>
+  <meta name="description" content="Dunyo universitetlari va ilmiy muassasalarida faoliyat yuritayotgan o‘zbekistonlik olimlarning ochiq katalogi. Ma’lumotlar ochiq manbalar asosida tekshiriladi. Ism, soha yoki muassasa bo‘yicha qidiring.">
+  <!-- Browser tab and home-screen icons, drawn from the header rosette. favicon.ico is not linked: browsers that ask for it by default find it at the site root. -->
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <!-- The same page in each language, for search engines. Keep identical in all three pages. -->
+  <link rel="alternate" hreflang="en" href="https://olimlar-atlas.github.io/">
+  <link rel="alternate" hreflang="uz" href="https://olimlar-atlas.github.io/uz/">
+  <link rel="alternate" hreflang="ru" href="https://olimlar-atlas.github.io/ru/">
+  <link rel="alternate" hreflang="x-default" href="https://olimlar-atlas.github.io/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+
+  <!-- Header: logo, navigation, language menu, title and introduction -->
+  <header class="wrap">
+    <div class="bar">
+      <a class="brand" href="#top" id="top">
+        <!-- Rosette logo: generated artwork. Do not edit by hand. -->
+        <svg viewBox="-112 -112 224 224" aria-hidden="true"><g transform="rotate(0)"><circle cy="-78" r="20" fill="var(--accent)"/></g><g transform="rotate(30)"><circle cy="-78" r="20" fill="var(--accent)"/></g><g transform="rotate(60)"><circle cy="-78" r="20" fill="var(--accent)"/></g><g transform="rotate(90)"><circle cy="-78" r="20" fill="var(--accent)"/></g><g transform="rotate(120)"><circle cy="-78" r="20" fill="var(--accent)"/></g><g transform="rotate(150)"><circle cy="-78" r="20" fill="var(--accent)"/></g><g transform="rotate(180)"><circle cy="-78" r="20" fill="var(--accent)"/></g><g transform="rotate(210)"><circle cy="-78" r="20" fill="var(--accent)"/></g><g transform="rotate(240)"><circle cy="-78" r="20" fill="var(--accent)"/></g><g transform="rotate(270)"><circle cy="-78" r="20" fill="var(--accent)"/></g><g transform="rotate(300)"><circle cy="-78" r="20" fill="var(--accent)"/></g><g transform="rotate(330)"><circle cy="-78" r="20" fill="var(--accent)"/></g><g transform="scale(1.12)"><circle r="68" fill="var(--ink)"/><circle r="61" fill="var(--bg)"/><g transform="rotate(0)"><path d="M0 -56C13 -46 13 -28 0 -17C-13 -28 -13 -46 0 -56Z" fill="var(--accent)"/></g><g transform="rotate(45)"><path d="M0 -56C13 -46 13 -28 0 -17C-13 -28 -13 -46 0 -56Z" fill="var(--accent)"/></g><g transform="rotate(90)"><path d="M0 -56C13 -46 13 -28 0 -17C-13 -28 -13 -46 0 -56Z" fill="var(--accent)"/></g><g transform="rotate(135)"><path d="M0 -56C13 -46 13 -28 0 -17C-13 -28 -13 -46 0 -56Z" fill="var(--accent)"/></g><g transform="rotate(180)"><path d="M0 -56C13 -46 13 -28 0 -17C-13 -28 -13 -46 0 -56Z" fill="var(--accent)"/></g><g transform="rotate(225)"><path d="M0 -56C13 -46 13 -28 0 -17C-13 -28 -13 -46 0 -56Z" fill="var(--accent)"/></g><g transform="rotate(270)"><path d="M0 -56C13 -46 13 -28 0 -17C-13 -28 -13 -46 0 -56Z" fill="var(--accent)"/></g><g transform="rotate(315)"><path d="M0 -56C13 -46 13 -28 0 -17C-13 -28 -13 -46 0 -56Z" fill="var(--accent)"/></g><g transform="rotate(22.5)"><circle cy="-48" r="4.5" fill="var(--ink)"/></g><g transform="rotate(67.5)"><circle cy="-48" r="4.5" fill="var(--ink)"/></g><g transform="rotate(112.5)"><circle cy="-48" r="4.5" fill="var(--ink)"/></g><g transform="rotate(157.5)"><circle cy="-48" r="4.5" fill="var(--ink)"/></g><g transform="rotate(202.5)"><circle cy="-48" r="4.5" fill="var(--ink)"/></g><g transform="rotate(247.5)"><circle cy="-48" r="4.5" fill="var(--ink)"/></g><g transform="rotate(292.5)"><circle cy="-48" r="4.5" fill="var(--ink)"/></g><g transform="rotate(337.5)"><circle cy="-48" r="4.5" fill="var(--ink)"/></g><circle r="15" fill="var(--ink)"/><circle r="9" fill="var(--bg)"/><circle r="4.5" fill="var(--accent)"/></g></svg>
+        Olimlar Atlas
+      </a>
+      <nav aria-label="Bo‘limlar">
+        <a href="#directory">Katalog</a>
+        <a href="#statistics">Statistika</a>
+        <a href="#criteria">Mezonlar</a>
+        <a href="#about">Loyiha haqida</a>
+        <a href="#contribute">Hissa qo‘shish</a>
+      </nav>
+      <!-- Language menu: each link opens the top of the page in that language. -->
+      <nav class="langs" aria-label="Til">
+        <a href="../" hreflang="en" lang="en">English</a>
+        <a href="./" hreflang="uz" lang="uz" aria-current="page">O‘zbekcha</a>
+        <a href="../ru/" hreflang="ru" lang="ru">Русский</a>
+      </nav>
+    </div>
+    <div class="intro">
+      <div>
+        <h1>Dunyo universitetlaridagi o‘zbekistonlik olimlar</h1>
+        <p>O‘zbekiston bilan bog‘liq olimlarning ochiq katalogi. Ma’lumotlar ochiq manbalar asosida tekshiriladi. Katalog dunyoning tan olingan universitetlari va ilmiy muassasalarida faoliyat yuritayotgan olimlarni qamrab oladi.</p>
+      </div>
+      <!-- Large rosette illustration: generated artwork. Do not edit by hand. -->
+      <svg viewBox="-112 -112 224 224" class="art" aria-hidden="true"><circle r="98" fill="none" stroke="var(--ink)" stroke-width="2.5"/><g transform="rotate(0)"><path d="M0 -98C8 -112 22 -112 30 -102C20 -94 8 -92 0 -98Z" fill="var(--ink)"/></g><g transform="rotate(30)"><path d="M0 -98C8 -112 22 -112 30 -102C20 -94 8 -92 0 -98Z" fill="var(--ink)"/></g><g transform="rotate(60)"><path d="M0 -98C8 -112 22 -112 30 -102C20 -94 8 -92 0 -98Z" fill="var(--ink)"/></g><g transform="rotate(90)"><path d="M0 -98C8 -112 22 -112 30 -102C20 -94 8 -92 0 -98Z" fill="var(--ink)"/></g><g transform="rotate(120)"><path d="M0 -98C8 -112 22 -112 30 -102C20 -94 8 -92 0 -98Z" fill="var(--ink)"/></g><g transform="rotate(150)"><path d="M0 -98C8 -112 22 -112 30 -102C20 -94 8 -92 0 -98Z" fill="var(--ink)"/></g><g transform="rotate(180)"><path d="M0 -98C8 -112 22 -112 30 -102C20 -94 8 -92 0 -98Z" fill="var(--ink)"/></g><g transform="rotate(210)"><path d="M0 -98C8 -112 22 -112 30 -102C20 -94 8 -92 0 -98Z" fill="var(--ink)"/></g><g transform="rotate(240)"><path d="M0 -98C8 -112 22 -112 30 -102C20 -94 8 -92 0 -98Z" fill="var(--ink)"/></g><g transform="rotate(270)"><path d="M0 -98C8 -112 22 -112 30 -102C20 -94 8 -92 0 -98Z" fill="var(--ink)"/></g><g transform="rotate(300)"><path d="M0 -98C8 -112 22 -112 30 -102C20 -94 8 -92 0 -98Z" fill="var(--ink)"/></g><g transform="rotate(330)"><path d="M0 -98C8 -112 22 -112 30 -102C20 -94 8 -92 0 -98Z" fill="var(--ink)"/></g><g transform="rotate(0)"><circle cy="-72" r="15" fill="var(--accent)"/></g><g transform="rotate(22.5)"><circle cy="-72" r="15" fill="var(--accent)"/></g><g transform="rotate(45)"><circle cy="-72" r="15" fill="var(--accent)"/></g><g transform="rotate(67.5)"><circle cy="-72" r="15" fill="var(--accent)"/></g><g transform="rotate(90)"><circle cy="-72" r="15" fill="var(--accent)"/></g><g transform="rotate(112.5)"><circle cy="-72" r="15" fill="var(--accent)"/></g><g transform="rotate(135)"><circle cy="-72" r="15" fill="var(--accent)"/></g><g transform="rotate(157.5)"><circle cy="-72" r="15" fill="var(--accent)"/></g><g transform="rotate(180)"><circle cy="-72" r="15" fill="var(--accent)"/></g><g transform="rotate(202.5)"><circle cy="-72" r="15" fill="var(--accent)"/></g><g transform="rotate(225)"><circle cy="-72" r="15" fill="var(--accent)"/></g><g transform="rotate(247.5)"><circle cy="-72" r="15" fill="var(--accent)"/></g><g transform="rotate(270)"><circle cy="-72" r="15" fill="var(--accent)"/></g><g transform="rotate(292.5)"><circle cy="-72" r="15" fill="var(--accent)"/></g><g transform="rotate(315)"><circle cy="-72" r="15" fill="var(--accent)"/></g><g transform="rotate(337.5)"><circle cy="-72" r="15" fill="var(--accent)"/></g><g><circle r="68" fill="var(--ink)"/><circle r="61" fill="var(--bg)"/><g transform="rotate(0)"><path d="M0 -56C13 -46 13 -28 0 -17C-13 -28 -13 -46 0 -56Z" fill="var(--accent)"/></g><g transform="rotate(45)"><path d="M0 -56C13 -46 13 -28 0 -17C-13 -28 -13 -46 0 -56Z" fill="var(--accent)"/></g><g transform="rotate(90)"><path d="M0 -56C13 -46 13 -28 0 -17C-13 -28 -13 -46 0 -56Z" fill="var(--accent)"/></g><g transform="rotate(135)"><path d="M0 -56C13 -46 13 -28 0 -17C-13 -28 -13 -46 0 -56Z" fill="var(--accent)"/></g><g transform="rotate(180)"><path d="M0 -56C13 -46 13 -28 0 -17C-13 -28 -13 -46 0 -56Z" fill="var(--accent)"/></g><g transform="rotate(225)"><path d="M0 -56C13 -46 13 -28 0 -17C-13 -28 -13 -46 0 -56Z" fill="var(--accent)"/></g><g transform="rotate(270)"><path d="M0 -56C13 -46 13 -28 0 -17C-13 -28 -13 -46 0 -56Z" fill="var(--accent)"/></g><g transform="rotate(315)"><path d="M0 -56C13 -46 13 -28 0 -17C-13 -28 -13 -46 0 -56Z" fill="var(--accent)"/></g><g transform="rotate(22.5)"><circle cy="-48" r="4.5" fill="var(--ink)"/></g><g transform="rotate(67.5)"><circle cy="-48" r="4.5" fill="var(--ink)"/></g><g transform="rotate(112.5)"><circle cy="-48" r="4.5" fill="var(--ink)"/></g><g transform="rotate(157.5)"><circle cy="-48" r="4.5" fill="var(--ink)"/></g><g transform="rotate(202.5)"><circle cy="-48" r="4.5" fill="var(--ink)"/></g><g transform="rotate(247.5)"><circle cy="-48" r="4.5" fill="var(--ink)"/></g><g transform="rotate(292.5)"><circle cy="-48" r="4.5" fill="var(--ink)"/></g><g transform="rotate(337.5)"><circle cy="-48" r="4.5" fill="var(--ink)"/></g><circle r="15" fill="var(--ink)"/><circle r="9" fill="var(--bg)"/><circle r="4.5" fill="var(--accent)"/></g></svg>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <!-- Directory: search, filters and the scholar list (filled in by app.js) -->
+    <section id="directory">
+      <h2>Katalog</h2>
+      <p class="lede">Ism, soha, kafedra yoki muassasa bo‘yicha qidiring. Tadqiqot yo‘nalishlari va lavozimni tasdiqlovchi ochiq manbalarni ko‘rish uchun olimning profilini oching.</p>
+      <p class="lede records-note">Olimlarning profillari ingliz tilida berilgan.</p>
+      <div class="tools">
+        <label for="q">
+          Qidiruv
+          <input id="q" type="search" placeholder="Ism, soha, muassasa" autocomplete="off">
+        </label>
+        <label for="fArea">
+          Fan sohasi
+          <select id="fArea">
+            <option value="">Barcha fan sohalari</option>
+          </select>
+        </label>
+        <label for="fCountry">
+          Mamlakat
+          <select id="fCountry">
+            <option value="">Barcha mamlakatlar</option>
+          </select>
+        </label>
+      </div>
+      <div class="count">
+        <span id="count" aria-live="polite">Ma’lumotlar yuklanmoqda</span>
+        <button type="button" id="reset" hidden>Filtrlarni bekor qilish</button>
+      </div>
+      <div class="list" id="list"></div>
+    </section>
+
+    <!-- Statistics: bar charts (filled in by app.js once there are enough records) -->
+    <section id="statistics">
+      <h2>Statistika</h2>
+      <p class="lede">Statistika e’lon qilingan ma’lumotlar asosida hisoblanadi. Har bir ko‘rsatkichni ochiq ma’lumotlar fayli yordamida qayta hisoblash mumkin.</p>
+      <p class="lede" id="statsNote" hidden>Katalogda kamida 10 nafar olimning profili bo‘lganda statistika e’lon qilinadi.</p>
+      <div class="stats" id="statsGrid">
+        <div>
+          <h3>Fan sohalari bo‘yicha</h3>
+          <div id="stArea"></div>
+        </div>
+        <div>
+          <h3>Mamlakatlar bo‘yicha</h3>
+          <div id="stCountry"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Criteria: who is listed, how records are checked, changes and removal -->
+    <section id="criteria">
+      <h2>Katalogga kiritish mezonlari</h2>
+      <div class="cols">
+        <div>
+          <h3>Katalogga kimlar kiritiladi</h3>
+          <p>O‘zbekiston bilan bog‘liq bo‘lgan va dunyoning tan olingan universitetlari yoki ilmiy muassasalarida akademik lavozimda ishlayotgan olimlar. Buning uchun ikkita shart bajarilishi kerak:</p>
+          <ul>
+            <li><strong>O‘zbekiston bilan aloqaning ochiq manbalar orqali tasdiqlanishi.</strong> Olimning O‘zbekistonda tug‘ilgani, ulg‘aygani yoki ta’lim olganini tasdiqlovchi rezyume (CV), tarjimayi hol, intervyu, shaxsiy veb-sayt yoki ochiq post.</li>
+            <li><strong>Hozirgi akademik lavozim</strong>, universitet yoki institutning veb-sahifasida tasdiqlangan.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Ma’lumotlar qanday tekshiriladi</h3>
+          <p>Har bir profil e’lon qilinishidan oldin vakolatli muharrir tomonidan tekshiriladi. Har bir profilda olimning lavozimini tasdiqlovchi ochiq sahifaga havola beriladi. Atlas uchun etnik mansublik emas, O‘zbekiston bilan aloqa muhim. Bu aloqa nimadan iborat ekani e’lon qilinmaydi.</p>
+        </div>
+        <div>
+          <h3>Profilni yangilash va o‘chirish</h3>
+          <p>Olimlarni katalogga kiritganimizda ularga xabar beramiz. Katalogdagi har bir olim istalgan vaqtda, sababini ko‘rsatmasdan, o‘z profilini tuzatish yoki o‘chirishni so‘rashi mumkin.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- About: purpose of the Atlas and who maintains it -->
+    <section id="about">
+      <h2>Loyiha haqida</h2>
+      <p class="lede">Olimlar Atlas dunyo universitetlari va ilmiy muassasalarida faoliyat yuritayotgan o‘zbekistonlik olimlar haqida ma’lumot to‘playdi. Loyihaning maqsadi ushbu ilmiy hamjamiyatni keng jamoatchilikka tanitish hamda tadqiqotchilar, jurnalistlar, talabalar va qaror qabul qiluvchilar uchun ishonchli ma’lumot manbasini yaratishdir.</p>
+      <p class="lede">Olimlar Atlas Ulugbek Kamilov asos solgan mustaqil tashabbusdir. Barcha profillar e’lon qilinishidan oldin vakolatli muharrirlar tomonidan ochiq e’lon qilingan mezonlar asosida tekshiriladi.</p>
+      <p class="lede">Loyiha hech qanday universitet, hukumat yoki boshqa tashkilot bilan bog‘liq emas va ular tomonidan moliyalashtirilmaydi.</p>
+      <p class="lede">Ma’lumotlarni tuzatish, profilni o‘chirish yoki savol berish uchun «Hissa qo‘shish» bo‘limidagi anketadan foydalaning.</p>
+      <p class="lede">Bu sayt tashriflarni GoatCounter yordamida sanaydi. U cookie fayllaridan foydalanmaydi va tashrif buyuruvchilarning shaxsini aniqlamaydi. Faqat ko‘rilgan sahifa, tashrif qaysi saytdan kelgani, brauzer turi, ekran o‘lchami va mamlakat qayd etiladi.</p>
+    </section>
+
+    <!-- Contribute: submission form button (its link is set in app.js) and data file link -->
+    <section id="contribute">
+      <h2>Hissa qo‘shish</h2>
+      <p class="lede">Katalogga olimni tavsiya qiling, o‘zingiz haqingizda ma’lumot yuboring yoki profilni tuzatish yoxud o‘chirishni so‘rang. Arizalar maxfiy tarzda ko‘rib chiqiladi. Saytda faqat tasdiqlangan ochiq ma’lumotlar e’lon qilinadi.</p>
+      <div class="actions">
+        <a class="btn" id="submitLink" href="#contribute" aria-disabled="true">Anketa tez orada ochiladi</a>
+        <a class="btn alt" href="../scholars.json">Ma’lumotlar faylini ko‘rish (JSON)</a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer: project note and copyright -->
+  <footer class="wrap">
+    Olimlar Atlas. Mustaqil loyiha. Ma’lumotlar va dastur kodi GitHub platformasida ochiq.<br>
+    © 2026 Ulugbek Kamilov. Barcha huquqlar himoyalangan.
+  </footer>
+
+  <script src="../app.js"></script>
+
+  <!-- Visitor counting by GoatCounter (goatcounter.com): no cookies, does not identify visitors.
+       Counts are at https://olimlar-atlas.goatcounter.com/ (login required). -->
+  <script data-goatcounter="https://olimlar-atlas.goatcounter.com/count"
+          async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
