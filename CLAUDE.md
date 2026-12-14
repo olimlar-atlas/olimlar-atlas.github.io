@@ -79,6 +79,28 @@ hand.
 - `rank`: the scholar's title exactly as their university states it. Do not
   translate it or normalize it.
 
+## Allowed disciplines
+
+- `area` must be exactly one of these values, written as shown:
+  - Engineering
+  - Mathematics and computing
+  - Physical sciences
+  - Life sciences
+  - Medicine and health
+  - Social sciences
+  - Business and economics
+  - Humanities
+  - Arts and design
+  - Law and policy
+  - Education
+- The list is fixed. Never add, rename or remove a discipline without the
+  maintainer's approval.
+- When a discipline is added, check that its label still fits the directory's
+  label column at desktop widths: the minimum width on `.list summary` in
+  `styles.css` (currently 12rem, wide enough for "Mathematics and computing").
+  If it doesn't fit, the columns stop lining up; raising that width needs the
+  maintainer's approval too.
+
 ## File format
 
 - Keep `scholars.json` in its readable format at all times: one field per line,

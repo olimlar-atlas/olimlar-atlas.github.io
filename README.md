@@ -125,8 +125,8 @@ Required fields:
 - `institution`: the university or research institution.
 - `country`: the institution's country, as its full English name (for example
   `United States`).
-- `area`: the broad discipline, shown as the label on the record (for example
-  `Engineering`).
+- `area`: the broad discipline, shown as the label on the record. It must be
+  one of the allowed disciplines below (for example `Engineering`).
 - `fields`: one or more research fields.
 - `sources`: at least one public page confirming the current position, each
   with a short `label` and its `url`.
@@ -160,6 +160,29 @@ Optional fields (leave out any that are unknown):
 - `previous_appointments`: earlier positions, each with `institution`,
   `country`, `rank` (as that institution stated it), `start_year` and
   `end_year`. Not shown yet.
+
+## Allowed disciplines
+
+The `area` field takes exactly one of these values, written as shown:
+
+- Engineering
+- Mathematics and computing
+- Physical sciences
+- Life sciences
+- Medicine and health
+- Social sciences
+- Business and economics
+- Humanities
+- Arts and design
+- Law and policy
+- Education
+
+The list is fixed. Adding a discipline needs the maintainer's approval and a
+check that its label still fits the directory's label column at desktop
+widths. That column's minimum width is set on `.list summary` in `styles.css`
+(currently 12rem, wide enough for "Mathematics and computing", the longest
+value). If a new label is wider, raise that width so the columns stay lined
+up from row to row.
 
 ## Corrections and removal
 
