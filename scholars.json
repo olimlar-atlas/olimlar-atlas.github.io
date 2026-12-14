@@ -67,5 +67,37 @@
       }
     ],
     "verified": "2026-12"
+  },
+  {
+    "id": "aziza-shanazarova",
+    "name": "Aziza Shanazarova",
+    "other_names": [
+      "Aziza Shonazarova"
+    ],
+    "rank": "Assistant Professor",
+    "department": "Department of Religion",
+    "institution": "Columbia University",
+    "city": "New York",
+    "region": "NY",
+    "country": "United States",
+    "current_since": 2020,
+    "first_faculty_year": 2020,
+    "phd_institution": "Indiana University Bloomington",
+    "phd_country": "United States",
+    "phd_year": 2019,
+    "area": "Humanities",
+    "fields": [
+      "Islamic history",
+      "Central Asian studies",
+      "Sufism",
+      "Gender and religion"
+    ],
+    "sources": [
+      {
+        "label": "Columbia University faculty profile",
+        "url": "https://religion.columbia.edu/content/aziza-shanazarova"
+      }
+    ],
+    "verified": "2026-12"
   }
 ]
