@@ -104,6 +104,10 @@ three pages: do not edit them by hand.
   the connection is kept in private review records and is never published on
   the site or in this repository: not in records, commits, comments, issues,
   branches, or other files.
+- A degree earned in Uzbekistan is an ordinary academic fact and is displayed
+  like any other degree (for example "PhD: Academy of Sciences of
+  Uzbekistan"). The rule above means never labelling the connection (born in,
+  raised in, citizen of), not hiding published education.
 - Every record needs at least one public source for the current position.
 - Scope: scholars who hold a current academic position at a recognized
   university or research institution anywhere in the world, shown on a
@@ -182,6 +186,7 @@ three pages: do not edit them by hand.
 - The page loads two outside resources: Google Fonts (the two typefaces) and
   GoatCounter (visitor counting, the script at the end of each page). Do not
   add any other tracking or analytics without the maintainer's approval.
+- Do not add a Co-Authored-By line to any commit message.
 
 ## Copyright
 

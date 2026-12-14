@@ -452,5 +452,173 @@
       }
     ],
     "verified": "2026-12"
+  },
+  {
+    "id": "rustam-ibragimov",
+    "name": "Rustam Ibragimov",
+    "rank": "Professor of Finance and Econometrics",
+    "department": "Imperial College Business School",
+    "institution": "Imperial College London",
+    "city": "London",
+    "country": "United Kingdom",
+    "current_since": 2012,
+    "first_faculty_year": 2005,
+    "phd_institution": "Yale University",
+    "phd_country": "United States",
+    "phd_year": 2005,
+    "area": "Business and economics",
+    "fields": [
+      "Econometrics",
+      "Financial economics",
+      "Statistical inference",
+      "Financial risk"
+    ],
+    "orcid": "0000-0001-5742-9092",
+    "sources": [
+      {
+        "label": "Imperial College London profile",
+        "url": "https://profiles.imperial.ac.uk/i.rustam"
+      }
+    ],
+    "verified": "2026-12"
+  },
+  {
+    "id": "dilnoza-duturaeva",
+    "name": "Dilnoza Duturaeva",
+    "rank": "Senior Lecturer in Medieval History",
+    "department": "Department of History",
+    "institution": "University of York",
+    "city": "York",
+    "country": "United Kingdom",
+    "current_since": 2023,
+    "phd_institution": "Academy of Sciences of Uzbekistan",
+    "phd_country": "Uzbekistan",
+    "area": "Humanities",
+    "fields": [
+      "Medieval Central Asia",
+      "Chinese history",
+      "Silk Road",
+      "Global trade"
+    ],
+    "sources": [
+      {
+        "label": "University of York profile",
+        "url": "https://www.york.ac.uk/history/people/duturaeva/"
+      }
+    ],
+    "verified": "2026-12"
+  },
+  {
+    "id": "timur-dadabaev",
+    "name": "Timur Dadabaev",
+    "rank": "Professor",
+    "department": "Institute of Humanities and Social Sciences",
+    "institution": "University of Tsukuba",
+    "city": "Tsukuba",
+    "country": "Japan",
+    "current_since": 2019,
+    "phd_institution": "Ritsumeikan University",
+    "phd_country": "Japan",
+    "phd_year": 2001,
+    "area": "Social sciences",
+    "fields": [
+      "International relations",
+      "Central Asian politics",
+      "Migration"
+    ],
+    "orcid": "0000-0001-9029-2964",
+    "sources": [
+      {
+        "label": "University of Tsukuba researcher profile",
+        "url": "https://trios.tsukuba.ac.jp/en/researcher/0000000330"
+      }
+    ],
+    "verified": "2026-12"
+  },
+  {
+    "id": "utkur-mirsaidov",
+    "name": "Utkur Mirsaidov",
+    "rank": "Associate Professor",
+    "department": "Department of Physics",
+    "institution": "National University of Singapore",
+    "city": "Singapore",
+    "country": "Singapore",
+    "phd_institution": "University of Texas at Austin",
+    "phd_country": "United States",
+    "phd_year": 2005,
+    "area": "Physical sciences",
+    "fields": [
+      "Electron microscopy",
+      "Nanomaterials",
+      "Nanoscale imaging",
+      "Biophysics"
+    ],
+    "website": "https://www.mirsaidov.org/",
+    "sources": [
+      {
+        "label": "National University of Singapore faculty page",
+        "url": "https://www.physics.nus.edu.sg/faculty/utkur-mirsaidov/"
+      }
+    ],
+    "verified": "2026-12"
+  },
+  {
+    "id": "rustamjon-urinboyev",
+    "name": "Rustamjon Urinboyev",
+    "rank": "Associate Professor",
+    "department": "Department of Sociology of Law",
+    "institution": "Lund University",
+    "city": "Lund",
+    "country": "Sweden",
+    "phd_institution": "Lund University",
+    "phd_country": "Sweden",
+    "phd_year": 2013,
+    "area": "Law and policy",
+    "fields": [
+      "Sociology of law",
+      "Migration",
+      "Governance",
+      "Legal pluralism",
+      "Corruption"
+    ],
+    "sources": [
+      {
+        "label": "Lund University profile",
+        "url": "https://www.soclaw.lu.se/en/rustamjon-urinboyev"
+      }
+    ],
+    "verified": "2026-12"
+  },
+  {
+    "id": "sherzod-turaev",
+    "name": "Sherzod Turaev",
+    "rank": "Associate Professor",
+    "department": "Department of Computer Science and Software Engineering",
+    "institution": "United Arab Emirates University",
+    "city": "Al Ain",
+    "country": "United Arab Emirates",
+    "phd_institution": "Universitat Rovira i Virgili",
+    "phd_country": "Spain",
+    "phd_year": 2010,
+    "area": "Mathematics and computing",
+    "fields": [
+      "Theoretical computer science",
+      "Formal languages",
+      "Automata theory",
+      "Mathematical modeling"
+    ],
+    "orcid": "0000-0001-6661-8469",
+    "website": "https://www.sherzod.info/",
+    "sources": [
+      {
+        "label": "United Arab Emirates University research profile",
+        "url": "https://research.uaeu.ac.ae/en/persons/sherzod-turaev/"
+      },
+      {
+        "label": "Personal website",
+        "url": "https://www.sherzod.info/"
+      }
+    ],
+    "verified": "2026-12"
   }
 ]
