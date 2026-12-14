@@ -424,5 +424,33 @@
       }
     ],
     "verified": "2026-12"
+  },
+  {
+    "id": "rustam-zufarov",
+    "name": "Rustam Zufarov",
+    "rank": "Assistant Professor of Accounting",
+    "department": "Department of Accounting",
+    "institution": "University of Illinois Chicago",
+    "city": "Chicago",
+    "region": "IL",
+    "country": "United States",
+    "current_since": 2020,
+    "first_faculty_year": 2020,
+    "phd_institution": "Rice University",
+    "phd_country": "United States",
+    "phd_year": 2020,
+    "area": "Business and economics",
+    "fields": [
+      "Corporate disclosure",
+      "Financial economics",
+      "Corporate financing"
+    ],
+    "sources": [
+      {
+        "label": "University of Illinois Chicago faculty profile",
+        "url": "https://business.uic.edu/profiles/zufarov-rustam/"
+      }
+    ],
+    "verified": "2026-12"
   }
 ]
