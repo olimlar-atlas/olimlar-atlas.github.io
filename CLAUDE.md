@@ -32,6 +32,14 @@ page reads). Do not redesign or restructure them.
 - `track`: one of five rank categories: `tenured` (displayed as "Tenured or
   permanent"), `tenure-track`, `teaching-clinical`, `research`, `emeritus`.
 
+## File format
+
+- Keep `scholars.json` in its readable format at all times: one field per line,
+  2-space indentation, and every record's fields in this order: `id`, `name`,
+  `rank`, `track`, `department`, `institution`, `country`, `region`, `area`,
+  `fields`, `sources`, `verified`. Omit `region` when it isn't used; never
+  reorder or compact the file.
+
 ## Engineering rules
 
 - Keep it simple: static files only. No server, no paid services, and no build
