@@ -14,16 +14,6 @@ const FORM_URL = "https://forms.gle/3HMA14cDnvfyL2P4A";
 // records. The note shown in their place uses this number automatically.
 const STATS_MIN_RECORDS = 10;
 
-// Rank categories: the allowed values of a record's "track" field, and the label
-// shown on the site for each. The order here is the order in the Rank category filter.
-const TRACKS = {
-  "tenured": "Tenured or permanent",
-  "tenure-track": "Tenure-track",
-  "teaching-clinical": "Teaching and clinical",
-  "research": "Research",
-  "emeritus": "Emeritus",
-};
-
 // ---------------------------------------------------------------------------
 // Helpers
 // ---------------------------------------------------------------------------
@@ -58,11 +48,11 @@ if (FORM_URL) {
 // ---------------------------------------------------------------------------
 
 // Counts records by the value of one field, largest count first, then alphabetically.
-function tally(rows, key, labels) {
+function tally(rows, key) {
   const m = new Map();
   rows.filter(r => r[key]).forEach(r => m.set(r[key], (m.get(r[key]) || 0) + 1));
   return [...m]
-    .map(([k, n]) => ({label: labels ? (labels[k] || k) : k, n}))
+    .map(([label, n]) => ({label, n}))
     .sort((a, b) => b.n - a.n || a.label.localeCompare(b.label));
 }
 
@@ -72,9 +62,9 @@ function bars(id, items) {
   $(id).innerHTML = items.map(i => `<div class="bar-row"><span>${esc(i.label)}</span><b>${i.n}</b><div class="track"><i style="width:${(i.n / max * 100).toFixed(1)}%"></i></div></div>`).join("");
 }
 
-// Adds options to a filter drop-down, using display labels when given.
-function fill(id, values, labels) {
-  $(id).insertAdjacentHTML("beforeend", values.map(v => `<option value="${esc(v)}">${esc(labels ? labels[v] || v : v)}</option>`).join(""));
+// Adds options to a filter drop-down.
+function fill(id, values) {
+  $(id).insertAdjacentHTML("beforeend", values.map(v => `<option value="${esc(v)}">${esc(v)}</option>`).join(""));
 }
 
 // Builds the HTML for one scholar's row and its expandable details.
@@ -102,28 +92,25 @@ function record(r) {
     <span class="pill">${esc(r.area)}</span></summary>
     <div class="detail">
       <div><h3>Research fields</h3>${esc((r.fields || []).join(", "))}</div>
-      ${r.track ? `<div><h3>Rank category</h3>${esc(TRACKS[r.track] || r.track)}</div>` : ""}
       ${phd ? `<div><h3>Education</h3>PhD: ${esc(phd)}</div>` : ""}
       ${links ? `<div><h3>Links</h3><ul>${links}</ul></div>` : ""}
-      <div><h3>Position sources</h3><ul>${(r.sources || []).map(s => `<li><a href="${esc(safe(s.url))}" rel="noopener">${esc(s.label)}</a></li>`).join("")}</ul><span class="sub">Verified ${esc(r.verified)}${r.sample ? " · sample record" : ""}</span></div>
+      <div><h3>Position sources</h3><ul>${(r.sources || []).map(s => `<li><a href="${esc(safe(s.url))}" rel="noopener">${esc(s.label)}</a></li>`).join("")}</ul><span class="sub">Verified ${esc(r.verified)}</span></div>
     </div></details>`;
 }
 
 // Applies the search box and filters, then redraws the count and the scholar list.
 function render() {
   const q = $("q").value.trim().toLowerCase();
-  const t = $("fTrack").value;
   const a = $("fArea").value;
   const c = $("fCountry").value;
   const rows = DATA.filter(r =>
-    (!t || r.track === t) &&
     (!a || r.area === a) &&
     (!c || r.country === c) &&
     (!q || [r.name, r.rank, r.department, r.institution, r.area, ...(r.fields || [])].join(" ").toLowerCase().includes(q)));
   $("count").textContent = rows.length === DATA.length
     ? `${DATA.length} ${DATA.length === 1 ? "scholar" : "scholars"}`
     : `${rows.length} of ${DATA.length} scholars`;
-  $("reset").hidden = !(q || t || a || c);
+  $("reset").hidden = !(q || a || c);
   $("list").innerHTML = rows.length
     ? rows.map(record).join("")
     : `<div class="empty">No scholars match these filters. Clear a filter or try a shorter search.</div>`;
@@ -142,17 +129,14 @@ fetch("scholars.json")
   })
   .then(d => {
     DATA = d.slice().sort((x, y) => x.name.localeCompare(y.name));
-    $("sampleNotice").hidden = !DATA.some(r => r.sample);
     // Lists the distinct values of one field, sorted.
     const uniq = k => [...new Set(DATA.map(r => r[k]))].sort();
-    fill("fTrack", Object.keys(TRACKS).filter(k => DATA.some(r => r.track === k)), TRACKS);
     fill("fArea", uniq("area"));
     fill("fCountry", uniq("country"));
     const few = DATA.length < STATS_MIN_RECORDS;
     $("statsNote").textContent = `Statistics will appear once the directory holds at least ${STATS_MIN_RECORDS} records.`;
     $("statsNote").hidden = !few;
     $("statsGrid").hidden = few;
-    bars("stTrack", tally(DATA, "track", TRACKS));
     bars("stArea", tally(DATA, "area"));
     bars("stCountry", tally(DATA, "country"));
     render();
@@ -163,10 +147,10 @@ fetch("scholars.json")
   });
 
 // Redraws the list whenever the search box or a filter changes.
-["q", "fTrack", "fArea", "fCountry"].forEach(id => $(id).addEventListener("input", render));
+["q", "fArea", "fCountry"].forEach(id => $(id).addEventListener("input", render));
 
 // Clears the search box and all filters.
 $("reset").addEventListener("click", () => {
-  ["q", "fTrack", "fArea", "fCountry"].forEach(id => $(id).value = "");
+  ["q", "fArea", "fCountry"].forEach(id => $(id).value = "");
   render();
 });

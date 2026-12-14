@@ -14,8 +14,7 @@
      (data-theme="light" forces the light palette.)
    --bg: page background. --surface: cards and inputs. --ink: main text.
    --muted: secondary text. --line: borders and rules. --accent: links,
-   buttons and bars. --accent-soft: tints behind labels and hovered rows.
-   --warn-bg and --warn-ink: the sample-data notice. */
+   buttons and bars. --accent-soft: tints behind labels and hovered rows. */
 :root {
   --bg: #fbf9f7;
   --surface: #fff;
@@ -24,8 +23,6 @@
   --line: #e5dbd6;
   --accent: #9b2335;
   --accent-soft: #f4e8e4;
-  --warn-bg: #fff4d6;
-  --warn-ink: #5c4300;
   --display: "Source Serif 4",Georgia,serif;
   --body: "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
 }
@@ -40,8 +37,6 @@
     --line: #3a3130;
     --accent: #e58492;
     --accent-soft: #3a2226;
-    --warn-bg: #3a2f10;
-    --warn-ink: #f3dc9a;
   }
 }
 
@@ -54,8 +49,6 @@
   --line: #3a3130;
   --accent: #e58492;
   --accent-soft: #3a2226;
-  --warn-bg: #3a2f10;
-  --warn-ink: #f3dc9a;
 }
 
 * {
@@ -92,7 +85,7 @@ h3 {
    Headings use text-wrap: balance (above) instead. */
 p,
 li,
-.notice,
+.list summary > span,
 .detail,
 footer {
   text-wrap: pretty;
@@ -129,7 +122,7 @@ section {
 }
 
 /* ==========================================================================
-   Header: logo, navigation, intro and sample-data notice
+   Header: logo, navigation and intro
    ========================================================================== */
 
 header .bar {
@@ -208,23 +201,13 @@ nav a:hover {
   font-size: 1.05rem;
 }
 
-.notice {
-  background: var(--warn-bg);
-  color: var(--warn-ink);
-  border-radius: 6px;
-  padding: 10px 14px;
-  font-size: .92rem;
-  margin-top: 20px;
-  max-width: 70ch;
-}
-
 /* ==========================================================================
    Directory: search and filters, result count, scholar list and records
    ========================================================================== */
 
 .tools {
   display: grid;
-  grid-template-columns: 2fr 1fr 1fr 1fr;
+  grid-template-columns: 2fr 1fr 1fr;
   gap: 10px;
   margin-bottom: 14px;
 }
@@ -376,7 +359,7 @@ nav a:hover {
 
 .stats {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 28px;
 }
 
@@ -424,13 +407,16 @@ nav a:hover {
 }
 
 /* ==========================================================================
-   Criteria: three columns of headings and lists
+   Criteria: three columns, each a heading with text and, in the first, a list
    ========================================================================== */
 
+/* The section has no intro paragraph, so the columns keep their own distance
+   from the heading. */
 .cols {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 28px;
+  margin-top: 16px;
 }
 
 .cols h3 {
@@ -451,6 +437,19 @@ nav a:hover {
 .cols ul {
   margin: 0;
   padding-left: 18px;
+}
+
+.cols p + ul {
+  margin-top: 8px;
+}
+
+.cols li + li {
+  margin-top: 6px;
+}
+
+/* 600 is the heaviest weight loaded; plain bold would be synthesized. */
+.cols strong {
+  font-weight: 600;
 }
 
 @media (max-width: 720px) {

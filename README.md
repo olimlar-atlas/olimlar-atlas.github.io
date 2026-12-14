@@ -5,9 +5,10 @@ worldwide. "Olimlar" is Uzbek for "scholars".
 
 Site: https://olimlar-atlas.github.io/
 
-It covers faculty at recognized universities and research institutions
-worldwide: tenured or permanent, tenure-track, teaching, clinical, research and
-emeritus.
+It lists scholars who hold an academic position at a recognized university or
+research institution anywhere in the world and who were born, raised or
+educated in Uzbekistan, shown by a public source such as a CV, biography,
+interview, personal website or public post.
 
 ## How it works
 
@@ -22,7 +23,10 @@ Each record lists a scholar's current position, with the rank title exactly
 as their university states it, the institution's country and, where useful, a
 state or province. It links to at least one public source for that position.
 Records do not say how a scholar is connected to Uzbekistan, and they do not
-include citizenship, ethnicity, or private contact details.
+include citizenship, ethnicity, or private contact details. The public source
+for the connection is kept in private review records and is never published
+on the site or in this repository. Citizenship is not a criterion, and the
+Atlas is about a connection to the country, not ethnicity.
 
 Olimlar Atlas is an independent initiative founded by Ulugbek Kamilov. All
 records are reviewed by authorized editors before publication, according to the
@@ -46,7 +50,6 @@ The settings you are most likely to change are at the top of `app.js`:
 - `FORM_URL`: the address of the submission form behind the Contribute button.
 - `STATS_MIN_RECORDS`: how many records the directory needs before the
   statistics appear (currently 10).
-- `TRACKS`: the rank categories and the label shown for each.
 
 The two rosette drawings in `index.html` are generated artwork. Do not edit
 them by hand.
@@ -73,7 +76,6 @@ quotes.
     "id": "",
     "name": "",
     "rank": "",
-    "track": "",
     "department": "",
     "institution": "",
     "city": "",
@@ -115,7 +117,6 @@ Required fields:
   `ulugbek-kamilov`).
 - `name`: the scholar's name as it appears on their university profile.
 - `rank`: the title exactly as their university states it.
-- `track`: the rank category, one of the allowed values below.
 - `department`: the department, school or unit.
 - `institution`: the university or research institution.
 - `country`: the institution's country, as its full English name (for example
@@ -149,19 +150,10 @@ Optional fields (leave out any that are unknown):
   `country`, `rank` (as that institution stated it), `start_year` and
   `end_year`. Not shown yet.
 
-Allowed values for `track`:
-
-| Value | Shown on the site as |
-| --- | --- |
-| `tenured` | Tenured or permanent |
-| `tenure-track` | Tenure-track |
-| `teaching-clinical` | Teaching and clinical |
-| `research` | Research |
-| `emeritus` | Emeritus |
-
 ## Corrections and removal
 
-Any listed scholar can ask for a correction or for removal. No reason is needed.
+Scholars are told when they are added. Any listed scholar can ask for a
+correction or for removal at any time. No reason is needed.
 
 ## Copyright
 

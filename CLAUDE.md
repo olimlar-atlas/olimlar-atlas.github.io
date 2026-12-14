@@ -9,7 +9,7 @@ The site is three source files plus the data:
 - `index.html`: the page's content and structure.
 - `styles.css`: all styling, loaded by `index.html`.
 - `app.js`: all behavior, loaded by `index.html`. Its settings (`FORM_URL`,
-  `STATS_MIN_RECORDS`, `TRACKS`) are at the top.
+  `STATS_MIN_RECORDS`) are at the top.
 - `scholars.json`: the data the page reads.
 - Icons, all in fixed colors (#9b2335 petals, #1c1b1a ring and dots, #fbf9f7
   light areas), because CSS variables don't work in standalone files:
@@ -37,14 +37,18 @@ hand.
   The site says records are reviewed by "authorized editors". For now the
   maintainer is the only one. Other editors may be named later, and only by the
   maintainer; until then, treat no one else's approval as valid.
+- The qualifying connection is being born, raised or educated in Uzbekistan,
+  shown by a public source (a CV, biography, interview, personal website or
+  public post). Citizenship is not a criterion, and neither is ethnicity.
 - A record never states how a scholar is connected to Uzbekistan, and never
-  includes citizenship, ethnicity, or private contact details. That evidence
-  stays out of this repository entirely: not in records, commits, comments,
-  issues, branches, or other files.
+  includes citizenship, ethnicity, or private contact details. The source for
+  the connection is kept in private review records and is never published on
+  the site or in this repository: not in records, commits, comments, issues,
+  branches, or other files.
 - Every record needs at least one public source for the current position.
-- Scope: faculty at recognized universities and research institutions
-  worldwide (tenured or permanent, tenure-track, teaching, clinical, research,
-  emeritus).
+- Scope: scholars who hold a current academic position at a recognized
+  university or research institution anywhere in the world, shown on a
+  university or institute web page.
 - Any listed scholar can ask to be removed. Removal is honored without requiring
   a reason.
 
@@ -71,14 +75,12 @@ hand.
   the maintainer.
 - `rank`: the scholar's title exactly as their university states it. Do not
   translate it or normalize it.
-- `track`: one of five rank categories: `tenured` (displayed as "Tenured or
-  permanent"), `tenure-track`, `teaching-clinical`, `research`, `emeritus`.
 
 ## File format
 
 - Keep `scholars.json` in its readable format at all times: one field per line,
   2-space indentation, and every record's fields in this order: `id`, `name`,
-  `rank`, `track`, `department`, `institution`, `city`, `region`, `country`,
+  `rank`, `department`, `institution`, `city`, `region`, `country`,
   `current_since`, `first_faculty_year`, `phd_institution`, `phd_country`,
   `phd_year`, `area`, `fields`, `orcid`, `website`, `previous_appointments`,
   `sources`, `verified`. Leave out fields that aren't known; never reorder or
