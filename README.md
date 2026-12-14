@@ -47,6 +47,11 @@ The settings you are most likely to change are at the top of `app.js`:
 The two rosette drawings in `index.html` are generated artwork. Do not edit
 them by hand.
 
+The page loads two outside resources: Google Fonts, for its two typefaces, and
+GoatCounter, which counts visits without cookies and without identifying
+visitors. Counts are at https://olimlar-atlas.goatcounter.com/ (login required). No other tracking or
+analytics may be added without the maintainer's approval.
+
 To preview changes, run `python3 -m http.server` in this folder and open
 http://localhost:8000/. Opening `index.html` directly from disk usually won't
 load the records, because most browsers block that.

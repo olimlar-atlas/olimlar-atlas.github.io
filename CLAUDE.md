@@ -68,6 +68,9 @@ hand.
 - Keep it simple: static files only. No server, no paid services, and no build
   step unless the maintainer agrees to one.
 - Ask the maintainer before making design changes or adding dependencies.
+- The page loads two outside resources: Google Fonts (the two typefaces) and
+  GoatCounter (visitor counting, the script at the end of `index.html`). Do not
+  add any other tracking or analytics without the maintainer's approval.
 
 ## Copyright
 
