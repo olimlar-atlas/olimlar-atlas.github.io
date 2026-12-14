@@ -330,6 +330,13 @@ nav a:hover {
   padding-left: 18px;
 }
 
+/* A research field's name stays on one line, so the list wraps only between
+   fields. An inline block is never wider than its line, so a name too long for
+   the column still wraps inside itself instead of overflowing. */
+.detail .field {
+  display: inline-block;
+}
+
 /* "Also: …" line for a scholar's other names, across both columns. */
 .detail .also {
   grid-column: 1/-1;

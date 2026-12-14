@@ -79,6 +79,9 @@ function record(r) {
   const website = /^https?:\/\//i.test(r.website || "") ? r.website : "";
   const phd = [r.phd_institution, r.phd_year].filter(Boolean).join(", ");
   const others = (r.other_names || []).join(", ");
+  // Each research field gets its own span (comma included) so a line breaks only
+  // between fields; see .detail .field in styles.css.
+  const fields = (r.fields || []).map((f, i, all) => `<span class="field">${esc(f)}${i < all.length - 1 ? "," : ""}</span>`).join(" ");
   // The city is left out of the location line when it is already a whole word in
   // the institution's name ("University of Wisconsin–Madison", "Madison").
   const cityWord = r.city ? new RegExp(`(?<!\\p{L})${r.city.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?!\\p{L})`, "iu") : null;
@@ -93,7 +96,7 @@ function record(r) {
     <span class="pill">${esc(r.area)}</span></summary>
     <div class="detail">
       ${others ? `<div class="sub also">Also: ${esc(others)}</div>` : ""}
-      <div><h3>Research fields</h3>${esc((r.fields || []).join(", "))}</div>
+      <div><h3>Research fields</h3>${fields}</div>
       ${phd ? `<div><h3>Education</h3>PhD: ${esc(phd)}</div>` : ""}
       ${links ? `<div><h3>Links</h3><ul>${links}</ul></div>` : ""}
       <div><h3>Position sources</h3><ul>${(r.sources || []).map(s => `<li><a href="${esc(safe(s.url))}" rel="noopener">${esc(s.label)}</a></li>`).join("")}</ul><span class="sub">Verified ${esc(r.verified)}</span></div>
