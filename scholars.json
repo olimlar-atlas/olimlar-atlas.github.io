@@ -99,5 +99,36 @@
       }
     ],
     "verified": "2026-12"
+  },
+  {
+    "id": "ruslan-medzhitov",
+    "name": "Ruslan Medzhitov",
+    "other_names": [
+      "Ruslan Medjitov"
+    ],
+    "rank": "Sterling Professor of Immunobiology",
+    "department": "Department of Immunobiology",
+    "institution": "Yale University",
+    "city": "New Haven",
+    "region": "CT",
+    "country": "United States",
+    "current_since": 1999,
+    "first_faculty_year": 1999,
+    "phd_institution": "Moscow State University",
+    "phd_country": "Russia",
+    "phd_year": 1993,
+    "area": "Life sciences",
+    "fields": [
+      "Immunology",
+      "Innate immunity",
+      "Inflammation"
+    ],
+    "sources": [
+      {
+        "label": "Yale School of Medicine faculty profile",
+        "url": "https://medicine.yale.edu/profile/ruslan-medzhitov/"
+      }
+    ],
+    "verified": "2026-12"
   }
 ]
