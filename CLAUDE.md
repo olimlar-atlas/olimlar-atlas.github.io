@@ -20,6 +20,8 @@ The site is three source files plus the data:
     `favicon.svg`. Regenerate them whenever it changes; don't edit by hand.
   - `apple-touch-icon.png`: 180x180, the full header rosette on the light
     background. Regenerate it if the logo changes.
+- `robots.txt` (allows all crawlers) and `sitemap.xml` (lists the home page):
+  for search engines.
 
 Keep this structure: no CSS or JavaScript inside `index.html`, and no other
 source files. Do not redesign or restructure the site. Keep all three files
