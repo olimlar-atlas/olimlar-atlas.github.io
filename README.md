@@ -1,6 +1,6 @@
 # Olimlar Atlas
 
-An open, source-backed directory of scholars from Uzbekistan at universities
+A public, source-backed directory of scholars from Uzbekistan at universities
 worldwide. "Olimlar" is Uzbek for "scholars".
 
 Site: https://olimlar-atlas.github.io/
