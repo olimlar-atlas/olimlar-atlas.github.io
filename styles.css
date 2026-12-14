@@ -384,6 +384,14 @@ nav a:hover {
   display: inline-block;
 }
 
+/* In the location line, the city, region and country each stay on one line,
+   so the line breaks only after a comma; the institution's name wraps freely.
+   As with research fields, a place too long for the column still wraps inside
+   itself instead of overflowing. */
+.list .place {
+  display: inline-block;
+}
+
 /* "Also: …" line for a scholar's other names, across both columns. */
 .detail .also {
   grid-column: 1/-1;

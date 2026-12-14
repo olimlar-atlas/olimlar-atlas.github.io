@@ -91,8 +91,10 @@ three pages: do not edit them by hand.
 - Optional fields: `other_names` (a list of other spellings or forms of the
   name), `sort_name` (the name to sort by, surname first, for example
   "Khoshimov, Bekhzod"; without it the directory sorts by the last word of
-  `name`), `city`, `current_since`, `first_faculty_year`,
-  `phd_institution`, `phd_country`, `phd_year`, `orcid`, `website`,
+  `name`), `department` (left out when the position has no department, as at
+  some research institutes; the row then shows only the location line),
+  `city`, `current_since`, `first_faculty_year`, `phd_institution`,
+  `phd_country`, `phd_year`, `orcid`, `website`,
   `previous_appointments` (a list of entries, each with `institution`,
   `country`, `rank`, `start_year`, `end_year`, in that order). The README's
   "Adding a scholar" section explains each one.

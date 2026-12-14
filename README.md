@@ -154,7 +154,6 @@ Required fields:
   `ulugbek-kamilov`).
 - `name`: the scholar's name as it appears on their university profile.
 - `rank`: the title exactly as their university states it.
-- `department`: the department, school or unit.
 - `institution`: the university or research institution.
 - `country`: the institution's country, as its full English name (for example
   `United States`).
@@ -174,6 +173,9 @@ Optional fields (leave out any that are unknown):
   `Khoshimov, Bekhzod`). Not shown. Without it, the directory sorts by the
   last word of `name`, then by the full name, so add it only when that would
   put the scholar in the wrong place.
+- `department`: the department, school or unit. Shown above the location line;
+  leave it out when the position belongs to the institution as a whole (as at
+  some research institutes), and the row shows only the location line.
 - `city`: the city of the current institution. Shown in the location line,
   unless it is already a word in the institution's name (as in
   "University of Wisconsin–Madison"). Record it either way.

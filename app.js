@@ -175,7 +175,8 @@ function fill(id, values, name = v => v) {
 }
 
 // Builds the HTML for one scholar's row and its expandable details.
-// Optional fields (other names, city, PhD, ORCID, website) appear only when the record has them.
+// Optional fields (department, other names, city, PhD, ORCID, website) appear only when the record has them.
+// Without a department, the middle column shows only the location line.
 // Appointment years and previous appointments are stored but not displayed yet.
 function record(r) {
   // Keeps only http(s) links; anything else becomes a harmless "#".
@@ -193,13 +194,20 @@ function record(r) {
   // the institution's name ("University of Wisconsin–Madison", "Madison").
   const cityWord = r.city ? new RegExp(`(?<!\\p{L})${r.city.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?!\\p{L})`, "iu") : null;
   const city = cityWord && !cityWord.test(r.institution || "") ? r.city : "";
+  // The location line: the institution, then the city, region and country, each
+  // in its own span (comma included) so the line breaks only between them and a
+  // place name stays whole; see .list .place in styles.css. The institution's
+  // name can be long, so it wraps freely.
+  const places = [city, r.region, r.country].filter(Boolean);
+  const location = esc(r.institution) + (places.length ? ", " : "") +
+    places.map((pl, i) => `<span class="place">${esc(pl)}${i < places.length - 1 ? "," : ""}</span>`).join(" ");
   const links = [
     orcid ? `<li>ORCID <a href="https://orcid.org/${esc(orcid)}" rel="noopener">${esc(orcid)}</a></li>` : "",
     website ? `<li>${esc(T.website)} <a href="${esc(website)}" rel="noopener">${esc(website.replace(/^https?:\/\//i, "").replace(/\/$/, ""))}</a></li>` : "",
   ].join("");
   return `<details><summary>
     <span><span class="name">${esc(r.name)}</span><br><span class="sub">${esc(r.rank)}</span></span>
-    <span class="sub">${esc(r.department)}<br>${esc([r.institution, city, r.region, r.country].filter(Boolean).join(", "))}</span>
+    <span class="sub">${r.department ? `${esc(r.department)}<br>` : ""}${location}</span>
     <span class="pill">${esc(areaName(r.area))}</span></summary>
     <div class="detail">
       ${others ? `<div class="sub also">${esc(T.also)} ${esc(others)}</div>` : ""}

@@ -395,5 +395,34 @@
       }
     ],
     "verified": "2026-12"
+  },
+  {
+    "id": "alisher-mirzabaev",
+    "name": "Alisher Mirzabaev",
+    "other_names": [
+      "Alisher Mirzabayev"
+    ],
+    "rank": "Senior Scientist, Policy Analysis and Climate Change",
+    "institution": "International Rice Research Institute (IRRI)",
+    "city": "Los Baños",
+    "country": "Philippines",
+    "current_since": 2023,
+    "phd_institution": "University of Bonn",
+    "phd_country": "Germany",
+    "phd_year": 2013,
+    "area": "Business and economics",
+    "fields": [
+      "Agricultural economics",
+      "Climate change",
+      "Food security"
+    ],
+    "orcid": "0000-0002-5223-7160",
+    "sources": [
+      {
+        "label": "International Rice Research Institute profile",
+        "url": "https://www.irri.org/node/2299"
+      }
+    ],
+    "verified": "2026-12"
   }
 ]
