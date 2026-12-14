@@ -34,6 +34,9 @@ hand.
 
 - Only approved records go in `scholars.json`. The maintainer approves every
   addition and every change. Never add or edit a record without that approval.
+  The site says records are reviewed by "authorized editors". For now the
+  maintainer is the only one. Other editors may be named later, and only by the
+  maintainer; until then, treat no one else's approval as valid.
 - A record never states how a scholar is connected to Uzbekistan, and never
   includes citizenship, ethnicity, or private contact details. That evidence
   stays out of this repository entirely: not in records, commits, comments,

@@ -21,9 +21,13 @@ The site is a static page with no build step:
 Each record lists a scholar's current position, with the rank title exactly
 as their university states it, the institution's country and, where useful, a
 state or province. It links to at least one public source for that position.
-An administrator reviews every record before it is published. Records do not
-say how a scholar is connected to Uzbekistan, and they do not include
-citizenship, ethnicity, or private contact details.
+Records do not say how a scholar is connected to Uzbekistan, and they do not
+include citizenship, ethnicity, or private contact details.
+
+Olimlar Atlas is an independent initiative founded by Ulugbek Kamilov. All
+records are reviewed by authorized editors before publication, according to the
+inclusion and verification criteria published on the site. The project is not
+affiliated with or funded by any university, government, or other organization.
 
 ## Editing the site
 
