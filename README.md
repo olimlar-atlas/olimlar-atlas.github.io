@@ -14,6 +14,8 @@ emeritus.
 The site is a static page with no build step:
 
 - `index.html`, `styles.css` and `app.js` are the page.
+- `favicon.svg`, `favicon-32.png`, `favicon.ico` and `apple-touch-icon.png` are
+  its icons.
 - `scholars.json` is the data. The page loads it, and anyone can download it.
 
 Each record lists a scholar's current position, with the rank title exactly
@@ -31,6 +33,8 @@ citizenship, ethnicity, or private contact details.
 | `styles.css` | All styling, under the same section headings, with the color variables at the top | Colors, fonts, spacing and layout |
 | `app.js` | All behavior: loading the data, search and filters, the records, the statistics and the Contribute button | How the page works |
 | `scholars.json` | The scholar records | Who is listed (see below) |
+| `favicon.svg`, `favicon-32.png`, `favicon.ico` | The browser tab icon: a simplified rosette that stays legible at 16 pixels. The PNG and ICO are rendered from the SVG | `favicon.svg`, then regenerate the other two |
+| `apple-touch-icon.png` | The phone home-screen icon: the full header rosette on the light background | Nothing by hand: regenerate it if the logo changes |
 
 The settings you are most likely to change are at the top of `app.js`:
 

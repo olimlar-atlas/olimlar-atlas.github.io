@@ -88,6 +88,16 @@ h3 {
   margin: 0;
 }
 
+/* Body text rewraps to avoid leaving a single word alone on its last line.
+   Headings use text-wrap: balance (above) instead. */
+p,
+li,
+.notice,
+.detail,
+footer {
+  text-wrap: pretty;
+}
+
 h2 {
   font-size: 1.6rem;
   margin-bottom: 6px;

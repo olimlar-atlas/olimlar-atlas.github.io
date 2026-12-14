@@ -11,6 +11,15 @@ The site is three source files plus the data:
 - `app.js`: all behavior, loaded by `index.html`. Its settings (`FORM_URL`,
   `STATS_MIN_RECORDS`, `TRACKS`) are at the top.
 - `scholars.json`: the data the page reads.
+- Icons, all in fixed colors (#9b2335 petals, #1c1b1a ring and dots, #fbf9f7
+  light areas), because CSS variables don't work in standalone files:
+  - `favicon.svg`: the tab icon, a simplified rosette (thicker ring, broader
+    petals, no small dots) so it stays legible at 16 pixels. Don't put the
+    detailed rosette back here: it blurs at tab size.
+  - `favicon-32.png` and `favicon.ico` (16 and 32 pixels): rendered from
+    `favicon.svg`. Regenerate them whenever it changes; don't edit by hand.
+  - `apple-touch-icon.png`: 180x180, the full header rosette on the light
+    background. Regenerate it if the logo changes.
 
 Keep this structure: no CSS or JavaScript inside `index.html`, and no other
 source files. Do not redesign or restructure the site. Keep all three files
