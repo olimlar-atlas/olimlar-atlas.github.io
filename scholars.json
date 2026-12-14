@@ -339,5 +339,61 @@
       }
     ],
     "verified": "2026-12"
+  },
+  {
+    "id": "ruslan-salakhutdinov",
+    "name": "Ruslan Salakhutdinov",
+    "rank": "UPMC Professor of Computer Science",
+    "department": "Machine Learning Department",
+    "institution": "Carnegie Mellon University",
+    "city": "Pittsburgh",
+    "region": "PA",
+    "country": "United States",
+    "current_since": 2016,
+    "first_faculty_year": 2011,
+    "phd_institution": "University of Toronto",
+    "phd_country": "Canada",
+    "phd_year": 2009,
+    "area": "Mathematics and computing",
+    "fields": [
+      "Deep learning",
+      "Probabilistic graphical models",
+      "Large-scale optimization"
+    ],
+    "website": "https://www.cs.cmu.edu/~rsalakhu/",
+    "sources": [
+      {
+        "label": "Carnegie Mellon University faculty page",
+        "url": "https://www.cs.cmu.edu/~rsalakhu/"
+      }
+    ],
+    "verified": "2026-12"
+  },
+  {
+    "id": "sherzod-muminov",
+    "name": "Sherzod Muminov",
+    "rank": "Associate Professor in Japanese History",
+    "department": "School of History and Art History",
+    "institution": "University of East Anglia",
+    "city": "Norwich",
+    "country": "United Kingdom",
+    "current_since": 2017,
+    "first_faculty_year": 2017,
+    "phd_institution": "University of Cambridge",
+    "phd_country": "United Kingdom",
+    "area": "Humanities",
+    "fields": [
+      "Modern Japanese history",
+      "East Asian history",
+      "Cold War in East Asia"
+    ],
+    "website": "https://muminov.net/",
+    "sources": [
+      {
+        "label": "University of East Anglia research profile",
+        "url": "https://research-portal.uea.ac.uk/en/persons/sherzod-muminov/"
+      }
+    ],
+    "verified": "2026-12"
   }
 ]
