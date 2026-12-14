@@ -130,5 +130,38 @@
       }
     ],
     "verified": "2026-12"
+  },
+  {
+    "id": "olga-isengildina-massa",
+    "name": "Olga Isengildina Massa",
+    "other_names": [
+      "Olga Isengildina-Massa"
+    ],
+    "sort_name": "Isengildina Massa, Olga",
+    "rank": "John B. and Kristi L. Rowsell Professor",
+    "department": "Department of Agricultural and Applied Economics",
+    "institution": "Virginia Tech",
+    "city": "Blacksburg",
+    "region": "VA",
+    "country": "United States",
+    "current_since": 2015,
+    "first_faculty_year": 2006,
+    "phd_institution": "Mississippi State University",
+    "phd_country": "United States",
+    "phd_year": 2000,
+    "area": "Business and economics",
+    "fields": [
+      "Agricultural economics",
+      "Commodity markets",
+      "Economic forecasting",
+      "Risk management"
+    ],
+    "sources": [
+      {
+        "label": "Virginia Tech faculty profile",
+        "url": "https://aaec.vt.edu/people/faculty/Isengildina_Olga.html"
+      }
+    ],
+    "verified": "2026-12"
   }
 ]
