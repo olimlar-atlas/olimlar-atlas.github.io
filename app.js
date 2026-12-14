@@ -1,6 +1,6 @@
 // Olimlar Atlas page script, loaded by index.html, uz/index.html and ru/index.html.
-// Reads scholars.json, fills the directory, filters and statistics, and wires up
-// the Contribute button. The page's language comes from the lang attribute of
+// Reads scholars.json, fills the figures under the intro, the directory, filters
+// and statistics, and wires up the Contribute button. The page's language comes from the lang attribute of
 // its <html> element.
 
 // ---------------------------------------------------------------------------
@@ -22,11 +22,15 @@ const STATS_MIN_RECORDS = 10;
 // The translations come from olimlar-atlas-translations.md (the reference) and
 // only from the maintainer; keys match that file. Change all three languages
 // together. Scholar records themselves stay in English.
-// count_all holds one form per plural category (Intl.PluralRules): Uzbek uses one
-// form for every number; Russian uses one, few and many.
+// count_all and the figure_ labels hold one form per plural category
+// (Intl.PluralRules): English uses one and other, Uzbek one form for every
+// number, Russian one, few and many.
 const TEXT = {
   en: {
     count_all: {one: "{n} scholar", other: "{n} scholars"},
+    figure_scholars: {one: "scholar", other: "scholars"},
+    figure_countries: {one: "country", other: "countries"},
+    figure_institutions: {one: "institution", other: "institutions"},
     no_matches: "No scholars match these filters. Clear a filter or try a shorter search.",
     load_error: "The scholar records could not be loaded. Check that scholars.json sits next to this page, then reload.",
     also: "Also:",
@@ -43,6 +47,9 @@ const TEXT = {
   },
   uz: {
     count_all: {other: "{n} nafar olim"},
+    figure_scholars: {other: "olim"},
+    figure_countries: {other: "mamlakat"},
+    figure_institutions: {other: "muassasa"},
     no_matches: "Tanlangan filtrlarga mos olim topilmadi. Filtrlardan birini bekor qiling yoki qisqaroq so‘rov kiriting.",
     load_error: "Olimlar haqidagi ma’lumotlarni yuklab bo‘lmadi. Sahifani qayta yuklang.",
     also: "Shuningdek:",
@@ -59,6 +66,9 @@ const TEXT = {
   },
   ru: {
     count_all: {one: "{n} учёный", few: "{n} учёных", many: "{n} учёных"},
+    figure_scholars: {one: "учёный", few: "учёных", many: "учёных"},
+    figure_countries: {one: "страна", few: "страны", many: "стран"},
+    figure_institutions: {one: "учреждение", few: "учреждения", many: "учреждений"},
     no_matches: "По выбранным фильтрам ничего не найдено. Снимите один из фильтров или сократите поисковый запрос.",
     load_error: "Не удалось загрузить профили учёных. Обновите страницу.",
     also: "Также:",
@@ -118,12 +128,12 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({
 // Fills {name} placeholders in a text from the tables above.
 const fmt = (text, values) => text.replace(/\{(\w+)\}/g, (m, k) => values[k]);
 
-// "{n} scholars" in this page's language, with the plural form the number needs.
+// Picks the plural form a number needs in this page's language.
 const plural = new Intl.PluralRules(LANG);
-const scholars = n => {
-  const forms = T.count_all;
-  return fmt(forms[plural.select(n)] || forms.other || forms.many, {n});
-};
+const form = (forms, n) => forms[plural.select(n)] || forms.other || forms.many;
+
+// "{n} scholars" in this page's language.
+const scholars = n => fmt(form(T.count_all, n), {n});
 
 // A discipline's name in this page's language.
 const areaName = a => LANG === "en" ? a : (AREAS[a] || {})[LANG] || a;
@@ -263,12 +273,25 @@ fetch(DATA_URL)
     $("statsGrid").hidden = few;
     bars("stArea", tally(DATA, "area", areaName), DATA.length);
     bars("stCountry", tally(DATA, "country"), DATA.length);
+    figures();
     render();
   })
   .catch(() => {
     $("count").textContent = "";
     $("list").innerHTML = `<div class="empty">${esc(T.load_error)}</div>`;
   });
+
+// The figures under the intro: scholars, countries and institutions, counted
+// from all records (the filters do not change them). Hidden until the data loads.
+function figures() {
+  const items = [
+    [DATA.length, T.figure_scholars],
+    [new Set(DATA.map(r => r.country)).size, T.figure_countries],
+    [new Set(DATA.map(r => r.institution)).size, T.figure_institutions],
+  ];
+  $("figures").innerHTML = items.map(([n, forms]) => `<li><span class="num">${n}</span> <span class="label">${esc(form(forms, n))}</span></li>`).join("");
+  $("figures").hidden = false;
+}
 
 // Redraws the list whenever the search box or a filter changes.
 ["q", "fArea", "fCountry"].forEach(id => $(id).addEventListener("input", render));

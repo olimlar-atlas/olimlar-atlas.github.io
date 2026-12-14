@@ -45,7 +45,7 @@ affiliated with or funded by any university, government, or other organization.
 | `uz/index.html`, `ru/index.html` | The Uzbek and Russian pages: the same structure as `index.html`, with the approved translations | The same wording, in that language |
 | `olimlar-atlas-translations.md` | Every approved translation of the interface text, in English, Uzbek and Russian | The reference for all three languages (see "Languages") |
 | `styles.css` | All styling, under the same section headings, with the color variables at the top | Colors, fonts, spacing and layout |
-| `app.js` | All behavior: loading the data, search and filters, the records, the statistics, the Contribute button and the language menu, plus the text it writes in each language | How the page works |
+| `app.js` | All behavior: loading the data, the figures under the intro, search and filters, the records, the statistics and the Contribute button, plus the text it writes in each language | How the page works |
 | `scholars.json` | The scholar records | Who is listed (see below) |
 | `favicon.svg`, `favicon-32.png`, `favicon.ico` | The browser tab icon: a simplified rosette that stays legible at 16 pixels. The PNG and ICO are rendered from the SVG | `favicon.svg`, then regenerate the other two |
 | `robots.txt`, `sitemap.xml` | Instructions for search engines: all crawlers are allowed, and the sitemap lists the three language pages | Only if pages are added |
@@ -77,8 +77,9 @@ address always shows its own language: the site does not remember the
 visitor's choice, redirect, or follow the browser's language.
 
 - **Every change to visible text is made in all three languages**: in the three
-  pages, and, for text the script writes (counts, messages, record labels, the
-  statistics note), in the `TEXT` table at the top of `app.js`.
+  pages, and, for text the script writes (counts, the labels of the figures
+  under the intro, messages, record labels, the statistics note), in the `TEXT`
+  table at the top of `app.js`.
 - **Translations come only from the maintainer.** `olimlar-atlas-translations.md`
   is the reference: the pages and `app.js` match it exactly, and it is updated
   whenever approved text changes.

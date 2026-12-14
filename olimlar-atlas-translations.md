@@ -67,6 +67,21 @@ Uzbek writes o‘ and g‘ with the left single quotation mark (‘) and the tut
 - UZ: O‘zbekiston bilan bog‘liq olimlarning ochiq katalogi. Ma’lumotlar ochiq manbalar asosida tekshiriladi. Katalog dunyoning tan olingan universitetlari va ilmiy muassasalarida faoliyat yuritayotgan olimlarni qamrab oladi.
 - RU: Общедоступный каталог учёных, связанных с Узбекистаном, с данными, подтверждёнными источниками. В каталог входят учёные, работающие в признанных университетах и научных учреждениях мира.
 
+`figure_scholars`
+- EN: (label under the number of scholars, below the intro) one: scholar; other: scholars
+- UZ: olim (same form for every number)
+- RU: one: учёный; few: учёных; many: учёных
+
+`figure_countries`
+- EN: (label under the number of countries, below the intro) one: country; other: countries
+- UZ: mamlakat (same form for every number)
+- RU: one: страна; few: страны; many: стран
+
+`figure_institutions`
+- EN: (label under the number of institutions, below the intro) one: institution; other: institutions
+- UZ: muassasa (same form for every number)
+- RU: one: учреждение; few: учреждения; many: учреждений
+
 ## Directory
 
 `directory_heading`
