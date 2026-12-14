@@ -266,11 +266,11 @@ nav a:hover {
 }
 
 /* Every row is its own grid, so the label column has a fixed minimum width
-   (wider than the longest discipline, "Business and economics") to keep the
+   (wider than the longest discipline, "Mathematics and computing") to keep the
    three columns lined up from row to row. A longer label widens only its row. */
 .list summary {
   display: grid;
-  grid-template-columns: 1.2fr 1.3fr minmax(11rem, auto);
+  grid-template-columns: 1.2fr 1.3fr minmax(12rem, auto);
   gap: 6px 20px;
   align-items: baseline;
   padding: 14px 18px;
