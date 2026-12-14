@@ -13,7 +13,7 @@ emeritus.
 
 The site is a static page with no build step:
 
-- `index.html` is the page.
+- `index.html`, `styles.css` and `app.js` are the page.
 - `scholars.json` is the data. The page loads it, and anyone can download it.
 
 Each record lists a scholar's current position, with the rank title exactly
@@ -22,6 +22,29 @@ state or province. It links to at least one public source for that position.
 An administrator reviews every record before it is published. Records do not
 say how a scholar is connected to Uzbekistan, and they do not include
 citizenship, ethnicity, or private contact details.
+
+## Editing the site
+
+| File | What it holds | Edit it to change |
+| --- | --- | --- |
+| `index.html` | The page's text and structure, one commented block per section: header, directory, statistics, criteria, about, contribute, footer | Any wording on the page |
+| `styles.css` | All styling, under the same section headings, with the color variables at the top | Colors, fonts, spacing and layout |
+| `app.js` | All behavior: loading the data, search and filters, the records, the statistics and the Contribute button | How the page works |
+| `scholars.json` | The scholar records | Who is listed (see below) |
+
+The settings you are most likely to change are at the top of `app.js`:
+
+- `FORM_URL`: the address of the submission form behind the Contribute button.
+- `STATS_MIN_RECORDS`: how many records the directory needs before the
+  statistics appear (currently 10).
+- `TRACKS`: the rank categories and the label shown for each.
+
+The two rosette drawings in `index.html` are generated artwork. Do not edit
+them by hand.
+
+To preview changes, run `python3 -m http.server` in this folder and open
+http://localhost:8000/. Opening `index.html` directly from disk usually won't
+load the records, because most browsers block that.
 
 ## Adding a scholar
 

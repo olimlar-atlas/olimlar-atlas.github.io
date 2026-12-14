@@ -4,8 +4,20 @@ Olimlar Atlas is a public directory of scholars from Uzbekistan at universities
 worldwide, served by GitHub Pages at https://olimlar-atlas.github.io/ from the
 root of the `main` branch.
 
-The site is two files: `index.html` (the page) and `scholars.json` (the data the
-page reads). Do not redesign or restructure them.
+The site is three source files plus the data:
+
+- `index.html`: the page's content and structure.
+- `styles.css`: all styling, loaded by `index.html`.
+- `app.js`: all behavior, loaded by `index.html`. Its settings (`FORM_URL`,
+  `STATS_MIN_RECORDS`, `TRACKS`) are at the top.
+- `scholars.json`: the data the page reads.
+
+Keep this structure: no CSS or JavaScript inside `index.html`, and no other
+source files. Do not redesign or restructure the site. Keep all three files
+formatted with 2-space indentation, one CSS declaration per line and one HTML
+element per line where practical, and keep the section comments in place. The
+two rosette drawings in `index.html` are generated artwork: do not edit them by
+hand.
 
 ## Data rules
 
