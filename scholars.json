@@ -246,5 +246,32 @@
       }
     ],
     "verified": "2026-12"
+  },
+  {
+    "id": "madina-djuraeva",
+    "name": "Madina Djuraeva",
+    "rank": "Assistant Professor",
+    "department": "Department of Teacher Education",
+    "institution": "University of Nebraska at Omaha",
+    "city": "Omaha",
+    "region": "NE",
+    "country": "United States",
+    "phd_institution": "University of Wisconsin–Madison",
+    "phd_country": "United States",
+    "phd_year": 2020,
+    "area": "Education",
+    "fields": [
+      "Multilingualism",
+      "Language policy",
+      "Bilingual education",
+      "Teacher education"
+    ],
+    "sources": [
+      {
+        "label": "University of Nebraska at Omaha faculty profile",
+        "url": "https://www.unomaha.edu/college-of-education-health-and-human-sciences/teacher-education/about-us/directory/madina-djuraeva.php"
+      }
+    ],
+    "verified": "2026-12"
   }
 ]
