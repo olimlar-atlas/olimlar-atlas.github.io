@@ -16,13 +16,30 @@ page reads). Do not redesign or restructure them.
   stays out of this repository entirely: not in records, commits, comments,
   issues, branches, or other files.
 - Every record needs at least one public source for the current position.
-- Scope for now: faculty at accredited US universities (tenured, tenure-track,
-  teaching, clinical, research, emeritus).
+- Scope: faculty at recognized universities and research institutions
+  worldwide (tenured or permanent, tenure-track, teaching, clinical, research,
+  emeritus).
 - Any listed scholar can ask to be removed. Removal is honored without requiring
   a reason.
+
+## Record fields
+
+- `country`: the institution's country, as its full English name
+  (for example "United States"). Required.
+- `region`: a state or province, optional (for example "WI").
+- `rank`: the scholar's title exactly as their university states it. Do not
+  translate it or normalize it.
+- `track`: one of five rank categories: `tenured` (displayed as "Tenured or
+  permanent"), `tenure-track`, `teaching-clinical`, `research`, `emeritus`.
 
 ## Engineering rules
 
 - Keep it simple: static files only. No server, no paid services, and no build
   step unless the maintainer agrees to one.
 - Ask the maintainer before making design changes or adding dependencies.
+
+## Copyright
+
+- The site and data are © 2026 Ulugbek Kamilov. All rights reserved.
+- Do not add a license file or license terms without the maintainer's explicit
+  approval.
