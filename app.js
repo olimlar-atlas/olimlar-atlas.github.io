@@ -57,9 +57,11 @@ function tally(rows, key) {
 }
 
 // Draws one statistics bar chart into the element with the given id.
-function bars(id, items) {
-  const max = Math.max(1, ...items.map(i => i.n));
-  $(id).innerHTML = items.map(i => `<div class="bar-row"><span>${esc(i.label)}</span><b>${i.n}</b><div class="track"><i style="width:${(i.n / max * 100).toFixed(1)}%"></i></div></div>`).join("");
+// Each bar is that group's share of all records, so a full bar always means 100%;
+// the count is followed by the share, rounded to a whole percent.
+function bars(id, items, total) {
+  const share = n => n / Math.max(1, total) * 100;
+  $(id).innerHTML = items.map(i => `<div class="bar-row"><span>${esc(i.label)}</span><b>${i.n}<span class="pct"> · ${Math.round(share(i.n))}%</span></b><div class="track"><i style="width:${share(i.n).toFixed(1)}%"></i></div></div>`).join("");
 }
 
 // Adds options to a filter drop-down.
@@ -145,8 +147,8 @@ fetch("scholars.json")
     $("statsNote").textContent = `Statistics will appear once the directory holds at least ${STATS_MIN_RECORDS} records.`;
     $("statsNote").hidden = !few;
     $("statsGrid").hidden = few;
-    bars("stArea", tally(DATA, "area"));
-    bars("stCountry", tally(DATA, "country"));
+    bars("stArea", tally(DATA, "area"), DATA.length);
+    bars("stCountry", tally(DATA, "country"), DATA.length);
     render();
   })
   .catch(() => {

@@ -403,6 +403,12 @@ nav a:hover {
   font-variant-numeric: tabular-nums;
 }
 
+/* The share after the count ("3 · 30%"), in the muted secondary-text style. */
+.bar-row .pct {
+  color: var(--muted);
+  font-weight: 400;
+}
+
 .track {
   grid-column: 1/-1;
   height: 6px;
