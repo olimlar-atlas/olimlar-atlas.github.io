@@ -78,16 +78,29 @@ function fill(id, values, labels) {
 }
 
 // Builds the HTML for one scholar's row and its expandable details.
+// Optional fields (city, PhD, ORCID, website) appear only when the record has them.
+// Appointment years and previous appointments are stored but not displayed yet.
 function record(r) {
   // Keeps only http(s) links; anything else becomes a harmless "#".
   const safe = u => /^https?:\/\//i.test(u) ? u : "#";
+  // An ORCID iD is four groups of four digits; the very last character may be X.
+  // Anything else is not shown, rather than linked wrongly.
+  const orcid = /^\d{4}-\d{4}-\d{4}-\d{3}[\dX]$/.test(r.orcid || "") ? r.orcid : "";
+  const website = /^https?:\/\//i.test(r.website || "") ? r.website : "";
+  const phd = [r.phd_institution, r.phd_year].filter(Boolean).join(", ");
+  const links = [
+    orcid ? `<li>ORCID <a href="https://orcid.org/${esc(orcid)}" rel="noopener">${esc(orcid)}</a></li>` : "",
+    website ? `<li>Website <a href="${esc(website)}" rel="noopener">${esc(website.replace(/^https?:\/\//i, "").replace(/\/$/, ""))}</a></li>` : "",
+  ].join("");
   return `<details><summary>
     <span><span class="name">${esc(r.name)}</span><br><span class="sub">${esc(r.rank)}</span></span>
-    <span class="sub">${esc(r.department)}<br>${esc([r.institution, r.region, r.country].filter(Boolean).join(", "))}</span>
+    <span class="sub">${esc(r.department)}<br>${esc([r.institution, r.city, r.region, r.country].filter(Boolean).join(", "))}</span>
     <span class="pill">${esc(r.area)}</span></summary>
     <div class="detail">
       <div><h3>Research fields</h3>${esc((r.fields || []).join(", "))}</div>
       ${r.track ? `<div><h3>Rank category</h3>${esc(TRACKS[r.track] || r.track)}</div>` : ""}
+      ${phd ? `<div><h3>Education</h3>PhD: ${esc(phd)}</div>` : ""}
+      ${links ? `<div><h3>Links</h3><ul>${links}</ul></div>` : ""}
       <div><h3>Position sources</h3><ul>${(r.sources || []).map(s => `<li><a href="${esc(safe(s.url))}" rel="noopener">${esc(s.label)}</a></li>`).join("")}</ul><span class="sub">Verified ${esc(r.verified)}${r.sample ? " · sample record" : ""}</span></div>
     </div></details>`;
 }

@@ -63,7 +63,10 @@ load the records, because most browsers block that.
 ## Adding a scholar
 
 Copy this template into the list in `scholars.json`, separated from the
-neighbouring record by a comma. Fill it in, and keep the fields in this order:
+neighbouring record by a comma, and keep the fields in this order. Fill in what
+you know, then **delete every line you leave unfilled**: an unknown field is
+left out, never written as `""`, `0` or `null`. Years are plain numbers without
+quotes.
 
 ```json
   {
@@ -73,11 +76,28 @@ neighbouring record by a comma. Fill it in, and keep the fields in this order:
     "track": "",
     "department": "",
     "institution": "",
-    "country": "",
+    "city": "",
     "region": "",
+    "country": "",
+    "current_since": 0,
+    "first_faculty_year": 0,
+    "phd_institution": "",
+    "phd_country": "",
+    "phd_year": 0,
     "area": "",
     "fields": [
       ""
+    ],
+    "orcid": "",
+    "website": "",
+    "previous_appointments": [
+      {
+        "institution": "",
+        "country": "",
+        "rank": "",
+        "start_year": 0,
+        "end_year": 0
+      }
     ],
     "sources": [
       {
@@ -89,6 +109,8 @@ neighbouring record by a comma. Fill it in, and keep the fields in this order:
   }
 ```
 
+Required fields:
+
 - `id`: a unique identifier, the name in lowercase with hyphens (for example
   `ulugbek-kamilov`).
 - `name`: the scholar's name as it appears on their university profile.
@@ -98,14 +120,32 @@ neighbouring record by a comma. Fill it in, and keep the fields in this order:
 - `institution`: the university or research institution.
 - `country`: the institution's country, as its full English name (for example
   `United States`).
-- `region`: a state or province (for example `WI`); optional, so delete the
-  line if it isn't needed.
 - `area`: the broad discipline, shown as the label on the record (for example
   `Engineering`).
 - `fields`: one or more research fields.
 - `sources`: at least one public page confirming the current position, each
   with a short `label` and its `url`.
 - `verified`: the year and month the sources were last checked, as `YYYY-MM`.
+
+Optional fields (leave out any that are unknown):
+
+- `city`: the city of the current institution. Shown in the location line.
+- `region`: a state or province (for example `WI`). Shown in the location line.
+- `current_since`: the year the current appointment started (for example
+  `2018`). Not shown on the site yet.
+- `first_faculty_year`: the year of the scholar's first faculty appointment
+  anywhere. Not shown yet.
+- `phd_institution`, `phd_country`, `phd_year`: where, in which country and in
+  which year the PhD was awarded. The institution and year are shown as
+  "PhD: institution, year"; the country is not shown yet.
+- `orcid`: the ORCID iD, as `0000-0000-0000-0000` (the last character may be
+  `X`). Shown as a link to the ORCID profile; an iD in any other format is not
+  shown.
+- `website`: the scholar's personal academic website, a full address starting
+  with `https://`. Shown as a link.
+- `previous_appointments`: earlier positions, each with `institution`,
+  `country`, `rank` (as that institution stated it), `start_year` and
+  `end_year`. Not shown yet.
 
 Allowed values for `track`:
 
