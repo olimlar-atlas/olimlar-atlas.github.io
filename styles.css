@@ -325,6 +325,11 @@ nav a:hover {
   padding-left: 18px;
 }
 
+/* "Also: …" line for a scholar's other names, across both columns. */
+.detail .also {
+  grid-column: 1/-1;
+}
+
 .empty {
   padding: 28px 18px;
   color: var(--muted);

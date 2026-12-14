@@ -30,7 +30,7 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({
   "'": "&#39;",
 }[c]));
 
-// All scholar records, sorted by name once scholars.json has loaded.
+// All scholar records, sorted by surname once scholars.json has loaded.
 let DATA = [];
 
 // Turns the Contribute button into a link to the form, opening in a new tab.
@@ -68,7 +68,7 @@ function fill(id, values) {
 }
 
 // Builds the HTML for one scholar's row and its expandable details.
-// Optional fields (city, PhD, ORCID, website) appear only when the record has them.
+// Optional fields (other names, city, PhD, ORCID, website) appear only when the record has them.
 // Appointment years and previous appointments are stored but not displayed yet.
 function record(r) {
   // Keeps only http(s) links; anything else becomes a harmless "#".
@@ -78,6 +78,7 @@ function record(r) {
   const orcid = /^\d{4}-\d{4}-\d{4}-\d{3}[\dX]$/.test(r.orcid || "") ? r.orcid : "";
   const website = /^https?:\/\//i.test(r.website || "") ? r.website : "";
   const phd = [r.phd_institution, r.phd_year].filter(Boolean).join(", ");
+  const others = (r.other_names || []).join(", ");
   // The city is left out of the location line when it is already a whole word in
   // the institution's name ("University of Wisconsin–Madison", "Madison").
   const cityWord = r.city ? new RegExp(`(?<!\\p{L})${r.city.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?!\\p{L})`, "iu") : null;
@@ -91,6 +92,7 @@ function record(r) {
     <span class="sub">${esc(r.department)}<br>${esc([r.institution, city, r.region, r.country].filter(Boolean).join(", "))}</span>
     <span class="pill">${esc(r.area)}</span></summary>
     <div class="detail">
+      ${others ? `<div class="sub also">Also: ${esc(others)}</div>` : ""}
       <div><h3>Research fields</h3>${esc((r.fields || []).join(", "))}</div>
       ${phd ? `<div><h3>Education</h3>PhD: ${esc(phd)}</div>` : ""}
       ${links ? `<div><h3>Links</h3><ul>${links}</ul></div>` : ""}
@@ -106,7 +108,7 @@ function render() {
   const rows = DATA.filter(r =>
     (!a || r.area === a) &&
     (!c || r.country === c) &&
-    (!q || [r.name, r.rank, r.department, r.institution, r.area, ...(r.fields || [])].join(" ").toLowerCase().includes(q)));
+    (!q || [r.name, ...(r.other_names || []), r.rank, r.department, r.institution, r.area, ...(r.fields || [])].join(" ").toLowerCase().includes(q)));
   $("count").textContent = rows.length === DATA.length
     ? `${DATA.length} ${DATA.length === 1 ? "scholar" : "scholars"}`
     : `${rows.length} of ${DATA.length} scholars`;
@@ -128,7 +130,10 @@ fetch("scholars.json")
     return r.json();
   })
   .then(d => {
-    DATA = d.slice().sort((x, y) => x.name.localeCompare(y.name));
+    // Sorts by "sort_name" when a record has one, otherwise by the last word of the
+    // name; records with the same key are then ordered by their full name.
+    const sortKey = r => r.sort_name || r.name.trim().split(/\s+/).pop();
+    DATA = d.slice().sort((x, y) => sortKey(x).localeCompare(sortKey(y)) || x.name.localeCompare(y.name));
     // Lists the distinct values of one field, sorted.
     const uniq = k => [...new Set(DATA.map(r => r[k]))].sort();
     fill("fArea", uniq("area"));

@@ -57,7 +57,10 @@ hand.
 - `country`: the institution's country, as its full English name
   (for example "United States"). Required.
 - `region`: a state or province, optional (for example "WI").
-- Optional fields: `city`, `current_since`, `first_faculty_year`,
+- Optional fields: `other_names` (a list of other spellings or forms of the
+  name), `sort_name` (the name to sort by, surname first, for example
+  "Khoshimov, Bekhzod"; without it the directory sorts by the last word of
+  `name`), `city`, `current_since`, `first_faculty_year`,
   `phd_institution`, `phd_country`, `phd_year`, `orcid`, `website`,
   `previous_appointments` (a list of entries, each with `institution`,
   `country`, `rank`, `start_year`, `end_year`, in that order). The README's
@@ -68,9 +71,9 @@ hand.
   `end_year`) are integers, not strings. `orcid` has the form
   `0000-0000-0000-0000` (the last character may be `X`). `website` is a full
   `https://` address.
-- Only city, PhD institution and year, ORCID and website are displayed.
-  Appointment years and previous appointments are stored but not shown; do not
-  display them without the maintainer's approval.
+- Only other names, city, PhD institution and year, ORCID and website are
+  displayed. Appointment years and previous appointments are stored but not
+  shown; do not display them without the maintainer's approval.
 - Never fill in a field's value on the maintainer's behalf; values come from
   the maintainer.
 - `rank`: the scholar's title exactly as their university states it. Do not
@@ -80,11 +83,11 @@ hand.
 
 - Keep `scholars.json` in its readable format at all times: one field per line,
   2-space indentation, and every record's fields in this order: `id`, `name`,
-  `rank`, `department`, `institution`, `city`, `region`, `country`,
-  `current_since`, `first_faculty_year`, `phd_institution`, `phd_country`,
-  `phd_year`, `area`, `fields`, `orcid`, `website`, `previous_appointments`,
-  `sources`, `verified`. Leave out fields that aren't known; never reorder or
-  compact the file.
+  `other_names`, `sort_name`, `rank`, `department`, `institution`, `city`,
+  `region`, `country`, `current_since`, `first_faculty_year`,
+  `phd_institution`, `phd_country`, `phd_year`, `area`, `fields`, `orcid`,
+  `website`, `previous_appointments`, `sources`, `verified`. Leave out fields
+  that aren't known; never reorder or compact the file.
 
 ## Engineering rules
 

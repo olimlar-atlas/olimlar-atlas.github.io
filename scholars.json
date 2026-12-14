@@ -32,5 +32,40 @@
       }
     ],
     "verified": "2026-12"
+  },
+  {
+    "id": "bekhzod-khoshimov",
+    "name": "Bekhzod Khoshimov",
+    "other_names": [
+      "Behzod Hoshimov"
+    ],
+    "rank": "Assistant Professor of Business, Organizations and Society",
+    "department": "Division of Social Science",
+    "institution": "New York University Abu Dhabi",
+    "city": "Abu Dhabi",
+    "country": "United Arab Emirates",
+    "current_since": 2024,
+    "first_faculty_year": 2024,
+    "phd_institution": "University of Wisconsin–Madison",
+    "phd_country": "United States",
+    "phd_year": 2023,
+    "area": "Business and economics",
+    "fields": [
+      "Entrepreneurship",
+      "Human capital",
+      "Economics of innovation"
+    ],
+    "website": "https://www.khoshimov.com/",
+    "sources": [
+      {
+        "label": "NYU Abu Dhabi faculty profile",
+        "url": "https://nyuad.nyu.edu/en/academics/divisions/social-science/faculty/bekhzod-khoshimov.html"
+      },
+      {
+        "label": "Personal website",
+        "url": "https://www.khoshimov.com/"
+      }
+    ],
+    "verified": "2026-12"
   }
 ]

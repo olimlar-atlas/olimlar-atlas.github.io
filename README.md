@@ -75,6 +75,10 @@ quotes.
   {
     "id": "",
     "name": "",
+    "other_names": [
+      ""
+    ],
+    "sort_name": "",
     "rank": "",
     "department": "",
     "institution": "",
@@ -130,6 +134,13 @@ Required fields:
 
 Optional fields (leave out any that are unknown):
 
+- `other_names`: other spellings or forms of the scholar's name, as a list
+  (for example `["Behzod Hoshimov"]`). Shown in the opened record as
+  "Also: …", and matched by search.
+- `sort_name`: the name to sort by, surname first (for example
+  `Khoshimov, Bekhzod`). Not shown. Without it, the directory sorts by the
+  last word of `name`, then by the full name, so add it only when that would
+  put the scholar in the wrong place.
 - `city`: the city of the current institution. Shown in the location line,
   unless it is already a word in the institution's name (as in
   "University of Wisconsin–Madison"). Record it either way.
