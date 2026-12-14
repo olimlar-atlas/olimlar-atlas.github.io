@@ -153,13 +153,13 @@ footer{padding:28px 0 48px;border-top:1px solid var(--line);color:var(--muted);f
 
 <script>
 // Set FORM_URL to the Google Form address when it exists.
-const FORM_URL = "";
+const FORM_URL = "https://forms.gle/3HMA14cDnvfyL2P4A";
 const TRACKS = {"tenured":"Tenured or permanent","tenure-track":"Tenure-track","teaching-clinical":"Teaching and clinical","research":"Research","emeritus":"Emeritus"};
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let DATA = [];
 
-if (FORM_URL) { const a = $("submitLink"); a.href = FORM_URL; a.textContent = "Submit or correct a record"; a.removeAttribute("aria-disabled"); }
+if (FORM_URL) { const a = $("submitLink"); a.href = FORM_URL; a.target = "_blank"; a.rel = "noopener"; a.textContent = "Submit or correct a record"; a.removeAttribute("aria-disabled"); }
 
 function tally(rows, key, labels) {
   const m = new Map();
