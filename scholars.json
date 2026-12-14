@@ -218,5 +218,33 @@
       }
     ],
     "verified": "2026-12"
+  },
+  {
+    "id": "gulnisa-nazarova",
+    "name": "Gulnisa Nazarova",
+    "rank": "John D. Soper Teaching Professor",
+    "department": "Department of Central Eurasian Studies",
+    "institution": "Indiana University Bloomington",
+    "city": "Bloomington",
+    "region": "IN",
+    "country": "United States",
+    "current_since": 2005,
+    "phd_institution": "Institute of Linguistics, Almaty",
+    "phd_country": "Kazakhstan",
+    "phd_year": 1992,
+    "area": "Humanities",
+    "fields": [
+      "Uyghur language and culture",
+      "Turkic languages",
+      "Ethnography",
+      "Language education"
+    ],
+    "sources": [
+      {
+        "label": "Indiana University faculty profile",
+        "url": "https://ceus.indiana.edu/people/current-faculty/nazarova-gulnisa.html"
+      }
+    ],
+    "verified": "2026-12"
   }
 ]
