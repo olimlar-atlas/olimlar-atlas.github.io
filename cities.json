@@ -1,0 +1,17 @@
+{
+  "Abu Dhabi, United Arab Emirates": {"lat": 24.45, "lon": 54.38},
+  "Blacksburg, VA, United States": {"lat": 37.23, "lon": -80.41},
+  "Bloomington, IN, United States": {"lat": 39.17, "lon": -86.53},
+  "Chicago, IL, United States": {"lat": 41.88, "lon": -87.63},
+  "Hempstead, NY, United States": {"lat": 40.71, "lon": -73.62},
+  "Lincoln, NE, United States": {"lat": 40.81, "lon": -96.70},
+  "Los Baños, Philippines": {"lat": 14.17, "lon": 121.24},
+  "Madison, WI, United States": {"lat": 43.07, "lon": -89.40},
+  "New Haven, CT, United States": {"lat": 41.31, "lon": -72.92},
+  "New York, NY, United States": {"lat": 40.71, "lon": -74.01},
+  "Norwich, United Kingdom": {"lat": 52.63, "lon": 1.30},
+  "Omaha, NE, United States": {"lat": 41.26, "lon": -95.93},
+  "Pittsburgh, PA, United States": {"lat": 40.44, "lon": -79.99},
+  "Richardson, TX, United States": {"lat": 32.95, "lon": -96.73},
+  "Toledo, OH, United States": {"lat": 41.65, "lon": -83.54}
+}

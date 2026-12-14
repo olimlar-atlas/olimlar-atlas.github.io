@@ -22,6 +22,8 @@ The site is three static pages, one per language, with no build step:
   their icons.
 - `scholars.json` is the data. All three pages load it, and anyone can
   download it.
+- `cities.json` and `world.json` draw the map: the coordinates of each city
+  where a listed scholar works, and the land and Uzbekistan. See "The map".
 
 Each record lists a scholar's current position, with the rank title exactly
 as their university states it, the institution's country and, where useful, a
@@ -41,12 +43,14 @@ affiliated with or funded by any university, government, or other organization.
 
 | File | What it holds | Edit it to change |
 | --- | --- | --- |
-| `index.html` | The English page's text and structure, one commented block per section: header, directory, statistics, criteria, about, contribute, footer | Any wording on the page, together with the two other languages |
+| `index.html` | The English page's text and structure, one commented block per section: header, directory, statistics, map, criteria, about, contribute, footer | Any wording on the page, together with the two other languages |
 | `uz/index.html`, `ru/index.html` | The Uzbek and Russian pages: the same structure as `index.html`, with the approved translations | The same wording, in that language |
 | `olimlar-atlas-translations.md` | Every approved translation of the interface text, in English, Uzbek and Russian | The reference for all three languages (see "Languages") |
 | `styles.css` | All styling, under the same section headings, with the color variables at the top | Colors, fonts, spacing and layout |
-| `app.js` | All behavior: loading the data, the figures under the intro, search and filters, the records, the statistics and the Contribute button, plus the text it writes in each language | How the page works |
+| `app.js` | All behavior: loading the data, the figures under the intro, the map, search and filters, the records, the statistics and the Contribute button, plus the text it writes in each language | How the page works |
 | `scholars.json` | The scholar records | Who is listed (see below) |
+| `cities.json` | The coordinates of each city where a listed scholar works | A line for each new city (see "The map") |
+| `world.json` | The map's land, as one shape with no country borders, and Uzbekistan, already projected | Nothing by hand (see "The map") |
 | `favicon.svg`, `favicon-32.png`, `favicon.ico` | The browser tab icon: a simplified rosette that stays legible at 16 pixels. The PNG and ICO are rendered from the SVG | `favicon.svg`, then regenerate the other two |
 | `robots.txt`, `sitemap.xml` | Instructions for search engines: all crawlers are allowed, and the sitemap lists the three language pages | Only if pages are added |
 | `apple-touch-icon.png` | The phone home-screen icon: the full header rosette on the light background | Nothing by hand: regenerate it if the logo changes |
@@ -103,7 +107,8 @@ Copy this template into the list in `scholars.json`, separated from the
 neighbouring record by a comma, and keep the fields in this order. Fill in what
 you know, then **delete every line you leave unfilled**: an unknown field is
 left out, never written as `""`, `0` or `null`. Years are plain numbers without
-quotes.
+quotes. If the scholar works in a city that is not yet on the map, also add a
+line to `cities.json` (see "Adding a city").
 
 ```json
   {
@@ -196,6 +201,51 @@ Optional fields (leave out any that are unknown):
 - `previous_appointments`: earlier positions, each with `institution`,
   `country`, `rank` (as that institution stated it), `start_year` and
   `end_year`. Not shown yet.
+
+## The map
+
+The map section, after the statistics, shows one dot per city where a listed
+scholar works, sized by the number of scholars there. Hovering over a dot or
+focusing it with the keyboard shows the city and the scholars' names.
+Selecting a dot (a click, a tap, or Enter or Space) lists its scholars under
+the map, with their titles and institutions, and highlights the dot; selecting
+it again, the ×, or Escape hides the list. "Show in directory" at the end of
+the list shows those scholars in the directory, with the city above the list
+and a × to remove it. Where dots would touch at the map's displayed size (New
+York and New Haven, for example, or most of the eastern United States on a
+phone), they merge into one dot listing every city in it.
+
+### Adding a city
+
+When a scholar works in a city that is not yet in `cities.json`, add one line
+for it, in alphabetical order:
+
+```json
+  "Bloomington, IN, United States": {"lat": 39.17, "lon": -86.53},
+```
+
+- The key is the record's `city`, `region` and `country`, joined by ", ".
+  Without a region it is just the city and the country:
+  `"Norwich, United Kingdom"`. It must match the record exactly, accents
+  included.
+- `lat` and `lon` are the city centre's latitude and longitude, with two
+  decimals: north and east are positive, south and west negative.
+- Every line but the last ends with a comma.
+
+A scholar whose city has no entry is not drawn on the map (the browser
+console says which), but is still listed in the directory.
+
+### Where the land comes from
+
+`world.json` was prepared once from Natural Earth's 1:110m land and
+admin-0 countries data, which is in the public domain
+(https://www.naturalearthdata.com/). The land is a single shape with no
+country borders, and Uzbekistan is a separate shape drawn on top, tinted.
+Both are projected with the Equal Earth projection to a width of 1000,
+Antarctica is left out, and the outlines are simplified and rounded to one
+decimal. The file records the projection's scale and origin, which `app.js`
+uses to place the dots, so the two always agree. Do not edit `world.json` by
+hand.
 
 ## Allowed disciplines
 

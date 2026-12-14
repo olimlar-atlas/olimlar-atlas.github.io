@@ -1,7 +1,7 @@
 // Olimlar Atlas page script, loaded by index.html, uz/index.html and ru/index.html.
-// Reads scholars.json, fills the figures under the intro, the directory, filters
-// and statistics, and wires up the Contribute button. The page's language comes from the lang attribute of
-// its <html> element.
+// Reads scholars.json, fills the figures under the intro, the map, the directory,
+// filters and statistics, and wires up the Contribute button. The page's
+// language comes from the lang attribute of its <html> element.
 
 // ---------------------------------------------------------------------------
 // Settings: the values you are most likely to change
@@ -44,6 +44,8 @@ const TEXT = {
     statistics_note: "Statistics will appear once the directory holds at least {n} records.",
     form_button: "Submit or correct a record",
     count_filtered: "{m} of {n} scholars",
+    map_show_in_directory: "Show in directory",
+    map_close: "Close",
   },
   uz: {
     count_all: {other: "{n} nafar olim"},
@@ -63,6 +65,8 @@ const TEXT = {
     statistics_note: "Katalogda kamida {n} nafar olimning profili bo‘lganda statistika e’lon qilinadi.",
     form_button: "Profil qo‘shish yoki yangilash",
     count_filtered: "{n} nafar olimdan {m} nafari",
+    map_show_in_directory: "Katalogda ko‘rsatish",
+    map_close: "Yopish",
   },
   ru: {
     count_all: {one: "{n} учёный", few: "{n} учёных", many: "{n} учёных"},
@@ -82,6 +86,8 @@ const TEXT = {
     statistics_note: "Статистика появится, когда в каталоге будет не менее {n} профилей.",
     form_button: "Добавить или обновить профиль",
     count_filtered: "{m} из {n} учёных",
+    map_show_in_directory: "Показать в каталоге",
+    map_close: "Закрыть",
   },
 };
 
@@ -105,9 +111,12 @@ const AREAS = {
 const LANG = TEXT[document.documentElement.lang] ? document.documentElement.lang : "en";
 const T = TEXT[LANG];
 
-// Address of scholars.json: next to this script, so the pages in uz/ and ru/
-// load the same file.
+// Addresses of the data files: next to this script, so the pages in uz/ and ru/
+// load the same files. world.json holds the map's land and Uzbekistan;
+// cities.json the coordinates of each city where a listed scholar works.
 const DATA_URL = new URL("scholars.json", document.currentScript.src).href;
+const WORLD_URL = new URL("world.json", document.currentScript.src).href;
+const CITIES_URL = new URL("cities.json", document.currentScript.src).href;
 
 // ---------------------------------------------------------------------------
 // Helpers
@@ -144,6 +153,19 @@ const norm = s => String(s ?? "").toLowerCase().replace(/['’‘`ʻʼ]/g, "'");
 
 // All scholar records, sorted by surname once scholars.json has loaded.
 let DATA = [];
+
+// The cities chosen on the map (their cities.json keys), or null for none.
+let CITY = null;
+
+// The map once drawn: world.json, the places with scholars, and the dots.
+let MAP = null;
+
+// The dot whose scholars are listed under the map: SELECTED is the key of one
+// of its places, so the list can find its dot again after a resize merges or
+// splits dots; LISTED holds the keys of the places in the list now.
+let SELECTED = null;
+let LISTED = [];
+const isSelected = d => d.places.some(p => p.key === SELECTED);
 
 // Turns the Contribute button into a link to the form, opening in a new tab.
 if (FORM_URL) {
@@ -235,13 +257,22 @@ function render() {
   const a = $("fArea").value;
   const c = $("fCountry").value;
   const rows = DATA.filter(r =>
+    (!CITY || CITY.has(cityKey(r))) &&
     (!a || r.area === a) &&
     (!c || r.country === c) &&
     (!q || norm([r.name, ...(r.other_names || []), r.rank, r.department, r.institution, r.area, ...Object.values(AREAS[r.area] || {}), ...(r.fields || [])].join(" ")).includes(q)));
   $("count").textContent = rows.length === DATA.length
     ? scholars(DATA.length)
     : fmt(T.count_filtered, {m: rows.length, n: DATA.length});
-  $("reset").hidden = !(q || a || c);
+  $("reset").hidden = !(q || a || c || CITY);
+  // The city chosen on the map, shown above the list; selecting it removes it.
+  const chip = $("cityChip");
+  chip.hidden = !CITY;
+  if (CITY) {
+    const cities = [...CITY].map(k => k.split(", ")[0]).join(CITY_SEP);
+    chip.innerHTML = `${esc(cities)} <span aria-hidden="true">×</span>`;
+    chip.setAttribute("aria-label", `${cities}: ${$("reset").textContent.trim()}`);
+  }
   $("list").innerHTML = rows.length
     ? rows.map(record).join("")
     : `<div class="empty">${esc(T.no_matches)}</div>`;
@@ -275,10 +306,12 @@ fetch(DATA_URL)
     bars("stCountry", tally(DATA, "country"), DATA.length);
     figures();
     render();
+    loadMap();
   })
   .catch(() => {
     $("count").textContent = "";
     $("list").innerHTML = `<div class="empty">${esc(T.load_error)}</div>`;
+    hideMap();
   });
 
 // The figures under the intro: scholars, countries and institutions, counted
@@ -296,8 +329,226 @@ function figures() {
 // Redraws the list whenever the search box or a filter changes.
 ["q", "fArea", "fCountry"].forEach(id => $(id).addEventListener("input", render));
 
-// Clears the search box and all filters.
+// Clears the search box and all filters, including a city chosen on the map.
 $("reset").addEventListener("click", () => {
   ["q", "fArea", "fCountry"].forEach(id => $(id).value = "");
+  CITY = null;
   render();
+});
+
+// Removes the city chosen on the map and returns to the search box.
+$("cityChip").addEventListener("click", () => {
+  CITY = null;
+  render();
+  $("q").focus({preventScroll: true});
+});
+
+// ---------------------------------------------------------------------------
+// Map
+// ---------------------------------------------------------------------------
+
+// Between city names in the list's heading and the city chip: the dot stays
+// with the name before it, so a line never starts with one.
+const CITY_SEP = "\u00a0· ";
+
+// A record's key in cities.json: "City, Region, Country", or "City, Country"
+// when the record has no region. Empty when the record has no city.
+const cityKey = r => r.city ? [r.city, r.region, r.country].filter(Boolean).join(", ") : "";
+
+// Size of a dot, in screen pixels: its area grows with the number of scholars.
+const DOT_RADIUS = n => 3.5 * Math.sqrt(n);
+
+// The Equal Earth projection, with the scale and origin world.json was made
+// with, so the dots land on the same map as the land. Returns map units.
+function project(w, lon, lat) {
+  const A1 = 1.340264, A2 = -0.081106, A3 = 0.000893, A4 = 0.003796, M = Math.sqrt(3) / 2;
+  const l = lon * Math.PI / 180, t = Math.asin(M * Math.sin(lat * Math.PI / 180));
+  const t2 = t * t, t6 = t2 * t2 * t2;
+  return {
+    x: w.x + w.scale * l * Math.cos(t) / (M * (A1 + 3 * A2 * t2 + t6 * (7 * A3 + 9 * A4 * t2))),
+    y: w.y - w.scale * t * (A1 + A2 * t2 + t6 * (A3 + A4 * t2)),
+  };
+}
+
+// Hides the map and its hint, when the data or the map files cannot be loaded.
+function hideMap() {
+  $("mapBox").hidden = true;
+  $("mapHint").hidden = true;
+}
+
+// Loads world.json and cities.json and draws the land, then the dots. A record
+// whose city has no entry in cities.json is not drawn; the console says which.
+function loadMap() {
+  Promise.all([WORLD_URL, CITIES_URL].map(u => fetch(u).then(r => {
+    if (!r.ok) throw new Error(r.status);
+    return r.json();
+  })))
+    .then(([world, cities]) => {
+      const places = {};
+      for (const r of DATA) {
+        const key = cityKey(r), c = cities[key];
+        if (!c) {
+          console.warn(`Not on the map: ${r.name}, no entry "${key}" in cities.json`);
+          continue;
+        }
+        if (!places[key]) places[key] = {key, names: [], ...project(world, c.lon, c.lat)};
+        places[key].names.push(r.name);
+      }
+      MAP = {world, places: Object.values(places), dots: [], width: 0};
+      const svg = $("mapSvg");
+      svg.setAttribute("viewBox", `0 0 ${world.width} ${world.height}`);
+      svg.innerHTML = `<path class="land" d="${world.land}" aria-hidden="true"/><path class="uzbekistan" d="${world.uzbekistan}" aria-hidden="true"/><g id="mapDots"></g>`;
+      drawDots();
+      new ResizeObserver(drawDots).observe(svg);
+    })
+    .catch(hideMap);
+}
+
+// Draws the dots for the map's current width. Places whose dots would touch at
+// this size are merged into one dot at their middle, sized by all their
+// scholars, so close cities (such as New York and New Haven) stay readable.
+function drawDots() {
+  const svg = $("mapSvg");
+  const width = svg.getBoundingClientRect().width;
+  if (!MAP || !width || width === MAP.width) return;
+  MAP.width = width;
+  const k = width / MAP.world.width;   // screen pixels per map unit
+  let dots = MAP.places.map(p => ({places: [p], n: p.names.length, x: p.x * k, y: p.y * k}));
+  for (;;) {
+    let pair = null;
+    for (let i = 0; i < dots.length; i++) for (let j = i + 1; j < dots.length; j++) {
+      const a = dots[i], b = dots[j];
+      const room = Math.hypot(a.x - b.x, a.y - b.y) - DOT_RADIUS(a.n) - DOT_RADIUS(b.n) - 1;
+      if (room < 0 && (!pair || room < pair.room)) pair = {a, b, room};
+    }
+    if (!pair) break;
+    const {a, b} = pair, n = a.n + b.n;
+    dots = dots.filter(d => d !== a && d !== b);
+    dots.push({places: [...a.places, ...b.places], n, x: (a.x * a.n + b.x * b.n) / n, y: (a.y * a.n + b.y * b.n) / n});
+  }
+  // West to east, which is also the order for the Tab key.
+  dots.sort((a, b) => a.x - b.x);
+  MAP.dots = dots;
+  $("mapDots").innerHTML = dots.map((d, i) => {
+    const r = DOT_RADIUS(d.n);
+    // Each dot answers to taps across at least 22 pixels around its middle,
+    // short of half the distance to the nearest other dot.
+    const near = Math.min(...dots.filter(o => o !== d).map(o => Math.hypot(o.x - d.x, o.y - d.y)));
+    const hit = Math.max(r, Math.min(22, near / 2));
+    const label = `${d.places.map(p => `${p.key}: ${p.names.join(", ")}`).join("; ")} (${scholars(d.n)})`;
+    const on = isSelected(d);
+    return `<g class="dot${on ? " selected" : ""}" tabindex="0" role="button" aria-label="${esc(label)}" aria-expanded="${on}" aria-controls="mapPanel" data-i="${i}">` +
+      `<circle class="hit" cx="${(d.x / k).toFixed(1)}" cy="${(d.y / k).toFixed(1)}" r="${(hit / k).toFixed(2)}"/>` +
+      `<circle class="spot" cx="${(d.x / k).toFixed(1)}" cy="${(d.y / k).toFixed(1)}" r="${(r / k).toFixed(2)}"/></g>`;
+  }).join("");
+  hideTip();
+  // After a resize the selected places may have merged or split: the list
+  // follows the dot that now holds them.
+  if (SELECTED) {
+    const i = MAP.dots.findIndex(isSelected);
+    if (i < 0) closePanel(); else fillPanel(i);
+  }
+}
+
+// Shows the tooltip for a dot: each city and its scholars, above the dot, or
+// below it when there is no room above.
+function showTip(i) {
+  const d = MAP.dots[i], tip = $("mapTip"), box = $("mapBox").getBoundingClientRect();
+  tip.innerHTML = d.places.map(p => `<div><b>${esc(p.key)}</b>${p.names.map(n => `<span>${esc(n)}</span>`).join("")}</div>`).join("");
+  tip.hidden = false;
+  const w = tip.offsetWidth, h = tip.offsetHeight, r = DOT_RADIUS(d.n);
+  tip.style.left = `${Math.max(0, Math.min(box.width - w, d.x - w / 2))}px`;
+  tip.style.top = `${d.y - r - 8 - h >= 0 ? d.y - r - 8 - h : d.y + r + 8}px`;
+}
+
+function hideTip() {
+  $("mapTip").hidden = true;
+}
+
+// Writes the list under the map for dot i: its city or cities (west to east)
+// and the number of scholars as a heading, then each scholar's name, title and institution in
+// surname order (the order of DATA), and a link to the directory. The × closes
+// it, as do Escape and selecting the dot again.
+function fillPanel(i) {
+  const d = MAP.dots[i], keys = d.places.map(p => p.key);
+  const rows = DATA.filter(r => keys.includes(cityKey(r)));
+  LISTED = keys;
+  $("mapPanel").innerHTML =
+    `<h3 id="mapPanelTitle">${esc(d.places.slice().sort((a, b) => a.x - b.x).map(p => p.key.split(", ")[0]).join(CITY_SEP))} <span class="map-count">${esc(scholars(rows.length))}</span></h3>` +
+    `<button type="button" class="map-close" aria-label="${esc(T.map_close)}"><span aria-hidden="true">×</span></button>` +
+    `<ul>${rows.map(r => `<li><span class="map-name">${esc(r.name)}</span><span class="map-sub">${esc(r.rank)}</span><span class="map-sub">${esc(r.institution)}</span></li>`).join("")}</ul>` +
+    `<a class="map-more" href="#directory">${esc(T.map_show_in_directory)}</a>`;
+  $("mapPanel").hidden = false;
+  document.querySelectorAll("#mapDots .dot").forEach((g, j) => {
+    g.classList.toggle("selected", j === i);
+    g.setAttribute("aria-expanded", j === i);
+  });
+}
+
+// Selecting a dot lists its scholars under the map, or hides the list when it
+// is already showing that dot. The map does not move and the page does not
+// scroll; focus goes to the list, so the keyboard and screen readers follow.
+function pick(i, fromKeyboard) {
+  hideTip();
+  const d = MAP.dots[i];
+  if (isSelected(d)) {
+    closePanel();
+    return;
+  }
+  SELECTED = d.places[0].key;
+  fillPanel(i);
+  $("mapPanel").focus({preventScroll: !fromKeyboard});
+}
+
+// Hides the list and clears the highlight; returns focus to the dot if asked.
+function closePanel(refocus) {
+  const i = MAP && SELECTED ? MAP.dots.findIndex(isSelected) : -1;
+  SELECTED = null;
+  LISTED = [];
+  $("mapPanel").hidden = true;
+  $("mapPanel").innerHTML = "";
+  document.querySelectorAll("#mapDots .dot").forEach(g => {
+    g.classList.remove("selected");
+    g.setAttribute("aria-expanded", "false");
+  });
+  if (refocus && i >= 0) document.querySelectorAll("#mapDots .dot")[i].focus();
+}
+
+// "Show in directory": the directory, filtered to the listed cities, with the
+// removable city chip above it.
+function showInDirectory() {
+  ["q", "fArea", "fCountry"].forEach(id => $(id).value = "");
+  CITY = new Set(LISTED);
+  render();
+  $("directory").scrollIntoView();
+  $("cityChip").focus({preventScroll: true});
+}
+
+// The dots answer to the mouse (tooltip on hover), the keyboard (tooltip on
+// focus; Enter or Space selects) and touch (a tap selects).
+const dotOf = e => e.target.closest && e.target.closest(".dot");
+$("mapSvg").addEventListener("pointerover", e => { if (e.pointerType === "mouse" && dotOf(e)) showTip(+dotOf(e).dataset.i); });
+$("mapSvg").addEventListener("pointerout", e => { if (dotOf(e)) hideTip(); });
+$("mapSvg").addEventListener("focusin", e => { if (dotOf(e)) showTip(+dotOf(e).dataset.i); });
+$("mapSvg").addEventListener("focusout", hideTip);
+$("mapSvg").addEventListener("click", e => { if (dotOf(e)) pick(+dotOf(e).dataset.i, e.detail === 0); });
+$("mapSvg").addEventListener("keydown", e => {
+  if (dotOf(e) && (e.key === "Enter" || e.key === " ")) {
+    e.preventDefault();
+    pick(+dotOf(e).dataset.i, true);
+  }
+});
+$("mapPanel").addEventListener("click", e => {
+  if (e.target.closest(".map-close")) closePanel(true);
+  if (e.target.closest(".map-more")) {
+    e.preventDefault();
+    showInDirectory();
+  }
+});
+// Escape, on a dot or in the list, hides the list and returns to its dot.
+$("map").addEventListener("keydown", e => {
+  if (e.key === "Escape" && SELECTED) {
+    e.preventDefault();
+    closePanel(true);
+  }
 });

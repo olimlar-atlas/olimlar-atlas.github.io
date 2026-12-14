@@ -30,6 +30,11 @@ Uzbek writes o‘ and g‘ with the left single quotation mark (‘) and the tut
 - UZ: Bo‘limlar
 - RU: Разделы
 
+`nav_map`
+- EN: Map
+- UZ: Xarita
+- RU: Карта
+
 `nav_directory`
 - EN: Directory
 - UZ: Katalog
@@ -81,6 +86,28 @@ Uzbek writes o‘ and g‘ with the left single quotation mark (‘) and the tut
 - EN: (label under the number of institutions, below the intro) one: institution; other: institutions
 - UZ: muassasa (same form for every number)
 - RU: one: учреждение; few: учреждения; many: учреждений
+
+## Map
+
+`map_heading`
+- EN: Map
+- UZ: Xarita
+- RU: Карта
+
+`map_hint`
+- EN: Select a dot to see the scholars in that city.
+- UZ: Shahardagi olimlarni ko‘rish uchun nuqtani tanlang.
+- RU: Выберите точку, чтобы увидеть учёных в этом городе.
+
+`map_show_in_directory`
+- EN: (link at the end of the list of a city's scholars, under the map) Show in directory
+- UZ: Katalogda ko‘rsatish
+- RU: Показать в каталоге
+
+`map_close`
+- EN: (screen readers only: the × that hides the list of a city's scholars) Close
+- UZ: Yopish
+- RU: Закрыть
 
 ## Directory
 

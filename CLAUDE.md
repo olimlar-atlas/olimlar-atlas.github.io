@@ -16,6 +16,11 @@ The site is three source files, two language pages and the data:
   `STATS_MIN_RECORDS`) are at the top, followed by the text it writes in each
   language (`TEXT`) and the discipline names (`AREAS`).
 - `scholars.json`: the data all three pages read. There is one copy.
+- `cities.json`: the coordinates of each city where a listed scholar works,
+  for the map. See "Map" below.
+- `world.json`: the map's land and Uzbekistan, already projected. Generated
+  once from public-domain Natural Earth data; do not edit it by hand. See
+  "Map" below.
 - `olimlar-atlas-translations.md`: the approved translations of every piece of
   interface text, the reference for the language pages and for `TEXT` and
   `AREAS` in `app.js`.
@@ -32,8 +37,8 @@ The site is three source files, two language pages and the data:
   language pages): for search engines.
 
 Keep this structure: no CSS or JavaScript inside the three pages, and no other
-source files. Do not copy `styles.css`, `app.js`, `scholars.json` or the icons
-into `uz/` or `ru/`. Do not redesign or restructure the site. Keep the source
+source files. Do not copy `styles.css`, `app.js`, `scholars.json`,
+`cities.json`, `world.json` or the icons into `uz/` or `ru/`. Do not redesign or restructure the site. Keep the source
 files formatted with 2-space indentation, one CSS declaration per line and one
 HTML element per line where practical, and keep the section comments in place.
 The two rosette drawings in the pages are generated artwork, identical in all
@@ -60,6 +65,29 @@ three pages: do not edit them by hand.
   choice, no redirects and no browser-language detection.
 - Every page lists all three in its hreflang links, and `sitemap.xml` lists all
   three pages.
+
+## Map
+
+- The map section, after Statistics, draws one dot per city where a listed
+  scholar works, from `world.json`, `cities.json` and `scholars.json`.
+  Selecting a dot lists its scholars under the map. It uses no mapping library
+  and makes no outside requests.
+- `cities.json` has one line per city: its key and `{"lat": …, "lon": …}`,
+  with two decimals. The key is the record's `city`, `region` and `country`
+  joined by ", " ("Bloomington, IN, United States"), or `city` and `country`
+  when the record has no region ("Norwich, United Kingdom"). It must match the
+  record exactly.
+- A new city needs one line in `cities.json`. Coordinates come from the
+  maintainer or are approved by the maintainer, like any other data. A scholar
+  whose city has no entry is not drawn, and the browser console names them;
+  report it.
+- The land is one shape with no country borders, and Uzbekistan is drawn on
+  top as its own tinted shape. Never add country borders: they can show
+  disputed borders.
+- `world.json` stores the projection's scale and origin; `app.js` places the
+  dots with the same Equal Earth formula. If `world.json` is ever regenerated,
+  keep its width at 1000 and update the map's `aspect-ratio` in `styles.css`
+  to its new height.
 
 ## Data rules
 
@@ -93,7 +121,7 @@ three pages: do not edit them by hand.
   "Khoshimov, Bekhzod"; without it the directory sorts by the last word of
   `name`), `department` (left out when the position has no department, as at
   some research institutes; the row then shows only the location line),
-  `city`, `current_since`, `first_faculty_year`, `phd_institution`,
+  `city` (also places the scholar on the map, through `cities.json`), `current_since`, `first_faculty_year`, `phd_institution`,
   `phd_country`, `phd_year`, `orcid`, `website`,
   `previous_appointments` (a list of entries, each with `institution`,
   `country`, `rank`, `start_year`, `end_year`, in that order). The README's

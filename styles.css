@@ -182,10 +182,10 @@ nav a:hover {
   color: var(--ink);
 }
 
-/* Below 960px the header no longer fits on one line in every language (Uzbek
+/* Below 1010px the header no longer fits on one line in every language (Uzbek
    needs the most room), so the language menu takes its own line, without the
    rule: under the section menu on the right, and on phones at the left. */
-@media (max-width: 959px) {
+@media (max-width: 1009px) {
   .langs {
     flex-basis: 100%;
     justify-content: flex-end;
@@ -279,6 +279,176 @@ nav a:hover {
 }
 
 /* ==========================================================================
+   Map: the land, Uzbekistan, one dot per city, the tooltip and the hint
+   ========================================================================== */
+
+/* The box keeps the map's shape (world.json is 1000 x 442.8) while the map
+   loads, so the page below does not jump. */
+.map {
+  position: relative;
+  margin-top: 16px;
+  aspect-ratio: 1000 / 442.8;
+}
+
+.map svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* The land is one quiet shape with no borders; Uzbekistan is tinted on top. */
+.map .land {
+  fill: var(--line);
+}
+
+.map .uzbekistan {
+  fill: var(--accent);
+  fill-opacity: .3;
+}
+
+.map .dot {
+  cursor: pointer;
+  outline: none;
+}
+
+/* The invisible, larger area that answers to taps around a dot. */
+.map .hit {
+  fill: transparent;
+}
+
+.map .spot {
+  fill: var(--accent);
+  fill-opacity: .85;
+  stroke: var(--bg);
+  stroke-width: 1.5px;
+  vector-effect: non-scaling-stroke;
+}
+
+.map .dot:hover .spot {
+  fill-opacity: 1;
+}
+
+/* Keyboard focus: the dot gets an ink ring. */
+.map .dot:focus-visible .spot {
+  fill-opacity: 1;
+  stroke: var(--ink);
+  stroke-width: 2.5px;
+}
+
+.map-tip {
+  position: absolute;
+  z-index: 2;
+  width: max-content;
+  max-width: 280px;
+  padding: 8px 10px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .12);
+  font-size: .85rem;
+  line-height: 1.4;
+  pointer-events: none;
+}
+
+.map-tip div + div {
+  margin-top: 6px;
+}
+
+.map-tip b {
+  display: block;
+  font-weight: 600;
+}
+
+.map-tip span {
+  display: block;
+  color: var(--muted);
+}
+
+/* Keyboard focus and the dot whose scholars are listed: an ink ring. */
+.map .dot.selected .spot {
+  fill-opacity: 1;
+  stroke: var(--ink);
+  stroke-width: 2.5px;
+}
+
+/* The list of a dot's scholars, under the map: the cities and the count, each
+   scholar's name, title and institution, and the link to the directory. */
+.map-panel {
+  position: relative;
+  margin-top: 16px;
+  padding: 16px 18px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.map-panel h3 {
+  padding-right: 36px;
+  font-size: 1.1rem;
+}
+
+.map-count {
+  margin-left: 6px;
+  font-family: var(--body);
+  font-size: .85rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+/* The × that closes the list. */
+.map-close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: 1.4rem/1 var(--body);
+  cursor: pointer;
+}
+
+.map-close:hover {
+  color: var(--accent);
+}
+
+.map-panel ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 12px 28px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.map-name {
+  display: block;
+  font-family: var(--display);
+  font-weight: 600;
+}
+
+.map-sub {
+  display: block;
+  color: var(--muted);
+  font-size: .9rem;
+}
+
+.map-more {
+  display: inline-block;
+  margin-top: 14px;
+  font-size: .95rem;
+}
+
+.map-hint {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: .9rem;
+}
+
+/* ==========================================================================
    Directory: search and filters, result count, scholar list and records
    ========================================================================== */
 
@@ -326,6 +496,15 @@ nav a:hover {
   font-size: .9rem;
   color: var(--muted);
   margin-bottom: 8px;
+}
+
+/* The city chosen on the map, beside the count; selecting it removes it. */
+.count .chip {
+  margin-right: auto;
+  padding: 1px 10px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  text-decoration: none;
 }
 
 .count button {

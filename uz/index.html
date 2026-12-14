@@ -32,6 +32,7 @@
       <nav aria-label="Bo‘limlar">
         <a href="#directory">Katalog</a>
         <a href="#statistics">Statistika</a>
+        <a href="#map">Xarita</a>
         <a href="#criteria">Mezonlar</a>
         <a href="#about">Loyiha haqida</a>
         <a href="#contribute">Hissa qo‘shish</a>
@@ -82,6 +83,7 @@
       </div>
       <div class="count">
         <span id="count" aria-live="polite">Ma’lumotlar yuklanmoqda</span>
+        <button type="button" class="chip" id="cityChip" hidden></button>
         <button type="button" id="reset" hidden>Filtrlarni bekor qilish</button>
       </div>
       <div class="list" id="list"></div>
@@ -102,6 +104,20 @@
           <div id="stCountry"></div>
         </div>
       </div>
+    </section>
+
+    <!-- Map: one dot per city where a listed scholar works, drawn by app.js from
+         world.json (the land and Uzbekistan), cities.json (each city's coordinates)
+         and scholars.json. The dots are buttons; selecting one lists its scholars
+         under the map. The tooltip is for sighted users. -->
+    <section id="map">
+      <h2 id="mapHeading">Xarita</h2>
+      <div class="map" id="mapBox">
+        <svg id="mapSvg" role="group" aria-labelledby="mapHeading" tabindex="-1"></svg>
+        <div class="map-tip" id="mapTip" aria-hidden="true" hidden></div>
+      </div>
+      <div class="map-panel" id="mapPanel" role="region" aria-labelledby="mapPanelTitle" tabindex="-1" hidden></div>
+      <p class="map-hint" id="mapHint">Shahardagi olimlarni ko‘rish uchun nuqtani tanlang.</p>
     </section>
 
     <!-- Criteria: who is listed, how records are checked, changes and removal -->
