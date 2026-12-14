@@ -307,5 +307,37 @@
       }
     ],
     "verified": "2026-12"
+  },
+  {
+    "id": "mirzokhidjon-abdurakhmonov",
+    "name": "Mirzokhidjon Abdurakhmonov",
+    "other_names": [
+      "Mirzo Abdurakhmonov",
+      "Mirzohid Abdurakhmonov"
+    ],
+    "rank": "Associate Professor",
+    "department": "Department of Management",
+    "institution": "University of Nebraska–Lincoln",
+    "city": "Lincoln",
+    "region": "NE",
+    "country": "United States",
+    "current_since": 2019,
+    "first_faculty_year": 2019,
+    "phd_institution": "University of Arkansas",
+    "phd_country": "United States",
+    "phd_year": 2019,
+    "area": "Business and economics",
+    "fields": [
+      "Strategic management",
+      "Corporate political activity",
+      "Business–government relations"
+    ],
+    "sources": [
+      {
+        "label": "University of Nebraska–Lincoln faculty profile",
+        "url": "https://business.unl.edu/person/mirzokhidjon-abdurakhmonov/"
+      }
+    ],
+    "verified": "2026-12"
   }
 ]
