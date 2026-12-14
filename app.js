@@ -88,13 +88,17 @@ function record(r) {
   const orcid = /^\d{4}-\d{4}-\d{4}-\d{3}[\dX]$/.test(r.orcid || "") ? r.orcid : "";
   const website = /^https?:\/\//i.test(r.website || "") ? r.website : "";
   const phd = [r.phd_institution, r.phd_year].filter(Boolean).join(", ");
+  // The city is left out of the location line when it is already a whole word in
+  // the institution's name ("University of Wisconsin–Madison", "Madison").
+  const cityWord = r.city ? new RegExp(`(?<!\\p{L})${r.city.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?!\\p{L})`, "iu") : null;
+  const city = cityWord && !cityWord.test(r.institution || "") ? r.city : "";
   const links = [
     orcid ? `<li>ORCID <a href="https://orcid.org/${esc(orcid)}" rel="noopener">${esc(orcid)}</a></li>` : "",
     website ? `<li>Website <a href="${esc(website)}" rel="noopener">${esc(website.replace(/^https?:\/\//i, "").replace(/\/$/, ""))}</a></li>` : "",
   ].join("");
   return `<details><summary>
     <span><span class="name">${esc(r.name)}</span><br><span class="sub">${esc(r.rank)}</span></span>
-    <span class="sub">${esc(r.department)}<br>${esc([r.institution, r.city, r.region, r.country].filter(Boolean).join(", "))}</span>
+    <span class="sub">${esc(r.department)}<br>${esc([r.institution, city, r.region, r.country].filter(Boolean).join(", "))}</span>
     <span class="pill">${esc(r.area)}</span></summary>
     <div class="detail">
       <div><h3>Research fields</h3>${esc((r.fields || []).join(", "))}</div>

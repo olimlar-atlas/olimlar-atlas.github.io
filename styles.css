@@ -360,6 +360,11 @@ nav a:hover {
     grid-template-columns: 1fr;
   }
 
+  /* In the single column the discipline label would otherwise stretch to full width. */
+  .pill {
+    justify-self: start;
+  }
+
   .detail {
     grid-template-columns: 1fr;
   }

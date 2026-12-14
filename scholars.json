@@ -6,14 +6,22 @@
     "track": "tenured",
     "department": "Department of Electrical and Computer Engineering",
     "institution": "University of Wisconsin–Madison",
+    "city": "Madison",
     "region": "WI",
     "country": "United States",
+    "current_since": 2025,
+    "first_faculty_year": 2017,
+    "phd_institution": "École Polytechnique Fédérale de Lausanne (EPFL)",
+    "phd_country": "Switzerland",
+    "phd_year": 2015,
     "area": "Engineering",
     "fields": [
       "Computational imaging",
       "Machine learning",
       "Inverse problems"
     ],
+    "orcid": "0000-0001-6770-3278",
+    "website": "https://kamilov.io/",
     "sources": [
       {
         "label": "College of Engineering directory",

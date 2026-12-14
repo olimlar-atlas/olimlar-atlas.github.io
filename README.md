@@ -129,7 +129,9 @@ Required fields:
 
 Optional fields (leave out any that are unknown):
 
-- `city`: the city of the current institution. Shown in the location line.
+- `city`: the city of the current institution. Shown in the location line,
+  unless it is already a word in the institution's name (as in
+  "University of Wisconsin–Madison"). Record it either way.
 - `region`: a state or province (for example `WI`). Shown in the location line.
 - `current_since`: the year the current appointment started (for example
   `2018`). Not shown on the site yet.
