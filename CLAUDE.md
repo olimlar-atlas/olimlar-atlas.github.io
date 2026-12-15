@@ -143,6 +143,8 @@ three pages: do not edit them by hand.
   the maintainer.
 - `rank`: the scholar's title exactly as their university states it. Do not
   translate it or normalize it.
+- `fields`: research fields are short labels, at most five per scholar and
+  about four words each. The editor shortens longer descriptions.
 
 ## Allowed disciplines
 

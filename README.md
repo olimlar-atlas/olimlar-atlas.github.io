@@ -165,7 +165,8 @@ Required fields:
   `United States`).
 - `area`: the broad discipline, shown as the label on the record. It must be
   one of the allowed disciplines below (for example `Engineering`).
-- `fields`: one or more research fields.
+- `fields`: one or more research fields, at most five. Each is a short label
+  of about four words; the editor shortens longer descriptions.
 - `sources`: at least one public page confirming the current position, each
   with a short `label` and its `url`.
 - `verified`: the year and month the sources were last checked, as `YYYY-MM`.
