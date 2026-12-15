@@ -620,5 +620,64 @@
       }
     ],
     "verified": "2026-12"
+  },
+  {
+    "id": "khurshid-djalilov",
+    "name": "Khurshid Djalilov",
+    "rank": "Principal Academic",
+    "department": "Business School",
+    "institution": "Bournemouth University",
+    "city": "Bournemouth",
+    "country": "United Kingdom",
+    "current_since": 2011,
+    "phd_institution": "King's College London",
+    "phd_country": "United Kingdom",
+    "phd_year": 2010,
+    "area": "Business and economics",
+    "fields": [
+      "Banking",
+      "Emerging markets",
+      "Economic development",
+      "Strategic management"
+    ],
+    "orcid": "0000-0002-2903-9123",
+    "sources": [
+      {
+        "label": "Bournemouth University staff profile",
+        "url": "https://staffprofiles.bournemouth.ac.uk/display/kdjalilov"
+      }
+    ],
+    "verified": "2026-12"
+  },
+  {
+    "id": "timur-atabaev",
+    "name": "Timur Sh. Atabaev",
+    "other_names": [
+      "Timur Atabaev"
+    ],
+    "rank": "Associate Professor",
+    "department": "Department of Chemistry",
+    "institution": "Nazarbayev University",
+    "city": "Astana",
+    "country": "Kazakhstan",
+    "current_since": 2017,
+    "phd_institution": "Pusan National University",
+    "phd_country": "South Korea",
+    "phd_year": 2012,
+    "area": "Physical sciences",
+    "fields": [
+      "Nanotechnology",
+      "Materials chemistry",
+      "Functional nanomaterials"
+    ],
+    "orcid": "0000-0001-7252-4098",
+    "website": "https://advnanolab.com/",
+    "sources": [
+      {
+        "label": "Nazarbayev University research profile",
+        "url": "https://research.nu.edu.kz/en/persons/timur-sh-atabaev/"
+      }
+    ],
+    "verified": "2026-12"
   }
 ]

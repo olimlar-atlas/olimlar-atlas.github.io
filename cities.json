@@ -1,8 +1,10 @@
 {
   "Abu Dhabi, United Arab Emirates": {"lat": 24.45, "lon": 54.38},
   "Al Ain, United Arab Emirates": {"lat": 24.21, "lon": 55.74},
+  "Astana, Kazakhstan": {"lat": 51.09, "lon": 71.40},
   "Blacksburg, VA, United States": {"lat": 37.23, "lon": -80.41},
   "Bloomington, IN, United States": {"lat": 39.17, "lon": -86.53},
+  "Bournemouth, United Kingdom": {"lat": 50.74, "lon": -1.90},
   "Chicago, IL, United States": {"lat": 41.88, "lon": -87.63},
   "Hempstead, NY, United States": {"lat": 40.71, "lon": -73.62},
   "Lincoln, NE, United States": {"lat": 40.81, "lon": -96.70},
