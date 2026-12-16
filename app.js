@@ -1,6 +1,7 @@
 // Olimlar Atlas page script, loaded by index.html, uz/index.html and ru/index.html.
 // Reads scholars.json, fills the figures under the intro, the map, the directory,
-// filters and statistics, and wires up the Contribute button. The page's
+// filters and statistics, and wires up the Contribute button and the theme
+// switch. The page's
 // language comes from the lang attribute of its <html> element.
 
 // ---------------------------------------------------------------------------
@@ -46,6 +47,8 @@ const TEXT = {
     count_filtered: "{m} of {n} scholars",
     map_show_in_directory: "Show in directory",
     map_close: "Close",
+    theme_to_dark: "Switch to dark mode",
+    theme_to_light: "Switch to light mode",
   },
   uz: {
     count_all: {other: "{n} nafar olim"},
@@ -67,6 +70,8 @@ const TEXT = {
     count_filtered: "{n} nafar olimdan {m} nafari",
     map_show_in_directory: "Katalogda ko‘rsatish",
     map_close: "Yopish",
+    theme_to_dark: "Tungi rejimga o‘tish",
+    theme_to_light: "Kunduzgi rejimga o‘tish",
   },
   ru: {
     count_all: {one: "{n} учёный", few: "{n} учёных", many: "{n} учёных"},
@@ -88,6 +93,8 @@ const TEXT = {
     count_filtered: "{m} из {n} учёных",
     map_show_in_directory: "Показать в каталоге",
     map_close: "Закрыть",
+    theme_to_dark: "Включить тёмную тему",
+    theme_to_light: "Включить светлую тему",
   },
 };
 
@@ -552,3 +559,48 @@ $("map").addEventListener("keydown", e => {
     closePanel(true);
   }
 });
+
+// ---------------------------------------------------------------------------
+// Theme switch
+// ---------------------------------------------------------------------------
+
+// The page follows the device's light or dark setting until the visitor uses
+// the switch in the header. Their choice is then saved in localStorage under
+// "theme" ("light" or "dark"), shared by the three language pages, and the
+// short script in each page's head applies it before the page is drawn. The
+// choice is set as data-theme on <html>, which styles.css reads. Nothing else
+// is stored, and nothing is sent anywhere.
+const DARK_DEVICE = matchMedia("(prefers-color-scheme: dark)");
+
+// The theme showing now: the visitor's choice, or else the device setting.
+const currentTheme = () => document.documentElement.dataset.theme || (DARK_DEVICE.matches ? "dark" : "light");
+
+// Names the switch after what it does next. styles.css shows the moon on the
+// light page and the sun on the dark page.
+function labelThemeSwitch() {
+  const label = currentTheme() === "dark" ? T.theme_to_light : T.theme_to_dark;
+  $("theme").setAttribute("aria-label", label);
+  $("theme").title = label;
+}
+
+$("theme").addEventListener("click", () => {
+  const theme = currentTheme() === "dark" ? "light" : "dark";
+  document.documentElement.dataset.theme = theme;
+  // Where storage is turned off, the switch still works for this page.
+  try {
+    localStorage.setItem("theme", theme);
+  } catch (e) {}
+  labelThemeSwitch();
+});
+
+// A new device setting changes the label only while no choice is saved; a
+// choice made on another open page of the site applies here at once.
+DARK_DEVICE.addEventListener("change", labelThemeSwitch);
+window.addEventListener("storage", e => {
+  if (e.key !== "theme") return;
+  if (e.newValue === "light" || e.newValue === "dark") document.documentElement.dataset.theme = e.newValue;
+  else delete document.documentElement.dataset.theme;
+  labelThemeSwitch();
+});
+
+labelThemeSwitch();

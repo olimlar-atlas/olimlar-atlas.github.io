@@ -36,7 +36,8 @@ The site is three source files, two language pages and the data:
 - `robots.txt` (allows all crawlers) and `sitemap.xml` (lists the three
   language pages): for search engines.
 
-Keep this structure: no CSS or JavaScript inside the three pages, and no other
+Keep this structure: no CSS or JavaScript inside the three pages (except the
+short theme script in each page's head; see "Theme" below), and no other
 source files. Do not copy `styles.css`, `app.js`, `scholars.json`,
 `cities.json`, `world.json` or the icons into `uz/` or `ru/`. Do not redesign or restructure the site. Keep the source
 files formatted with 2-space indentation, one CSS declaration per line and one
@@ -62,7 +63,7 @@ three pages: do not edit them by hand.
   page. Only discipline names are translated, for display; the value in
   `scholars.json` and the filter values stay in English.
 - Each address always shows its own language: no remembering the visitor's
-  choice, no redirects and no browser-language detection.
+  language, no redirects and no browser-language detection.
 - Every page lists all three in its hreflang links, and `sitemap.xml` lists all
   three pages.
 
@@ -88,6 +89,29 @@ three pages: do not edit them by hand.
   dots with the same Equal Earth formula. If `world.json` is ever regenerated,
   keep its width at 1000 and update the map's `aspect-ratio` in `styles.css`
   to its new height.
+
+## Theme
+
+- The pages follow the device's light or dark setting until the visitor uses
+  the switch at the end of the header (a moon on the light page, a sun on the
+  dark one). The choice is saved in localStorage under `theme` (`light` or
+  `dark`) and set as `data-theme` on `<html>`; it holds across visits and the
+  three language pages. Nothing else is stored, and nothing is sent anywhere.
+  Do not store anything more without the maintainer's approval.
+- The switch's code is the "Theme switch" section at the end of `app.js`. Its
+  labels (`theme_to_dark`, `theme_to_light`) are in `TEXT`, in the translations
+  file and in the button in each page.
+- Each page's head has a short inline script that applies the saved choice
+  before the page is drawn, so the other theme never flashes. It is the only
+  script inside the pages and must stay identical in all three.
+- All colors come from the variables at the top of `styles.css`. The dark
+  palette appears twice (a dark device setting, and `data-theme="dark"`); keep
+  the two copies identical, and use the variables for any new color so it
+  follows the theme. The moon and sun icons use the same two conditions.
+- The header fits on one line from 1040px wide in every language; below that,
+  the language menu and theme switch (`.bar-end`) take their own line. Uzbek
+  needs the most room. If header text gets longer, check the Uzbek page at
+  1040px and move the breakpoint only with the maintainer's approval.
 
 ## Data rules
 

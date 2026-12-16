@@ -18,6 +18,16 @@ Uzbek writes o‘ and g‘ with the left single quotation mark (‘) and the tut
 - UZ: Til
 - RU: Язык
 
+`theme_to_dark`
+- EN: (theme switch's name and tooltip, on the light page) Switch to dark mode
+- UZ: Tungi rejimga o‘tish
+- RU: Включить тёмную тему
+
+`theme_to_light`
+- EN: (theme switch's name and tooltip, on the dark page) Switch to light mode
+- UZ: Kunduzgi rejimga o‘tish
+- RU: Включить светлую тему
+
 `meta_description`
 - EN: A public, source-backed directory of scholars from Uzbekistan at universities and research institutions worldwide. Search by name, field or institution.
 - UZ: Dunyo universitetlari va ilmiy muassasalarida faoliyat yuritayotgan o‘zbekistonlik olimlarning ochiq katalogi. Ma’lumotlar ochiq manbalar asosida tekshiriladi. Ism, soha yoki muassasa bo‘yicha qidiring.

@@ -46,8 +46,8 @@ affiliated with or funded by any university, government, or other organization.
 | `index.html` | The English page's text and structure, one commented block per section: header, directory, statistics, map, criteria, about, contribute, footer | Any wording on the page, together with the two other languages |
 | `uz/index.html`, `ru/index.html` | The Uzbek and Russian pages: the same structure as `index.html`, with the approved translations | The same wording, in that language |
 | `olimlar-atlas-translations.md` | Every approved translation of the interface text, in English, Uzbek and Russian | The reference for all three languages (see "Languages") |
-| `styles.css` | All styling, under the same section headings, with the color variables at the top | Colors, fonts, spacing and layout |
-| `app.js` | All behavior: loading the data, the figures under the intro, the map, search and filters, the records, the statistics and the Contribute button, plus the text it writes in each language | How the page works |
+| `styles.css` | All styling, under the same section headings, with the light and dark color variables at the top | Colors, fonts, spacing and layout |
+| `app.js` | All behavior: loading the data, the figures under the intro, the map, search and filters, the records, the statistics, the Contribute button and the theme switch, plus the text it writes in each language | How the page works |
 | `scholars.json` | The scholar records | Who is listed (see below) |
 | `cities.json` | The coordinates of each city where a listed scholar works | A line for each new city (see "The map") |
 | `world.json` | The map's land, as one shape with no country borders, and Uzbekistan, already projected | Nothing by hand (see "The map") |
@@ -69,6 +69,27 @@ GoatCounter, which counts visits without cookies and without identifying
 visitors. Counts are at https://olimlar-atlas.goatcounter.com/ (login required). No other tracking or
 analytics may be added without the maintainer's approval.
 
+## Light and dark
+
+The pages follow the device's light or dark setting. The round button at the
+end of the header (a moon on the light page, a sun on the dark one) switches
+between them, and the browser keeps that choice in its local storage under
+`theme`, so it holds on the next visit and on all three language pages. That
+choice is the only thing the site's own code stores in the browser, and it is
+never sent anywhere. Where storage is turned off, the switch still works on the page.
+
+- The colors are the variables at the top of `styles.css`. The dark palette is
+  there twice, once for a dark device setting and once for a dark choice made
+  with the switch; the two copies must stay identical. Use the variables for
+  any new color, so it follows the theme.
+- A short script in the head of each page applies the saved choice before the
+  page is drawn, so it never flashes the other theme. It is the only script
+  inside the pages, and it is identical in all three. The switch itself is in
+  the "Theme switch" section at the end of `app.js`.
+- The header holds the logo, section menu, language menu and switch on one
+  line from 1040 pixels wide. Below that, the language menu and switch move to
+  a line of their own.
+
 To preview changes, run `python3 -m http.server` in this folder and open
 http://localhost:8000/ (and /uz/ and /ru/). Opening `index.html` directly from
 disk usually won't load the records, because most browsers block that.
@@ -78,11 +99,12 @@ disk usually won't load the records, because most browsers block that.
 The site is in English, Uzbek and Russian. Each page has a language menu in its
 header that opens the top of the page in another language. Each
 address always shows its own language: the site does not remember the
-visitor's choice, redirect, or follow the browser's language.
+visitor's language, redirect, or follow the browser's language.
 
 - **Every change to visible text is made in all three languages**: in the three
   pages, and, for text the script writes (counts, the labels of the figures
-  under the intro, messages, record labels, the statistics note), in the `TEXT`
+  under the intro, messages, record labels, the statistics note, the theme
+  switch's label), in the `TEXT`
   table at the top of `app.js`.
 - **Translations come only from the maintainer.** `olimlar-atlas-translations.md`
   is the reference: the pages and `app.js` match it exactly, and it is updated

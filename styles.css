@@ -11,7 +11,8 @@
    - The dark palette appears twice and the two copies must stay identical:
      once for visitors whose system is set to dark mode, and once for
      data-theme="dark" on the <html> element, which forces dark mode.
-     (data-theme="light" forces the light palette.)
+     (data-theme="light" forces the light palette.) The theme switch in the
+     header sets data-theme; see "Theme switch" below and in app.js.
    --bg: page background. --surface: cards and inputs. --ink: main text.
    --muted: secondary text. --line: borders and rules. --accent: links,
    buttons and bars. --accent-soft: tints behind labels and hovered rows. */
@@ -134,7 +135,8 @@ header .bar {
   padding: 18px 0;
 }
 
-/* The logo keeps the left; the section menu and language menu sit on the right. */
+/* The logo keeps the left; the section menu, language menu and theme switch
+   sit on the right. */
 .brand {
   margin-right: auto;
   display: flex;
@@ -182,20 +184,87 @@ nav a:hover {
   color: var(--ink);
 }
 
-/* Below 1010px the header no longer fits on one line in every language (Uzbek
-   needs the most room), so the language menu takes its own line, without the
-   rule: under the section menu on the right, and on phones at the left. */
-@media (max-width: 1009px) {
-  .langs {
+/* The language menu and theme switch, kept together on one line. */
+.bar-end {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+/* Theme switch: a 44px round button for easy tapping. Its negative margins
+   keep the header no taller than the logo and line the icon's right edge up
+   with the end of the column; the icon is 14px from the language menu, like
+   the gap between languages. */
+.theme {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: -10px -12px -10px 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.theme:hover {
+  color: var(--accent);
+}
+
+.theme svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* The moon on the light page, the sun on the dark page: the same two
+   conditions as the dark palette above. */
+.theme .sun {
+  display: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .theme .moon {
+    display: none;
+  }
+
+  :root:not([data-theme="light"]) .theme .sun {
+    display: block;
+  }
+}
+
+:root[data-theme="dark"] .theme .moon {
+  display: none;
+}
+
+:root[data-theme="dark"] .theme .sun {
+  display: block;
+}
+
+/* Below 1040px the header no longer fits on one line in every language (Uzbek
+   needs the most room), so the language menu and theme switch take their own
+   line, without the rule: under the section menu on the right, and on phones
+   at the left. */
+@media (max-width: 1039px) {
+  .bar-end {
     flex-basis: 100%;
     justify-content: flex-end;
+  }
+
+  .langs {
     padding-left: 0;
     border-left: 0;
   }
 }
 
 @media (max-width: 720px) {
-  .langs {
+  .bar-end {
     justify-content: flex-start;
   }
 }
