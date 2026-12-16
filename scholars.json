@@ -679,5 +679,59 @@
       }
     ],
     "verified": "2026-12"
+  },
+  {
+    "id": "vokhid-urinov",
+    "name": "Vokhid Urinov",
+    "rank": "Associate Professor",
+    "department": "Faculty of Law",
+    "institution": "University of New Brunswick",
+    "city": "Fredericton",
+    "region": "NB",
+    "country": "Canada",
+    "current_since": 2015,
+    "phd_institution": "McGill University",
+    "phd_country": "Canada",
+    "area": "Law and policy",
+    "fields": [
+      "International taxation",
+      "Tax avoidance and evasion",
+      "Corporate taxation"
+    ],
+    "sources": [
+      {
+        "label": "University of New Brunswick faculty profile",
+        "url": "https://www.unb.ca/faculty-staff/directory/law/urinov-vokhid.html"
+      }
+    ],
+    "verified": "2026-12"
+  },
+  {
+    "id": "murod-ismailov",
+    "name": "Murod Ismailov",
+    "rank": "Associate Professor",
+    "department": "Institute of Humanities and Social Sciences",
+    "institution": "University of Tsukuba",
+    "city": "Tsukuba",
+    "country": "Japan",
+    "current_since": 2013,
+    "phd_institution": "University of World Economy and Diplomacy",
+    "phd_country": "Uzbekistan",
+    "phd_year": 2010,
+    "area": "Education",
+    "fields": [
+      "Educational psychology",
+      "AI in education",
+      "Interactive learning",
+      "International relations"
+    ],
+    "orcid": "0000-0003-2441-1640",
+    "sources": [
+      {
+        "label": "University of Tsukuba researcher profile",
+        "url": "https://trios.tsukuba.ac.jp/en/researcher/0000003365"
+      }
+    ],
+    "verified": "2026-12"
   }
 ]
