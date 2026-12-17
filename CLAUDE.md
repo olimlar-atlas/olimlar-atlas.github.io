@@ -69,8 +69,9 @@ three pages: do not edit them by hand.
 
 ## Map
 
-- The map section, after Statistics, draws one dot per city where a listed
-  scholar works, from `world.json`, `cities.json` and `scholars.json`.
+- The map section, the first section after the header (before the
+  Directory), draws one dot per city where a listed scholar works, from
+  `world.json`, `cities.json` and `scholars.json`.
   Selecting a dot lists its scholars under the map. It uses no mapping library
   and makes no outside requests.
 - `cities.json` has one line per city: its key and `{"lat": …, "lon": …}`,

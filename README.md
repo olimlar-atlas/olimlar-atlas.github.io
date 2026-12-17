@@ -43,7 +43,7 @@ affiliated with or funded by any university, government, or other organization.
 
 | File | What it holds | Edit it to change |
 | --- | --- | --- |
-| `index.html` | The English page's text and structure, one commented block per section: header, directory, statistics, map, criteria, about, contribute, footer | Any wording on the page, together with the two other languages |
+| `index.html` | The English page's text and structure, one commented block per section: header, map, directory, statistics, criteria, about, contribute, footer | Any wording on the page, together with the two other languages |
 | `uz/index.html`, `ru/index.html` | The Uzbek and Russian pages: the same structure as `index.html`, with the approved translations | The same wording, in that language |
 | `olimlar-atlas-translations.md` | Every approved translation of the interface text, in English, Uzbek and Russian | The reference for all three languages (see "Languages") |
 | `styles.css` | All styling, under the same section headings, with the light and dark color variables at the top | Colors, fonts, spacing and layout |
@@ -235,9 +235,10 @@ Optional fields (leave out any that are unknown):
 
 ## The map
 
-The map section, after the statistics, shows one dot per city where a listed
-scholar works, sized by the number of scholars there. Hovering over a dot or
-focusing it with the keyboard shows the city and the scholars' names.
+The map section, the first section after the header (above the directory),
+shows one dot per city where a listed scholar works, sized by the number of
+scholars there. Hovering over a dot or focusing it with the keyboard shows the
+city and the scholars' names.
 Selecting a dot (a click, a tap, or Enter or Space) lists its scholars under
 the map, with their titles and institutions, and highlights the dot; selecting
 it again, the ×, or Escape hides the list. "Show in directory" at the end of

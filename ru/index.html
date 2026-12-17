@@ -37,9 +37,9 @@
         Olimlar Atlas
       </a>
       <nav aria-label="Разделы">
+        <a href="#map">Карта</a>
         <a href="#directory">Каталог</a>
         <a href="#statistics">Статистика</a>
-        <a href="#map">Карта</a>
         <a href="#criteria">Критерии</a>
         <a href="#about">О проекте</a>
         <a href="#contribute">Как помочь</a>
@@ -74,6 +74,20 @@
   </header>
 
   <main class="wrap">
+
+    <!-- Map: one dot per city where a listed scholar works, drawn by app.js from
+         world.json (the land and Uzbekistan), cities.json (each city's coordinates)
+         and scholars.json. The dots are buttons; selecting one lists its scholars
+         under the map. The tooltip is for sighted users. -->
+    <section id="map">
+      <h2 id="mapHeading">Карта</h2>
+      <div class="map" id="mapBox">
+        <svg id="mapSvg" role="group" aria-labelledby="mapHeading" tabindex="-1"></svg>
+        <div class="map-tip" id="mapTip" aria-hidden="true" hidden></div>
+      </div>
+      <div class="map-panel" id="mapPanel" role="region" aria-labelledby="mapPanelTitle" tabindex="-1" hidden></div>
+      <p class="map-hint" id="mapHint">Выберите точку, чтобы увидеть учёных в этом городе.</p>
+    </section>
 
     <!-- Directory: search, filters and the scholar list (filled in by app.js) -->
     <section id="directory">
@@ -121,20 +135,6 @@
           <div id="stCountry"></div>
         </div>
       </div>
-    </section>
-
-    <!-- Map: one dot per city where a listed scholar works, drawn by app.js from
-         world.json (the land and Uzbekistan), cities.json (each city's coordinates)
-         and scholars.json. The dots are buttons; selecting one lists its scholars
-         under the map. The tooltip is for sighted users. -->
-    <section id="map">
-      <h2 id="mapHeading">Карта</h2>
-      <div class="map" id="mapBox">
-        <svg id="mapSvg" role="group" aria-labelledby="mapHeading" tabindex="-1"></svg>
-        <div class="map-tip" id="mapTip" aria-hidden="true" hidden></div>
-      </div>
-      <div class="map-panel" id="mapPanel" role="region" aria-labelledby="mapPanelTitle" tabindex="-1" hidden></div>
-      <p class="map-hint" id="mapHint">Выберите точку, чтобы увидеть учёных в этом городе.</p>
     </section>
 
     <!-- Criteria: who is listed, how records are checked, changes and removal -->
