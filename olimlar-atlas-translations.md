@@ -318,14 +318,14 @@ Uzbek writes o‘ and g‘ with the left single quotation mark (‘) and the tut
 - RU: Резюме (CV), биография, интервью, личный сайт или публикация в открытом доступе, подтверждающие, что учёный родился, вырос или учился в Узбекистане.
 
 `who_item2_bold`
-- EN: A current academic position
-- UZ: Hozirgi akademik lavozim
-- RU: Текущая академическая должность
+- EN: A current academic position.
+- UZ: Hozirgi akademik lavozim.
+- RU: Текущая академическая должность.
 
 `who_item2_rest`
-- EN: , shown on a university or institute web page.
-- UZ: , universitet yoki institutning veb-sahifasida tasdiqlangan.
-- RU: , подтверждённая на сайте университета или института.
+- EN: A regular academic or research appointment, shown on a university or institute web page. PhD candidates, postdoctoral researchers and visiting appointments are not listed for now. We may widen the scope in the future.
+- UZ: Universitet yoki institutning veb-sahifasida tasdiqlangan shtatdagi akademik yoki ilmiy lavozim. Doktorantlar (PhD), postdoktorantlar va taklif etilgan xodimlar hozircha katalogga kiritilmaydi. Kelajakda loyiha qamrovi kengaytirilishi mumkin.
+- RU: Штатная академическая или научная должность, подтверждённая на сайте университета или института. Аспиранты (PhD), постдоки и приглашённые сотрудники пока не включаются в каталог. В будущем охват проекта может быть расширен.
 
 `checked_heading`
 - EN: How records are checked
@@ -355,9 +355,9 @@ Uzbek writes o‘ and g‘ with the left single quotation mark (‘) and the tut
 - RU: О проекте
 
 `about_p1`
-- EN: Olimlar Atlas documents scholars from Uzbekistan who work at universities and research institutions around the world. It exists to make this community visible and to give researchers, journalists, students and policymakers a reliable reference.
-- UZ: Olimlar Atlas dunyo universitetlari va ilmiy muassasalarida faoliyat yuritayotgan o‘zbekistonlik olimlar haqida ma’lumot to‘playdi. Loyihaning maqsadi ushbu ilmiy hamjamiyatni keng jamoatchilikka tanitish hamda tadqiqotchilar, jurnalistlar, talabalar va qaror qabul qiluvchilar uchun ishonchli ma’lumot manbasini yaratishdir.
-- RU: Olimlar Atlas собирает сведения об учёных из Узбекистана, работающих в университетах и научных учреждениях мира. Цель проекта состоит в том, чтобы познакомить общественность с этим научным сообществом и создать надёжный источник информации для исследователей, журналистов, студентов и специалистов, принимающих решения.
+- EN: Olimlar Atlas documents scholars from Uzbekistan who work at universities and research institutions around the world. It makes this community visible, helps students and early-career researchers from Uzbekistan find mentors, PhD advisors and research opportunities, and serves as a reliable reference for researchers, journalists and policymakers.
+- UZ: Olimlar Atlas dunyo universitetlari va ilmiy muassasalarida faoliyat yuritayotgan o‘zbekistonlik olimlar haqida ma’lumot to‘playdi. Loyiha ushbu ilmiy hamjamiyatni keng jamoatchilikka tanitadi, o‘zbekistonlik talabalar va yosh tadqiqotchilarga ustozlar, ilmiy rahbarlar va tadqiqot imkoniyatlarini topishda yordam beradi hamda tadqiqotchilar va jurnalistlar uchun ishonchli ma’lumot manbasi bo‘lib xizmat qiladi.
+- RU: Olimlar Atlas собирает сведения об учёных из Узбекистана, работающих в университетах и научных учреждениях мира. Проект знакомит общественность с этим научным сообществом, помогает студентам и молодым учёным из Узбекистана находить наставников, научных руководителей и исследовательские возможности и служит надёжным источником информации для исследователей, журналистов и специалистов.
 
 `about_p2`
 - EN: Olimlar Atlas is an independent initiative founded by Ulugbek Kamilov. All records are reviewed by authorized editors before publication according to publicly documented inclusion and verification criteria.
