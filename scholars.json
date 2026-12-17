@@ -931,5 +931,70 @@
     ],
     "verified": "2026-12",
     "added": "2026-12-17"
+  },
+  {
+    "id": "emil-khisamutdinov",
+    "name": "Emil Khisamutdinov",
+    "rank": "Professor of Chemistry",
+    "department": "Department of Chemistry",
+    "institution": "Ball State University",
+    "city": "Muncie",
+    "region": "IN",
+    "country": "United States",
+    "current_since": 2014,
+    "first_faculty_year": 2014,
+    "phd_institution": "Bowling Green State University",
+    "phd_country": "United States",
+    "phd_year": 2012,
+    "area": "Physical sciences",
+    "fields": [
+      "RNA nanotechnology",
+      "Nucleic acid nanotechnology",
+      "Biochemistry",
+      "Nanomedicine"
+    ],
+    "website": "https://people.bsu.edu/kemil/",
+    "sources": [
+      {
+        "label": "Ball State University faculty profile",
+        "url": "https://www.bsu.edu/academics/collegesanddepartments/chemistry/about/faculty-staff/faculty/khisamutdinovemil"
+      }
+    ],
+    "verified": "2026-12",
+    "added": "2026-12-17"
+  },
+  {
+    "id": "ulugbek-nurmukhamedov",
+    "name": "Ulugbek Nurmukhamedov",
+    "rank": "Professor",
+    "department": "Teaching English to Speakers of Other Languages",
+    "institution": "Northeastern Illinois University",
+    "city": "Chicago",
+    "region": "IL",
+    "country": "United States",
+    "current_since": 2016,
+    "phd_institution": "Northern Arizona University",
+    "phd_country": "United States",
+    "phd_year": 2015,
+    "area": "Education",
+    "fields": [
+      "Applied linguistics",
+      "Second language vocabulary",
+      "Corpus linguistics",
+      "Computer-assisted language learning"
+    ],
+    "website": "https://ulugbeknur.wixsite.com/profile",
+    "sources": [
+      {
+        "label": "Northeastern Illinois University department directory",
+        "url": "https://ssb.neiu.edu/neiuprod/GZKDIRL.P_DISPLAY_DEPT_DETAILS?alpha_in=TESOL"
+      },
+      {
+        "label": "Northeastern Illinois University faculty profile",
+        "url": "https://www.neiu.edu/faculty/ulugbek-nurmukhamedov-phd"
+      }
+    ],
+    "verified": "2026-12",
+    "added": "2026-12-17"
   }
 ]
