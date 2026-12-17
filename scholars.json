@@ -901,5 +901,35 @@
     ],
     "verified": "2026-12",
     "added": "2026-12-17"
+  },
+  {
+    "id": "kobil-ruziev",
+    "name": "Kobil Ruziev",
+    "rank": "Associate Professor",
+    "department": "Faculty of Business and Law",
+    "institution": "University of the West of England (UWE Bristol)",
+    "city": "Bristol",
+    "country": "United Kingdom",
+    "current_since": 2013,
+    "first_faculty_year": 2006,
+    "phd_institution": "University of Stirling",
+    "phd_country": "United Kingdom",
+    "phd_year": 2006,
+    "area": "Business and economics",
+    "fields": [
+      "Institutional economics",
+      "Economic development",
+      "Governance",
+      "Financial sector development",
+      "Higher education reform"
+    ],
+    "sources": [
+      {
+        "label": "UWE Bristol staff profile",
+        "url": "https://people.uwe.ac.uk/Person/KobilRuziev"
+      }
+    ],
+    "verified": "2026-12",
+    "added": "2026-12-17"
   }
 ]
