@@ -760,5 +760,116 @@
       }
     ],
     "verified": "2026-12"
+  },
+  {
+    "id": "ilkhom-soliev",
+    "name": "Ilkhom Soliev",
+    "rank": "Junior Professor of Environmental Sociology",
+    "department": "Institute of Sociology",
+    "institution": "Martin Luther University Halle-Wittenberg",
+    "city": "Halle",
+    "country": "Germany",
+    "current_since": 2023,
+    "phd_institution": "Technische Universität Berlin",
+    "phd_country": "Germany",
+    "phd_year": 2016,
+    "area": "Social sciences",
+    "fields": [
+      "Environmental sociology",
+      "Institutional economics",
+      "Natural resource governance"
+    ],
+    "sources": [
+      {
+        "label": "Martin Luther University Halle-Wittenberg profile",
+        "url": "https://soziologie.uni-halle.de/professuren/ilkhom_soliev/team/soliev/?lang=en"
+      }
+    ],
+    "verified": "2026-12"
+  },
+  {
+    "id": "muzaffarjon-ahunov",
+    "name": "Muzaffarjon Ahunov",
+    "rank": "Assistant Professor",
+    "department": "Endicott College of International Studies",
+    "institution": "Woosong University",
+    "city": "Daejeon",
+    "country": "South Korea",
+    "current_since": 2018,
+    "phd_institution": "Vrije Universiteit Brussel",
+    "phd_country": "Belgium",
+    "phd_year": 2011,
+    "area": "Business and economics",
+    "fields": [
+      "Financial literacy",
+      "Financial technology",
+      "Econometrics"
+    ],
+    "sources": [
+      {
+        "label": "Woosong University faculty page",
+        "url": "https://sibiz.wsu.ac.kr/page/index.jsp?code=sibiz0103"
+      }
+    ],
+    "verified": "2026-12"
+  },
+  {
+    "id": "svetlana-gorshenina",
+    "name": "Svetlana Gorshenina",
+    "rank": "Research Director",
+    "department": "Eur'ORBEM",
+    "institution": "CNRS and Sorbonne University",
+    "city": "Paris",
+    "country": "France",
+    "phd_institution": "University of Paris 1 Panthéon-Sorbonne and University of Lausanne",
+    "phd_country": "France",
+    "phd_year": 2007,
+    "area": "Humanities",
+    "fields": [
+      "Central Asian history",
+      "Art history",
+      "Historiography"
+    ],
+    "orcid": "0000-0003-3553-8954",
+    "website": "https://sgorshen.wixsite.com/svetlanagorshenina",
+    "sources": [
+      {
+        "label": "Eur'ORBEM staff list",
+        "url": "https://eurorbem.sorbonne-universite.fr/le-laboratoire/lequipe/membres-statutaires-personnels-et-chercheurs/"
+      }
+    ],
+    "verified": "2026-12"
+  },
+  {
+    "id": "ernazar-abdikamalov",
+    "name": "Ernazar Abdikamalov",
+    "rank": "Associate Professor",
+    "department": "Department of Physics",
+    "institution": "Nazarbayev University",
+    "city": "Astana",
+    "country": "Kazakhstan",
+    "current_since": 2014,
+    "first_faculty_year": 2014,
+    "phd_institution": "International School for Advanced Studies (SISSA)",
+    "phd_country": "Italy",
+    "phd_year": 2009,
+    "area": "Physical sciences",
+    "fields": [
+      "Computational astrophysics",
+      "Supernovae",
+      "Gravitational waves",
+      "Numerical simulations"
+    ],
+    "sources": [
+      {
+        "label": "Nazarbayev University research profile",
+        "url": "https://research.nu.edu.kz/en/persons/ernazar-abdikamalov/"
+      },
+      {
+        "label": "Nazarbayev University Department of Physics faculty list",
+        "url": "https://ssh.nu.edu.kz/phys_faculty"
+      }
+    ],
+    "verified": "2026-12"
   }
 ]
