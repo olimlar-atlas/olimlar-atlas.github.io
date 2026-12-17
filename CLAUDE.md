@@ -145,11 +145,15 @@ three pages: do not edit them by hand.
   (for example "United States"). Required.
 - `region`: a state or province, optional (for example "WI").
 - `added`: the date the scholar was first published, as `YYYY-MM-DD`.
-  Required on every record, and the last field, after `verified`. Set it once
-  when the record is first added, from the maintainer, and never edit it
-  afterwards, even when the record changes. It must be a valid date and not in
-  the future. It is not shown in the opened record: the line under the
-  headline figures shows the latest `added` date and the scholars added on it.
+  Required on every record, and the last field, after `verified`. It must be a
+  valid date and not in the future. It is not shown in the opened record: the
+  line under the headline figures shows the latest `added` date and the
+  scholars added on it.
+- Setting `added`: when adding a new record, set `added` yourself to today's
+  date in the maintainer's time zone (America/Chicago), even if the request
+  does not give one. If the commit happens on a later day than the record was
+  prepared, change `added` to the day of the commit before committing. Never
+  change `added` on an existing record, even when the record changes.
 - Optional fields: `other_names` (a list of other spellings or forms of the
   name), `sort_name` (the name to sort by, surname first, for example
   "Khoshimov, Bekhzod"; without it the directory sorts by the last word of
@@ -170,7 +174,7 @@ three pages: do not edit them by hand.
   displayed. Appointment years and previous appointments are stored but not
   shown; do not display them without the maintainer's approval.
 - Never fill in a field's value on the maintainer's behalf; values come from
-  the maintainer.
+  the maintainer. The one exception is `added` on a new record, set as above.
 - `rank`: the scholar's title exactly as their university states it. Do not
   translate it or normalize it.
 - `fields`: research fields are short labels, at most five per scholar and
