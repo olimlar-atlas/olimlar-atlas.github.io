@@ -733,5 +733,32 @@
       }
     ],
     "verified": "2026-12"
+  },
+  {
+    "id": "sherzod-eraliev",
+    "name": "Sherzod Eraliev",
+    "rank": "Associate Professor",
+    "department": "Department of Sociology of Law",
+    "institution": "Lund University",
+    "city": "Lund",
+    "country": "Sweden",
+    "phd_institution": "University of Tsukuba",
+    "phd_country": "Japan",
+    "phd_year": 2018,
+    "area": "Social sciences",
+    "fields": [
+      "Migration studies",
+      "Migration governance",
+      "Central Asian politics",
+      "State-society relations"
+    ],
+    "orcid": "0000-0001-7766-0961",
+    "sources": [
+      {
+        "label": "Lund University profile",
+        "url": "https://www.soclaw.lu.se/en/sherzod-eraliev"
+      }
+    ],
+    "verified": "2026-12"
   }
 ]
