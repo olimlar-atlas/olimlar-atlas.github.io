@@ -97,6 +97,31 @@ Uzbek writes o‘ and g‘ with the left single quotation mark (‘) and the tut
 - UZ: muassasa (same form for every number)
 - RU: one: учреждение; few: учреждения; many: учреждений
 
+`last_updated`
+- EN: (first line under the figures; {date} is the latest date a scholar was added, in the date form below) Last updated {date}
+- UZ: Oxirgi yangilanish: {date}
+- RU: Последнее обновление: {date}
+
+`added`
+- EN: (second line under the figures, before the names of the scholars added on that date) Added:
+- UZ: Qo‘shildi:
+- RU: Добавлено:
+
+`added_more`
+- EN: (after the third name, when more scholars were added on that date; {n} is the number not named) and {n} more
+- UZ: va yana {n} nafar
+- RU: и ещё {n}
+
+`date`
+- EN: (the form of a full date) 17 December 2026
+- UZ: 2026-yil 17-dekabr
+- RU: 17 декабря 2026 г.
+
+`months`
+- EN: (month names in dates) January, February, March, April, May, June, July, August, September, October, November, December
+- UZ: yanvar, fevral, mart, aprel, may, iyun, iyul, avgust, sentabr, oktabr, noyabr, dekabr
+- RU: января, февраля, марта, апреля, мая, июня, июля, августа, сентября, октября, ноября, декабря
+
 ## Map
 
 `map_heading`

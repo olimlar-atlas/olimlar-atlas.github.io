@@ -1,8 +1,8 @@
 // Olimlar Atlas page script, loaded by index.html, uz/index.html and ru/index.html.
-// Reads scholars.json, fills the figures under the intro, the map, the directory,
-// filters and statistics, and wires up the Contribute button and the theme
-// switch. The page's
-// language comes from the lang attribute of its <html> element.
+// Reads scholars.json, fills the figures and the last update under the intro,
+// the map, the directory, filters and statistics, and wires up the Contribute
+// button and the theme switch. The page's language comes from the lang
+// attribute of its <html> element.
 
 // ---------------------------------------------------------------------------
 // Settings: the values you are most likely to change
@@ -26,12 +26,19 @@ const STATS_MIN_RECORDS = 10;
 // count_all and the figure_ labels hold one form per plural category
 // (Intl.PluralRules): English uses one and other, Uzbek one form for every
 // number, Russian one, few and many.
+// date is the form of a full date ({d} the day, {month} its name from months,
+// {y} the year); dates are written from these, not by the browser's locale.
 const TEXT = {
   en: {
     count_all: {one: "{n} scholar", other: "{n} scholars"},
     figure_scholars: {one: "scholar", other: "scholars"},
     figure_countries: {one: "country", other: "countries"},
     figure_institutions: {one: "institution", other: "institutions"},
+    last_updated: "Last updated {date}",
+    added: "Added:",
+    added_more: "and {n} more",
+    date: "{d} {month} {y}",
+    months: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
     no_matches: "No scholars match these filters. Clear a filter or try a shorter search.",
     load_error: "The scholar records could not be loaded. Check that scholars.json sits next to this page, then reload.",
     also: "Also:",
@@ -55,6 +62,11 @@ const TEXT = {
     figure_scholars: {other: "olim"},
     figure_countries: {other: "mamlakat"},
     figure_institutions: {other: "muassasa"},
+    last_updated: "Oxirgi yangilanish: {date}",
+    added: "Qo‘shildi:",
+    added_more: "va yana {n} nafar",
+    date: "{y}-yil {d}-{month}",
+    months: ["yanvar", "fevral", "mart", "aprel", "may", "iyun", "iyul", "avgust", "sentabr", "oktabr", "noyabr", "dekabr"],
     no_matches: "Tanlangan filtrlarga mos olim topilmadi. Filtrlardan birini bekor qiling yoki qisqaroq so‘rov kiriting.",
     load_error: "Olimlar haqidagi ma’lumotlarni yuklab bo‘lmadi. Sahifani qayta yuklang.",
     also: "Shuningdek:",
@@ -78,6 +90,11 @@ const TEXT = {
     figure_scholars: {one: "учёный", few: "учёных", many: "учёных"},
     figure_countries: {one: "страна", few: "страны", many: "стран"},
     figure_institutions: {one: "учреждение", few: "учреждения", many: "учреждений"},
+    last_updated: "Последнее обновление: {date}",
+    added: "Добавлено:",
+    added_more: "и ещё {n}",
+    date: "{d} {month} {y} г.",
+    months: ["января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября", "декабря"],
     no_matches: "По выбранным фильтрам ничего не найдено. Снимите один из фильтров или сократите поисковый запрос.",
     load_error: "Не удалось загрузить профили учёных. Обновите страницу.",
     also: "Также:",
@@ -312,6 +329,7 @@ fetch(DATA_URL)
     bars("stArea", tally(DATA, "area", areaName), DATA.length);
     bars("stCountry", tally(DATA, "country"), DATA.length);
     figures();
+    updates();
     render();
     loadMap();
   })
@@ -332,6 +350,56 @@ function figures() {
   $("figures").innerHTML = items.map(([n, forms]) => `<li><span class="num">${n}</span> <span class="label">${esc(form(forms, n))}</span></li>`).join("");
   $("figures").hidden = false;
 }
+
+// The most scholars named under the figures; the rest are counted ("and 2 more").
+const UPDATES_NAMES = 3;
+
+// A date from scholars.json ("2026-12-17") in this page's language, written
+// from the month names in TEXT ("17 December 2026").
+function longDate(iso) {
+  const [y, m, d] = iso.split("-").map(Number);
+  return fmt(T.date, {d, month: T.months[m - 1], y});
+}
+
+// The last update under the figures: the latest date a scholar was added (the
+// "added" field), then the scholars added that day in the directory's order.
+// Each name is a link to the scholar's record, and each sits in its own span
+// (comma included) so it never splits across lines; see .updates in
+// styles.css. Hidden until the data loads.
+function updates() {
+  const latest = DATA.map(r => r.added || "").reduce((a, b) => b > a ? b : a, "");
+  if (!latest) return;
+  const rows = DATA.filter(r => r.added === latest);
+  const shown = rows.slice(0, UPDATES_NAMES);
+  const names = shown.map((r, i) => `<span class="person"><a href="#directory" data-id="${esc(r.id)}">${esc(r.name)}</a>${i < shown.length - 1 ? "," : ""}</span>`).join(" ");
+  const more = rows.length > shown.length ? ` ${esc(fmt(T.added_more, {n: rows.length - shown.length}))}` : "";
+  $("updates").innerHTML =
+    `<span class="updated">${esc(fmt(T.last_updated, {date: longDate(latest)}))}</span>` +
+    `<span class="added">${esc(T.added)} ${names}${more}</span>`;
+  $("updates").hidden = false;
+}
+
+// A name under the figures: like the map's "Show in directory", for one
+// scholar. Clears the search box and all filters, then scrolls to the
+// scholar's record and opens it.
+function showScholar(id) {
+  ["q", "fArea", "fCountry"].forEach(k => $(k).value = "");
+  CITY = null;
+  render();
+  // With no search or filter the list shows every record, in the order of DATA.
+  const row = $("list").querySelectorAll("details")[DATA.findIndex(r => r.id === id)];
+  if (!row) return;
+  row.open = true;
+  row.scrollIntoView({block: "center"});
+  row.querySelector("summary").focus({preventScroll: true});
+}
+
+$("updates").addEventListener("click", e => {
+  const a = e.target.closest("a[data-id]");
+  if (!a) return;
+  e.preventDefault();
+  showScholar(a.dataset.id);
+});
 
 // Redraws the list whenever the search box or a filter changes.
 ["q", "fArea", "fCountry"].forEach(id => $(id).addEventListener("input", render));

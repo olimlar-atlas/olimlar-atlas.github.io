@@ -47,7 +47,7 @@ affiliated with or funded by any university, government, or other organization.
 | `uz/index.html`, `ru/index.html` | The Uzbek and Russian pages: the same structure as `index.html`, with the approved translations | The same wording, in that language |
 | `olimlar-atlas-translations.md` | Every approved translation of the interface text, in English, Uzbek and Russian | The reference for all three languages (see "Languages") |
 | `styles.css` | All styling, under the same section headings, with the light and dark color variables at the top | Colors, fonts, spacing and layout |
-| `app.js` | All behavior: loading the data, the figures under the intro, the map, search and filters, the records, the statistics, the Contribute button and the theme switch, plus the text it writes in each language | How the page works |
+| `app.js` | All behavior: loading the data, the figures and the last update under the intro, the map, search and filters, the records, the statistics, the Contribute button and the theme switch, plus the text it writes in each language | How the page works |
 | `scholars.json` | The scholar records | Who is listed (see below) |
 | `cities.json` | The coordinates of each city where a listed scholar works | A line for each new city (see "The map") |
 | `world.json` | The map's land, as one shape with no country borders, and Uzbekistan, already projected | Nothing by hand (see "The map") |
@@ -103,7 +103,7 @@ visitor's language, redirect, or follow the browser's language.
 
 - **Every change to visible text is made in all three languages**: in the three
   pages, and, for text the script writes (counts, the labels of the figures
-  under the intro, messages, record labels, the statistics note, the theme
+  under the intro, the last update under them, messages, record labels, the statistics note, the theme
   switch's label), in the `TEXT`
   table at the top of `app.js`.
 - **Translations come only from the maintainer.** `olimlar-atlas-translations.md`
@@ -172,7 +172,8 @@ line to `cities.json` (see "Adding a city").
         "url": ""
       }
     ],
-    "verified": ""
+    "verified": "",
+    "added": ""
   }
 ```
 
@@ -192,6 +193,13 @@ Required fields:
 - `sources`: at least one public page confirming the current position, each
   with a short `label` and its `url`.
 - `verified`: the year and month the sources were last checked, as `YYYY-MM`.
+- `added`: the date the scholar was first published, as `YYYY-MM-DD` (for
+  example `2026-12-17`), always the last field. Set it once, when the record
+  is first added, and never change it afterwards, even when the record is
+  updated. It must be a real date and not in the future. It is not shown in
+  the opened record; the line under the figures at the top of the page shows
+  the latest `added` date ("Last updated 17 December 2026") and names up to
+  three scholars added on it, with a count of any others.
 
 Optional fields (leave out any that are unknown):
 

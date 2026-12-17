@@ -144,6 +144,12 @@ three pages: do not edit them by hand.
 - `country`: the institution's country, as its full English name
   (for example "United States"). Required.
 - `region`: a state or province, optional (for example "WI").
+- `added`: the date the scholar was first published, as `YYYY-MM-DD`.
+  Required on every record, and the last field, after `verified`. Set it once
+  when the record is first added, from the maintainer, and never edit it
+  afterwards, even when the record changes. It must be a valid date and not in
+  the future. It is not shown in the opened record: the line under the
+  headline figures shows the latest `added` date and the scholars added on it.
 - Optional fields: `other_names` (a list of other spellings or forms of the
   name), `sort_name` (the name to sort by, surname first, for example
   "Khoshimov, Bekhzod"; without it the directory sorts by the last word of
@@ -201,8 +207,8 @@ three pages: do not edit them by hand.
   `other_names`, `sort_name`, `rank`, `department`, `institution`, `city`,
   `region`, `country`, `current_since`, `first_faculty_year`,
   `phd_institution`, `phd_country`, `phd_year`, `area`, `fields`, `orcid`,
-  `website`, `previous_appointments`, `sources`, `verified`. Leave out fields
-  that aren't known; never reorder or compact the file.
+  `website`, `previous_appointments`, `sources`, `verified`, `added`. Leave
+  out fields that aren't known; never reorder or compact the file.
 
 ## Engineering rules
 

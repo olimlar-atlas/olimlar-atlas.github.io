@@ -334,6 +334,33 @@ nav a:hover {
   }
 }
 
+/* Last update, under the figures: the date on the first line, then the
+   scholars added that day. Placed in the first column, so it is a third row
+   under the figures and never moves the rosette; the negative margin brings it
+   closer to the figures than the grid's row gap. A name never splits across
+   lines. */
+.updates {
+  grid-column: 1;
+  margin-top: -12px;
+  font-size: .9rem;
+  line-height: 1.5;
+}
+
+.updates .updated {
+  display: block;
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.updates .added {
+  display: block;
+  color: var(--muted);
+}
+
+.updates .person {
+  white-space: nowrap;
+}
+
 .intro h1 {
   font-size: clamp(1.9rem, 4.5vw, 2.7rem);
   line-height: 1.15;
