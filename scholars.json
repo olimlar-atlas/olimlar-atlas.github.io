@@ -996,5 +996,62 @@
     ],
     "verified": "2026-12",
     "added": "2026-12-17"
+  },
+  {
+    "id": "sharof-tugizov",
+    "name": "Sharof Tugizov",
+    "rank": "Professor Emeritus",
+    "department": "Department of Medicine",
+    "institution": "University of California, San Francisco",
+    "city": "San Francisco",
+    "region": "CA",
+    "country": "United States",
+    "phd_institution": "Institute of Experimental Veterinary Medicine and Ivanovsky Institute of Virology",
+    "phd_country": "Russia",
+    "phd_year": 1985,
+    "area": "Medicine and health",
+    "fields": [
+      "Virology",
+      "HIV",
+      "Herpesviruses",
+      "Mucosal epithelium",
+      "Infectious diseases"
+    ],
+    "sources": [
+      {
+        "label": "UCSF Profiles",
+        "url": "https://profiles.ucsf.edu/sharof.tugizov"
+      }
+    ],
+    "verified": "2026-12",
+    "added": "2026-12-18"
+  },
+  {
+    "id": "nuriddin-ikromov",
+    "name": "Nuriddin Ikromov",
+    "rank": "Professor",
+    "department": "Department of Finance, Insurance & Real Estate",
+    "institution": "California State University, Sacramento",
+    "city": "Sacramento",
+    "region": "CA",
+    "country": "United States",
+    "phd_institution": "Pennsylvania State University",
+    "phd_country": "United States",
+    "phd_year": 2009,
+    "area": "Business and economics",
+    "fields": [
+      "Real estate finance",
+      "Housing markets",
+      "Market efficiency",
+      "Experimental economics"
+    ],
+    "sources": [
+      {
+        "label": "Sacramento State department faculty page",
+        "url": "https://www.csus.edu/college/business-administration/finance-insurance-real-estate/meet-us/"
+      }
+    ],
+    "verified": "2026-12",
+    "added": "2026-12-18"
   }
 ]

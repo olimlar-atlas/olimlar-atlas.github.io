@@ -24,6 +24,8 @@
   "Paris, France": {"lat": 48.85, "lon": 2.34},
   "Pittsburgh, PA, United States": {"lat": 40.44, "lon": -79.99},
   "Richardson, TX, United States": {"lat": 32.95, "lon": -96.73},
+  "Sacramento, CA, United States": {"lat": 38.58, "lon": -121.49},
+  "San Francisco, CA, United States": {"lat": 37.77, "lon": -122.42},
   "Singapore, Singapore": {"lat": 1.30, "lon": 103.78},
   "Toledo, OH, United States": {"lat": 41.65, "lon": -83.54},
   "Tsukuba, Japan": {"lat": 36.08, "lon": 140.11},

@@ -137,6 +137,8 @@ three pages: do not edit them by hand.
 - Scope: scholars who hold a current academic position at a recognized
   university or research institution anywhere in the world, shown on a
   university or institute web page.
+- Emeritus professors are eligible: an emeritus title (for example
+  "Professor Emeritus") counts as a current position and is recorded as stated.
 - Any listed scholar can ask to be removed. Removal is honored without requiring
   a reason.
 
@@ -224,6 +226,9 @@ three pages: do not edit them by hand.
   GoatCounter (visitor counting, the script at the end of each page). Do not
   add any other tracking or analytics without the maintainer's approval.
 - Do not add a Co-Authored-By line to any commit message.
+- Commit messages never name a scholar. Use a count or a neutral description
+  instead, for example "Add 3 scholars", "Correct a record" or "Remove a record
+  at the scholar's request".
 
 ## Copyright
 
